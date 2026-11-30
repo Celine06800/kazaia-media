@@ -56,3 +56,39 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #garantie #ticketdecaisse #cadeaudenoel #noel #papiersadministratifs #chargementale #kazaia
+
+## Dimanche 06/12 · 10:00 · À garder · carrousel 8 diapositives (Instagram + Facebook) + story bulle « À garder » (10:05)
+- Préparé le 30/11/2026 par la tâche « dimanche ». Pas de decisions.md cette semaine : sujet repris du plan de décembre (doc « Réseaux de décembre 2026 », dim. 6/12 : « Carrousel Les garanties des cadeaux + story À garder »).
+- Sujet : « Les garanties des cadeaux, en 6 règles » (nouveau : ne recoupe ni « 5 signes », ni « papiers gardés pour rien », ni « 6 papiers en 2 minutes », ni « 4 dates avant le 1er janvier », ni « papiers des enfants avant Noël »). Le reel du vendredi 04/12 (ticket du casque, 2 ans) traite un seul cas en récit ; ici, la fiche complète à enregistrer (magasin, en ligne, panne, présomption, garantie de la marque, avoir).
+- Décor de Noël (décembre) : boules suspendues or / nuit / neige, flocons dorés, neige et lumières floues sur les diapositives sombres ; couverture = cadeau bleu nuit au ruban d'or d'où sort le ticket « à garder ». Mise en page nouvelle : chaque règle sur une étiquette cadeau numérotée + encadré « À garder ».
+- Décisions du bilan du 20/11 appliquées (prioritaires sur la consigne de la tâche) : pas de « Enregistre ce post » ; dernière diapositive = question ouverte en commentaire + test en bio (kazaia.fr/verifier).
+- Fichiers : `media/2026-11-30-garanties-cadeaux-1.png` à `-8.png` (source `dimanche-garanties-cadeaux.html`) ; story `media/2026-11-30-story-a-garder-1.png` (source `story-a-garder.html`).
+- Rendu : `node outils/render-slides.mjs outils/semaines/2026-11-30/dimanche-garanties-cadeaux.html media 2026-11-30-garanties-cadeaux` · `node outils/render-stories.mjs outils/semaines/2026-11-30/story-a-garder.html media 2026-11-30-story-a-garder story`
+- Diapositives :
+  1. (sombre) « À garder · après Noël » · « Le papier cadeau part à la poubelle. Pas le ticket. » · « Les garanties des cadeaux en 6 règles, et le papier à garder pour chacune. »
+  2. 1/6 Acheté en magasin · « Échanger un cadeau n'est pas un droit. » Pas d'obligation d'échanger ni de rembourser, soldé ou non ; si le magasin accepte, geste commercial. À garder : le ticket cadeau.
+  3. 2/6 Acheté en ligne · « 14 jours pour changer d'avis. » À partir du lendemain de la réception ; frais de retour en général pour l'acheteur sauf prise en charge ; remboursement au plus tard 14 jours après la demande (peut attendre le colis). À garder : confirmation de commande et e-mail de livraison.
+  4. 3/6 Il tombe en panne · « 2 ans de garantie légale. » À partir de la livraison, neuf ou d'occasion chez un professionnel ; réparation ou remplacement gratuits sous 30 jours ; réparé sous garantie = 12 mois en plus. À garder : ticket, facture ou bon de livraison.
+  5. 4/6 La bonne nouvelle · « Pas à toi de prouver le défaut. » 24 mois (neuf), 12 mois (occasion) ; démarche gratuite. À garder : le justificatif d'achat.
+  6. 5/6 Garantie de la marque · « Un bonus. Jamais un remplaçant. » Pas obligatoire ; s'ajoute à la garantie légale, peut l'étendre, ne la remplace pas. À garder : le bon de garantie.
+  7. 6/6 On te fait un avoir · « Un avoir, ça expire. » Pas obligatoire ; en principe valable 1 an. À garder : l'avoir lui-même.
+  8. (sombre) « Une photo du ticket. Et Kazaia te prévient. » écran Achats & garanties (exemple fictif : fin de garantie console 24 mois, avoir magasin de jouets 35 €, J-30 · J-7) · « Le ticket que tu as cherché le plus longtemps ? » · commentaire + kazaia.fr/verifier, lien en bio.
+- Sources (service-public.fr, consultées le 30/11/2026) :
+  - « Soldes : règles à respecter » (F24037), vérifié le 21/01/2026 : le professionnel n'a pas l'obligation d'accepter l'échange ou le remboursement d'un achat en magasin ; il peut l'accorder à titre commercial.
+  - « Achat à distance : droit de rétractation du consommateur » (F10485), vérifié le 01/01/2026 : « délai minimum de 14 jours calendaires », « à partir du lendemain de la réception du bien », remboursement « au plus tard dans les 14 jours », coûts directs de renvoi pour le consommateur sauf prise en charge.
+  - « Achat d'un produit : garantie légale de conformité » (F11094), vérifié le 17/08/2026 : 2 ans à partir de la délivrance (neuf et occasion), présomption 24 mois (neuf) / 1 an (occasion), réparation ou remplacement sous 30 jours, extension de 12 mois après réparation, procédure gratuite, justificatifs bon de livraison / facture / ticket de caisse.
+  - « Achat d'un produit : garantie commerciale ou contractuelle » (F11093), vérifié le 02/09/2025 : « n'est pas obligatoire », « s'y ajoute … et peut les étendre », « ne les remplace pas ».
+  - « Acompte, avance, arrhes et avoir : quelles différences ? » (F31187), vérifié le 05/08/2025 : avoir non obligatoire, durée de validité « en principe d'1 an ».
+- Kazaia (dépôt kazaia, main, lecture seule) : événements `warranty_end` « Fin de garantie — … » (24 mois par défaut + extension) et `credit_expiry` « Avoir bientôt expiré — … » (src/lib/events.ts) ; e-mails J-30 et J-7 (src/app/api/cron/reminders/route.ts) ; module « Achats, Garanties & Avoirs » (src/lib/plans.ts). Aucun prix ni essai cité.
+- Texte publié :
+
+> Le papier cadeau part à la poubelle. Pas le ticket. 🎁
+>
+> Échange en magasin, retour en ligne, panne, garantie de la marque, avoir : 6 règles à connaître avant de faire le grand ménage du 25, et pour chacune, le papier à garder. Règles vérifiées sur service-public.fr.
+>
+> Et toi, le ticket que tu as cherché le plus longtemps, c'était pour quoi ? Dis-le en commentaire. Ton score de charge mentale sur 100 : le test est en bio.
+>
+> Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
+>
+> #garantie #cadeauxdenoel #ticketdecaisse #papiersadministratifs #organisationfamiliale #chargementale #kazaia
+- Story (Instagram, 10:05, sans texte) : kicker « À garder » · « Les garanties des cadeaux. » · aperçu de la diapositive 1 · « 6 règles avant de jeter le papier cadeau. Chaque dimanche sur le compte. » · logo ; boules et neige de Noël.

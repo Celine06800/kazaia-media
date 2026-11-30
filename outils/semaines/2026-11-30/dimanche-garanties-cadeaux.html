@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<style>
+  body { display: flex; flex-direction: column; gap: 40px; padding: 40px; background: #555; width: max-content; }
+  .slide .grain { position: absolute; inset: 0; }
+  .nw { white-space: nowrap; }
+  canvas.neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bokeh { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(24px);
+    background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .slide:not(.sombre) .bokeh { background: radial-gradient(circle, rgba(201,169,96,.28), rgba(201,169,96,0) 70%); }
+
+  /* Boules suspendues (Noël) */
+  .boule { position: absolute; top: 44px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .boule .fil { width: 2px; background: linear-gradient(180deg, rgba(201,169,96,.2), var(--gold)); }
+  .boule .cap { width: 26px; height: 18px; border-radius: 4px 4px 2px 2px; background: var(--or-feuille); margin-top: -1px; }
+  .boule .b { width: var(--d, 110px); height: var(--d, 110px); border-radius: 50%; margin-top: -3px; position: relative;
+    box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+  .boule .b::after { content: ""; position: absolute; left: 18%; top: 14%; width: 30%; height: 22%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); }
+  .b.or    { background: radial-gradient(circle at 35% 30%, #FFF6DA 0%, #E6C878 35%, #8A6A26 100%); }
+  .b.neige { background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E9EEF7 45%, #9AA8C4 100%); }
+  .b.nuit  { background: radial-gradient(circle at 35% 30%, #7C93C8 0%, #2B4682 40%, #0D1A38 100%); border: 2px solid rgba(201,169,96,.8); }
+
+  .flocon { position: absolute; pointer-events: none; color: var(--gold); opacity: .35; }
+  .slide.sombre .flocon { color: var(--gold-light); opacity: .5; }
+
+  /* ---------- 1 · Couverture : le cadeau et son ticket ---------- */
+  .cadeau { position: absolute; right: 120px; top: 150px; width: 440px; height: 520px; transform: scale(.74); transform-origin: top right; }
+  .ticket { position: absolute; left: 70px; top: 0; width: 250px; height: 420px; transform: rotate(-11deg); transform-origin: bottom center;
+    background: linear-gradient(180deg, #FFFFFF, #F1ECE0); padding: 34px 26px; color: #2b3550;
+    box-shadow: 0 26px 60px rgba(0,0,0,.45);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .ticket::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 16px;
+    background: radial-gradient(circle at 10px 0, transparent 9px, #FFFFFF 10px) 0 0/20px 16px repeat-x; transform: scaleY(-1); }
+  .ticket .tt { font: 700 17px "Inter"; letter-spacing: .3em; text-align: center; color: var(--navy); }
+  .ticket .tl { margin-top: 22px; display: flex; flex-direction: column; gap: 15px; }
+  .ticket .tl i { display: block; height: 7px; border-radius: 4px; background: rgba(15,30,58,.16); }
+  .ticket .tl i:nth-child(2n) { width: 70%; }
+  .ticket .tg { margin-top: 26px; border-top: 2px dashed rgba(15,30,58,.25); padding-top: 18px; font: italic 400 30px "Fraunces"; color: var(--gold-deep); text-align: center; }
+  .boite { position: absolute; left: 0; bottom: 0; width: 440px; height: 300px; border-radius: 14px;
+    background: linear-gradient(160deg, #22386A 0%, #13244A 55%, #0B1630 100%);
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(201,169,96,.35); }
+  .couvercle { position: absolute; left: -18px; bottom: 270px; width: 476px; height: 74px; border-radius: 12px;
+    background: linear-gradient(160deg, #2A427A 0%, #18295A 100%); box-shadow: 0 14px 30px rgba(0,0,0,.4), inset 0 0 0 1.5px rgba(201,169,96,.35); }
+  .rv { position: absolute; left: 50%; margin-left: -28px; width: 56px; background: var(--or-feuille); }
+  .boite .rv { top: 0; bottom: 0; }
+  .couvercle .rv { top: 0; bottom: 0; }
+  .rh { position: absolute; left: 0; right: 0; top: 50%; height: 50px; margin-top: -25px; background: var(--or-feuille); opacity: .95; }
+  .noeud { position: absolute; left: 50%; bottom: 330px; width: 0; height: 0; }
+  .noeud span { position: absolute; width: 120px; height: 74px; border-radius: 50%; border: 18px solid #D8BC74; top: -60px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .noeud span:nth-child(1) { left: -128px; transform: rotate(-18deg); border-color: #C9A960; }
+  .noeud span:nth-child(2) { left: 8px; transform: rotate(18deg); border-color: #E2C985; }
+  .noeud b { position: absolute; left: -24px; top: -40px; width: 48px; height: 44px; border-radius: 14px; background: var(--or-feuille); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+
+  /* ---------- Diapositives claires : l'étiquette cadeau ---------- */
+  .slide.claire { justify-content: center; padding-top: 90px; padding-bottom: 250px; }
+  .etiquette { position: relative; align-self: flex-start; display: flex; align-items: center; gap: 26px; height: 128px; padding: 0 46px 0 96px;
+    background: var(--navy); color: var(--cream); box-shadow: 0 22px 50px rgba(15,30,58,.22);
+    clip-path: polygon(52px 0, 100% 0, 100% 100%, 52px 100%, 0 50%); }
+  .etiquette::before { content: ""; position: absolute; left: 44px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%;
+    background: var(--cream); box-shadow: inset 0 0 0 4px var(--gold); }
+  .etiquette .n { font-family: "Fraunces"; font-weight: 600; font-size: 72px; line-height: 1; }
+  .etiquette .n small { font-style: italic; font-weight: 400; font-size: 34px; color: var(--gold); }
+  .etiquette .sep { width: 2px; height: 58px; background: rgba(201,169,96,.5); }
+  .etiquette .l { font: 600 24px "Inter"; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-light); }
+  .cordon { position: absolute; left: 112px; top: 96px; width: 120px; height: 80px; border: 3px solid var(--gold);
+    border-color: var(--gold) transparent transparent var(--gold); border-radius: 70% 0 0 0; transform: rotate(-30deg); opacity: .8; }
+
+  .doc { margin-top: 54px; font-family: "Fraunces"; font-weight: 600; font-size: 80px; line-height: 1.06; letter-spacing: -.012em; }
+  .doc em { font-style: italic; font-weight: 400; color: var(--gold-deep); }
+  .lignes { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+  .lignes div { display: flex; gap: 22px; align-items: baseline; font: 400 34px/1.4 "Inter"; color: var(--muted); }
+  .lignes div b { color: var(--ink); font-weight: 600; }
+  .lignes div::before { content: "✦"; flex: 0 0 26px; font-size: 24px; color: var(--gold); transform: translateY(-2px); }
+
+  .garder { margin-top: 46px; display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 24px;
+    background: #fff; border: 1.5px solid rgba(176,141,62,.4); box-shadow: 0 18px 44px rgba(15,30,58,.08); }
+  .garder .ico { flex: 0 0 72px; height: 72px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+  .garder .k { font: 700 19px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+  .garder .v { margin-top: 4px; font-family: "Fraunces"; font-style: italic; font-size: 38px; line-height: 1.15; color: var(--ink); }
+
+  .source { position: absolute; left: 110px; right: 110px; bottom: 136px; padding-top: 20px; border-top: 1.5px solid rgba(176,141,62,.3);
+    font: 400 21px/1.45 "Inter"; color: #8a91a6; }
+  .source b { font-weight: 600; color: var(--muted); }
+  .slide.sombre .source { color: rgba(250,247,240,.45); border-top-color: rgba(201,169,96,.3); }
+
+  /* ---------- 7 · Kazaia : l'écran Achats (fictif) ---------- */
+  .liste { margin-top: 48px; background: #fff; border-radius: 32px; border: 1.5px solid rgba(176,141,62,.28); box-shadow: 0 24px 60px rgba(15,30,58,.09); overflow: hidden; }
+  .liste .entete { display: flex; justify-content: space-between; align-items: center; padding: 26px 36px; background: var(--navy); color: var(--cream); }
+  .liste .entete .t { font-family: "Fraunces"; font-weight: 600; font-size: 40px; }
+  .liste .entete small { font: 500 20px "Inter"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .liste .l { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 24px 36px; border-top: 1.5px solid rgba(176,141,62,.18); }
+  .liste .l:first-of-type { border-top: 0; }
+  .liste .t2 { font: 600 30px "Inter"; color: var(--ink); }
+  .liste .t2 small { display: block; font: 400 23px "Inter"; color: var(--muted); margin-top: 4px; }
+  .liste .d { text-align: right; font-family: "Fraunces"; font-style: italic; font-size: 30px; color: var(--gold-deep); white-space: nowrap; }
+  .liste .p { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .liste .p span { font: 700 18px "Inter"; padding: 7px 12px; border-radius: 999px; background: var(--navy); color: var(--gold-pale); }
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="fl" viewBox="-50 -50 100 100">
+      <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+        <path id="br" d="M0 0 V-44 M0 -26 L-11 -37 M0 -26 L11 -37 M0 -12 L-9 -21 M0 -12 L9 -21"/>
+        <use href="#br" transform="rotate(60)"/><use href="#br" transform="rotate(120)"/>
+        <use href="#br" transform="rotate(180)"/><use href="#br" transform="rotate(240)"/><use href="#br" transform="rotate(300)"/>
+      </g>
+    </symbol>
+    <symbol id="noeud" viewBox="0 0 64 64">
+      <g fill="none" stroke="#C9A960" stroke-width="4" stroke-linejoin="round">
+        <path d="M32 30 C20 14 6 18 10 28 C13 36 26 34 32 30 Z"/><path d="M32 30 C44 14 58 18 54 28 C51 36 38 34 32 30 Z"/>
+        <path d="M30 32 L20 52 M34 32 L44 52"/>
+      </g>
+      <circle cx="32" cy="31" r="5" fill="#E6D3A3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1 · Accroche (sombre) -->
+<section class="slide sombre" style="justify-content:flex-end; padding-bottom:200px">
+  <canvas class="neige" width="1080" height="1350" data-n="110"></canvas>
+  <div class="bokeh" style="width:260px;height:260px;left:-60px;top:120px"></div>
+  <div class="bokeh" style="width:180px;height:180px;left:880px;top:700px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:120px;top:560px"></div>
+  <div class="boule" style="left:190px"><div class="fil" style="height:150px"></div><div class="cap"></div><div class="b or" style="--d:96px"></div></div>
+  <div class="cadeau">
+    <div class="ticket"><div class="tt">TICKET</div><div class="tl"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tg">à garder</div></div>
+    <div class="boite"><div class="rv"></div><div class="rh"></div></div>
+    <div class="couvercle"><div class="rv"></div></div>
+    <div class="noeud"><span></span><span></span><b></b></div>
+  </div>
+  <div class="kicker">À garder · après Noël</div>
+  <div class="titre" style="margin-top:34px; font-size:86px">Le papier cadeau part à&nbsp;la&nbsp;poubelle.<br><em>Pas le ticket.</em></div>
+  <div class="filet" style="margin-top:44px"></div>
+  <div class="petit" style="margin-top:32px; font-size:35px">Les garanties des cadeaux en 6&nbsp;règles, et le papier à garder pour chacune.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 2 · En magasin -->
+<section class="slide claire">
+  <div class="bokeh" style="width:220px;height:220px;left:760px;top:40px"></div>
+  <svg class="flocon" style="left:740px;top:84px;width:50px;height:50px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:670px;top:150px;width:26px;height:26px"><use href="#fl"/></svg>
+  <div class="boule" style="left:860px"><div class="fil" style="height:96px"></div><div class="cap"></div><div class="b nuit" style="--d:92px"></div></div>
+  <div class="etiquette"><div class="n">1<small>/6</small></div><div class="sep"></div><div class="l">Acheté en magasin</div></div>
+  <div class="doc">Échanger un cadeau<br>n'est pas <em>un&nbsp;droit.</em></div>
+  <div class="lignes">
+    <div><span>Le magasin n'est <b>pas obligé</b> de l'échanger ni de le rembourser, soldé ou&nbsp;non.</span></div>
+    <div><span>S'il accepte, c'est <b>un geste commercial</b>&nbsp;: ce sont ses conditions et ses&nbsp;délais.</span></div>
+  </div>
+  <div class="garder"><div class="ico"><svg width="46" height="46"><use href="#noeud"/></svg></div>
+    <div><div class="k">À garder</div><div class="v">Le ticket cadeau, glissé dans le&nbsp;paquet.</div></div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Soldes : règles à respecter » (F24037) · vérifié le 21/01/2026 · consulté le 30/11/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 3 · En ligne -->
+<section class="slide claire">
+  <div class="bokeh" style="width:200px;height:200px;left:800px;top:120px"></div>
+  <svg class="flocon" style="left:900px;top:150px;width:44px;height:44px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:820px;top:260px;width:64px;height:64px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:940px;top:360px;width:26px;height:26px"><use href="#fl"/></svg>
+  <div class="etiquette"><div class="n">2<small>/6</small></div><div class="sep"></div><div class="l">Acheté en ligne</div></div>
+  <div class="doc">14 jours<br><em>pour changer d'avis.</em></div>
+  <div class="lignes">
+    <div><span>Le délai de rétractation part <b>du lendemain de la réception</b> du&nbsp;colis.</span></div>
+    <div><span>Les frais de retour sont <b>en général pour l'acheteur</b>, sauf si le vendeur les prend en&nbsp;charge.</span></div>
+    <div><span>Le vendeur rembourse <b>au plus tard 14&nbsp;jours</b> après la demande (il peut attendre le&nbsp;colis).</span></div>
+  </div>
+  <div class="garder"><div class="ico"><svg width="46" height="46"><use href="#noeud"/></svg></div>
+    <div><div class="k">À garder</div><div class="v">La confirmation de commande et l'e-mail de&nbsp;livraison.</div></div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Achat à distance : droit de rétractation du consommateur » (F10485) · vérifié le 01/01/2026 · consulté le 30/11/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 4 · En panne -->
+<section class="slide claire">
+  <div class="bokeh" style="width:240px;height:240px;left:780px;top:20px"></div>
+  <div class="boule" style="left:900px"><div class="fil" style="height:60px"></div><div class="cap"></div><div class="b or" style="--d:84px"></div></div>
+  <div class="boule" style="left:790px"><div class="fil" style="height:170px"></div><div class="cap"></div><div class="b neige" style="--d:64px"></div></div>
+  <div class="etiquette"><div class="n">3<small>/6</small></div><div class="sep"></div><div class="l">Il tombe en panne</div></div>
+  <div class="doc">2 ans<br><em>de garantie légale.</em></div>
+  <div class="lignes">
+    <div><span>À partir de la <b>livraison</b>, pour un produit neuf ou d'occasion acheté chez un&nbsp;professionnel.</span></div>
+    <div><span>Réparation ou remplacement <b>gratuits</b>, dans les <b>30&nbsp;jours</b> qui suivent la&nbsp;demande.</span></div>
+    <div><span>Réparé sous garantie&nbsp;? <b>12&nbsp;mois</b> de garantie en&nbsp;plus.</span></div>
+  </div>
+  <div class="garder"><div class="ico"><svg width="46" height="46"><use href="#noeud"/></svg></div>
+    <div><div class="k">À garder</div><div class="v">Ticket de caisse, facture ou bon de&nbsp;livraison.</div></div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Achat d'un produit : garantie légale de conformité » (F11094) · vérifié le 17/08/2026 · consulté le 30/11/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 5 · Présomption -->
+<section class="slide claire">
+  <div class="bokeh" style="width:200px;height:200px;left:820px;top:200px"></div>
+  <svg class="flocon" style="left:880px;top:130px;width:70px;height:70px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:960px;top:250px;width:30px;height:30px"><use href="#fl"/></svg>
+  <div class="etiquette"><div class="n">4<small>/6</small></div><div class="sep"></div><div class="l">La bonne nouvelle</div></div>
+  <div class="doc">Pas à toi de <em>prouver</em><br>le&nbsp;défaut.</div>
+  <div class="lignes">
+    <div><span>Produit <b>neuf</b>&nbsp;: pendant <b>24&nbsp;mois</b>, le défaut est considéré comme datant d'avant l'achat.</span></div>
+    <div><span>Produit <b>d'occasion</b>&nbsp;: pendant <b>12&nbsp;mois</b>.</span></div>
+    <div><span>Au vendeur de prouver le contraire. La démarche est&nbsp;gratuite.</span></div>
+  </div>
+  <div class="garder"><div class="ico"><svg width="46" height="46"><use href="#noeud"/></svg></div>
+    <div><div class="k">À garder</div><div class="v">Le justificatif d'achat. Encore&nbsp;lui.</div></div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Achat d'un produit : garantie légale de conformité » (F11094) · vérifié le 17/08/2026 · consulté le 30/11/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 6 · Garantie de la marque -->
+<section class="slide claire">
+  <div class="bokeh" style="width:220px;height:220px;left:800px;top:60px"></div>
+  <div class="boule" style="left:870px"><div class="fil" style="height:120px"></div><div class="cap"></div><div class="b nuit" style="--d:100px"></div></div>
+  <svg class="flocon" style="left:790px;top:110px;width:34px;height:34px"><use href="#fl"/></svg>
+  <div class="etiquette"><div class="n">5<small>/6</small></div><div class="sep"></div><div class="l">Garantie de la marque</div></div>
+  <div class="doc">Un bonus.<br><em>Jamais un remplaçant.</em></div>
+  <div class="lignes">
+    <div><span>La garantie commerciale (celle du vendeur ou de la marque) <b>n'est pas obligatoire</b>.</span></div>
+    <div><span>Elle <b>s'ajoute</b> à la garantie légale et peut l'étendre, mais ne la remplace&nbsp;pas.</span></div>
+  </div>
+  <div class="garder"><div class="ico"><svg width="46" height="46"><use href="#noeud"/></svg></div>
+    <div><div class="k">À garder</div><div class="v">Le bon de garantie, agrafé au&nbsp;ticket.</div></div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Achat d'un produit : garantie commerciale ou contractuelle » (F11093) · vérifié le 02/09/2025 · consulté le 30/11/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 7 · Avoir -->
+<section class="slide claire">
+  <div class="bokeh" style="width:240px;height:240px;left:760px;top:140px"></div>
+  <svg class="flocon" style="left:840px;top:170px;width:56px;height:56px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:950px;top:120px;width:28px;height:28px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:930px;top:300px;width:40px;height:40px"><use href="#fl"/></svg>
+  <div class="etiquette"><div class="n">6<small>/6</small></div><div class="sep"></div><div class="l">On te fait un avoir</div></div>
+  <div class="doc">Un avoir,<br><em>ça expire.</em></div>
+  <div class="lignes">
+    <div><span>Le magasin n'est <b>pas obligé</b> d'en faire un&nbsp;: c'est lui qui&nbsp;décide.</span></div>
+    <div><span>S'il en fait un, il est <b>en principe valable 1&nbsp;an</b>. Note bien la&nbsp;date.</span></div>
+  </div>
+  <div class="garder"><div class="ico"><svg width="46" height="46"><use href="#noeud"/></svg></div>
+    <div><div class="k">À garder</div><div class="v">L'avoir lui-même, pas une photo&nbsp;floue.</div></div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Acompte, avance, arrhes et avoir : quelles différences ? » (F31187) · vérifié le 05/08/2025 · consulté le 30/11/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 8 · Kazaia + appel à l'action (sombre) -->
+<section class="slide sombre" style="justify-content:flex-start; padding-top:130px">
+  <canvas class="neige" width="1080" height="1350" data-n="90"></canvas>
+  <div class="bokeh" style="width:240px;height:240px;left:820px;top:40px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:-40px;top:900px"></div>
+  <div class="boule" style="left:880px"><div class="fil" style="height:70px"></div><div class="cap"></div><div class="b or" style="--d:90px"></div></div>
+  <div class="kicker">Et après les fêtes&nbsp;?</div>
+  <div class="titre" style="margin-top:28px; font-size:74px">Une photo du ticket.<br><em>Et Kazaia te&nbsp;prévient.</em></div>
+  <div class="liste" style="margin-top:42px">
+    <div class="entete"><div class="t">Achats &amp; garanties</div><small>Exemple fictif</small></div>
+    <div class="l"><div class="t2">Fin de garantie · Console<small>offerte le 25/12 · 24 mois</small></div><div><div class="d">déc. 2028</div><div class="p"><span>J-30</span><span>J-7</span></div></div></div>
+    <div class="l"><div class="t2">Avoir · Magasin de jouets<small>bientôt expiré · 35,00 €</small></div><div><div class="d">janv. 2027</div><div class="p"><span>J-30</span><span>J-7</span></div></div></div>
+  </div>
+  <div class="titre" style="margin-top:58px; font-size:58px; text-align:center">Le ticket que tu as cherché <em>le&nbsp;plus&nbsp;longtemps&nbsp;?</em></div>
+  <div class="petit" style="margin-top:18px; font-size:30px; text-align:center">Raconte-nous en commentaire. Et ton score de charge mentale sur 100&nbsp;: kazaia.fr/verifier, lien en&nbsp;bio.</div>
+  <div class="grain"></div><div class="pied"><img src="../../kazaia-logo.png" alt="Kazaia" style="width:170px"><span>Ne rien oublier.</span></div>
+</section>
+
+<script>
+  // Neige fixe (graine déterministe) sur les diapositives sombres
+  document.querySelectorAll("canvas.neige").forEach((c, k) => {
+    const g = c.getContext("2d"); let s = 7 + k * 31;
+    const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const n = +c.dataset.n || 100;
+    for (let i = 0; i < n; i++) {
+      const x = r() * c.width, y = r() * c.height, d = 1 + r() * 3.2, a = .25 + r() * .55;
+      g.beginPath(); g.arc(x, y, d, 0, Math.PI * 2);
+      g.fillStyle = `rgba(250,247,240,${a})`; g.shadowColor = "rgba(250,247,240,.8)"; g.shadowBlur = d * 3; g.fill();
+    }
+  });
+</script>
+</body></html>
