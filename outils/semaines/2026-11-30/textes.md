@@ -92,3 +92,20 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 >
 > #garantie #cadeauxdenoel #ticketdecaisse #papiersadministratifs #organisationfamiliale #chargementale #kazaia
 - Story (Instagram, 10:05, sans texte) : kicker « À garder » · « Les garanties des cadeaux. » · aperçu de la diapositive 1 · « 6 règles avant de jeter le papier cadeau. Chaque dimanche sur le compte. » · logo ; boules et neige de Noël.
+
+## Tips du matin · mardi 01/12 → lundi 07/12 · 7:30 (déjà en place, aucun nouveau tip)
+- Vérifié le 30/11/2026 par la tâche « tips + finition » : les 7 reels de tips existent déjà dans Metricool (créés le 26/11, programmés par Céline), chacun avec sa story à 7:30 (programmée). Aucun tip ni story créé cette semaine.
+- Médias : `media/tip-2026-12-0X-<thème>.mp4` (gabarit enneigé `outils/semaines/2026-12-tips/`, musique de Noël intégrée). Textes : `outils/semaines/2026-12-tips/posts.json`.
+
+| Jour | Thème | Tip | Son Instagram | Bulle Instagram |
+| --- | --- | --- | --- | --- |
+| Mar. 01/12 | Budget | Une somme par personne pour les cadeaux, sur une liste, cochée au fur et à mesure | Yummylicious (Instrumental) | TEST |
+| Mer. 02/12 | Enfants et école | Chaque date de l'école va dans l'agenda familial, le papier peut partir | Cafe E Cafune | RAPPELS |
+| Jeu. 03/12 | Santé | Photographier les pages vaccins du carnet de santé | Too Bad (Instrumental) | A GARDER |
+| Ven. 04/12 | Maison et contrats | Relever les compteurs avant de partir et les prendre en photo (preuve) | Vibe Check | A GARDER |
+| Sam. 05/12 | Organisation | Une note partagée « Cadeaux » : qui, quoi, acheté ou pas | Stories | TEST |
+| Dim. 06/12 | Charge mentale | Confier une mission entière (repas, cadeaux des cousins, déco) | Set Me Free | TEST |
+| Lun. 07/12 | Papiers | Un dossier « Achats importants » : facture, garantie, notice | Shattered Glasses | A GARDER |
+
+- Finition du 30/11 : appel « Abonne-toi… » ajouté au reel du concours (mar. 01/12 18:00, programmé, rien d'autre changé ; pas de TikTok ajouté : post programmé + mécanique du concours propre à Instagram et Facebook). Mercredi, vendredi et carrousel : déjà conformes.
+- Manque : le reel du lundi 30/11 18:00 (« La charge invisible ») n'est ni dans Metricool ni dans ce fichier.
