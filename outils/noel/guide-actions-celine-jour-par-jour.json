@@ -7,7 +7,7 @@
 "ordre": 460,
 "rubrique": "Tips",
 "action": "Ranger la story du tip dans la bulle « Tips »",
-"detail": "Tip « Le budget cadeaux, tu le fixes quand ? » (thème Budget). La story du tip part toute seule à 7 h 30 : sur la story, Mettre à la une › la bulle « Tips » : la créer aujourd'hui (Nouveau › nom « Tips », couverture 2026-12-01-couverture-tips.png, l'ampoule dorée), juste après Avent et Concours."
+"detail": "Tip « Le budget cadeaux, tu le fixes quand ? » (thème Budget). La story du tip part toute seule à 7 h 30 : sur la story, Mettre à la une › la bulle « Tips » : la créer aujourd'hui (Nouveau › nom « Tips », couverture 2026-12-01-bulle-tips.png, l'ampoule sur fond or), juste après Avent et Concours."
 },
 {
 "id": "2026-12-01-d01b",
@@ -17,7 +17,7 @@
 "ordre": 545,
 "rubrique": "Avent",
 "action": "Créer la bulle « Avent » avec la 1re case",
-"detail": "Sur la story de 9 h : Mettre à la une › Nouveau › nom « Avent ». Couverture : 2026-12-01-couverture-avent.png (calendrier doré). La placer en premier."
+"detail": "Sur la story de 9 h : Mettre à la une › Nouveau › nom « Avent ». Couverture : 2026-12-01-bulle-avent-sapin.png (calendrier et sapin, fond or comme les autres bulles). La placer en premier."
 },
 {
 "id": "2026-12-01-d01a",
@@ -47,7 +47,7 @@
 "ordre": 1090,
 "rubrique": "Concours",
 "action": "Créer la bulle « Concours »",
-"detail": "Sur la story « Le concours est ouvert » de 18 h 05 : Mettre à la une › Nouveau › « Concours ». Couverture : 2026-12-01-couverture-concours.png (cadeau doré). Y ajouter aussi le reel du concours partagé en story."
+"detail": "Sur la story « Le concours est ouvert » de 18 h 05 : Mettre à la une › Nouveau › « Concours ». Couverture : 2026-12-01-bulle-concours.png (cadeau, fond or). Y ajouter aussi le reel du concours partagé en story."
 },
 {
 "id": "2026-12-01-concours",
