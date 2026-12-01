@@ -109,3 +109,21 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 
 - Finition du 30/11 : appel « Abonne-toi… » ajouté au reel du concours (mar. 01/12 18:00, programmé, rien d'autre changé ; pas de TikTok ajouté : post programmé + mécanique du concours propre à Instagram et Facebook). Mercredi, vendredi et carrousel : déjà conformes.
 - Manque : le reel du lundi 30/11 18:00 (« La charge invisible ») n'est ni dans Metricool ni dans ce fichier.
+
+## En plus · jeudi 03/12 · 18:00 · « Ça m'apporte quoi au quotidien ? » · reel 20 s · musique de Noël (feu de cheminée)
+- Demandé par Céline le 01/12 (question fréquente de son entourage). Fichier : `media/2026-12-01-quotidien.mp4` (source `extra-quotidien.html`).
+- Musique : `ffmpeg -i outils/sons/noel/noel-alex-morgan-christmas-fireplace-music-1.mp3 -i outils/sons/noel/noel-alex-morgan-christmas-fireplace-music-2.mp3 -filter_complex "[0][1]acrossfade=d=2.5:c1=tri:c2=tri" quotidien-son.mp3`
+- Rendu : `node outils/render-reel.mjs outils/semaines/2026-11-30/extra-quotidien.html 20 media/2026-12-01-quotidien.mp4 --musique noel --son quotidien-son.mp3 --accents 3.2,7.0,10.8,14.6,17.2`
+- Déroulé : question « Kazaia, ça m'apporte quoi, au quotidien ? » · 1 Au guichet (attestation d'assurance retrouvée sur le téléphone) · 2 Avant les vacances (carte d'identité de Léa, rappel J-30 / J-7) · 3 Un mardi soir (aspirateur en panne, encore sous garantie, facture jointe) · « Tu arrêtes de tout garder en tête » · fin quiz kazaia.fr/verifier + logo. Léa et l'aspirateur : fictifs.
+- Kazaia (dépôt kazaia, main, lecture seule) : événements `id_expiry` « … expire / À renouveler avant la date d'expiration » et `warranty_end` (src/lib/events.ts) ; e-mails J-30 et J-7 (src/app/api/cron/reminders/route.ts, REMINDER_DELTAS = [30, 7]). Aucun prix ni règle administrative cités.
+- Texte publié :
+
+> « Kazaia, ça m'apporte quoi, au quotidien ? » 🤍
+>
+> L'attestation qu'on te réclame au guichet, retrouvée en quelques secondes. La carte d'identité qui expire avant les vacances, signalée à J-30. L'aspirateur en panne : tu sais tout de suite s'il est encore sous garantie.
+>
+> Une photo, Kazaia range et te prévient au bon moment. Tu arrêtes de tout garder en tête.
+>
+> Et ta tête, elle porte combien ? Fais le test, lien en bio.
+>
+> #chargementale #organisationfamiliale #papiersadministratifs #viedefamille #astucemaison #kazaia

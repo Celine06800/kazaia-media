@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 28%, #22386a 0%, #12244a 42%, var(--navy-deep) 100%) !important; }
+  .neige { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+  /* A : la question */
+  .a { position:absolute; left:90px; right:150px; top:470px; text-align:center; }
+  .a .titre { margin-top:34px; font-size:104px; line-height:1.04; }
+  .a .titre em { display:block; }
+  .a-sous { position:absolute; left:90px; right:150px; top:1180px; text-align:center; font:500 40px/1.4 "Inter"; color:rgba(250,247,240,.8); }
+  .trois { position:absolute; left:0; right:60px; top:1290px; display:flex; gap:26px; justify-content:center; }
+  .trois span { width:84px; height:84px; border-radius:50%; display:grid; place-items:center; font:600 40px "Fraunces"; color:var(--navy-deep);
+    background: linear-gradient(135deg, #9C7A30, #E9D49A 35%, #C9A960 55%, #F6E8BE 80%, #B08D3E); box-shadow:0 0 40px rgba(201,169,96,.35); }
+  /* B, C, D : les moments */
+  .m-haut { position:absolute; left:90px; right:150px; top:250px; }
+  .m-haut .titre { margin-top:28px; font-size:92px; line-height:1.06; }
+  .m-num { position:absolute; right:150px; top:236px; font:600 150px/1 "Fraunces"; opacity:.16; color:var(--gold-light); }
+  .m-carte { position:absolute; left:90px; right:150px; top:820px; }
+  .m-carte .notif .msg { font-size:40px; } .m-carte .notif .det { font-size:31px; }
+  .jours { position:absolute; left:90px; right:150px; top:1090px; display:flex; gap:22px; justify-content:center; }
+  .jours span { padding:20px 34px; border-radius:999px; font:600 34px "Inter"; border:1.5px solid rgba(201,169,96,.6); color:var(--gold-pale); background:rgba(201,169,96,.10); }
+  .m-bas { position:absolute; left:90px; right:150px; top:1250px; text-align:center; font:500 40px/1.4 "Inter"; color:rgba(250,247,240,.85); }
+  .m-bas b { color:var(--gold-pale); font-weight:600; }
+  /* E : le vrai changement */
+  .e { position:absolute; left:90px; right:150px; top:430px; text-align:center; }
+  .e .titre { margin-top:34px; font-size:100px; line-height:1.05; }
+  .e .titre em { display:block; }
+  .e-sous { position:absolute; left:90px; right:150px; top:1080px; text-align:center; font:500 42px/1.45 "Inter"; color:rgba(250,247,240,.85); }
+  .tete { position:absolute; left:405px; top:1220px; width:240px; height:200px; overflow:visible; }
+  .tete path { fill:none; stroke:url(#orq); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; filter: drop-shadow(0 0 14px rgba(201,169,96,.55)); }
+  /* F : fin */
+  .f { position:absolute; left:90px; right:150px; top:420px; height:1040px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:44px; }
+  .f .logo { width:400px; margin-top:10px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:420px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:760px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:880px;top:560px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1500px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1560px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="orq" x1="0" x2="1"><stop offset="0" stop-color="#9C7A30"/><stop offset=".35" stop-color="#E9D49A"/><stop offset=".6" stop-color="#C9A960"/><stop offset="1" stop-color="#F6E8BE"/></linearGradient></defs></svg>
+
+  <!-- A · 0 à 3,2 s : la question -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="3.2" data-anim="fade" data-zoom="1,1.04">
+    <div class="a">
+      <div class="kicker" data-in="-1" data-dur="0.01" data-anim="fade">La question qu'on nous pose</div>
+      <div class="titre" data-in="-1" data-dur="0.01" data-anim="fade">«&nbsp;Kazaia, ça m'apporte <em class="or">quoi, au quotidien&nbsp;?&nbsp;»</em></div>
+    </div>
+    <div class="a-sous" data-in="1.1" data-anim="up">3 moments où ça change tout.</div>
+    <div class="trois"><span data-in="1.6" data-anim="scale">1</span><span data-in="1.8" data-anim="scale">2</span><span data-in="2.0" data-anim="scale">3</span></div>
+  </div>
+
+  <!-- B · 3,2 à 7 s : au guichet -->
+  <div class="scene" data-in="3.2" data-dur="0.3" data-out="7.0" data-anim="fade" data-zoom="1,1.03">
+    <div class="m-haut">
+      <div class="kicker" data-in="3.3" data-anim="wipe">1 · Au guichet</div>
+      <div class="titre" data-in="3.45" data-dur="0.8" data-anim="words">«&nbsp;Votre attestation <em>d'assurance&nbsp;?&nbsp;»</em></div>
+    </div>
+    <div class="m-carte" data-in="4.5" data-dur="0.6" data-anim="drop">
+      <div class="notif or" data-in="4.5" data-dur="0.01" data-anim="fade"><div class="ico"><img src="../../kazaia-icone.png" alt=""></div><div style="flex:1"><div class="app"><span>KAZAIA · CONTRATS</span><span>Ouvert</span></div><div class="msg">Assurance habitation</div><div class="det">Attestation jointe · prise en photo en mars.</div></div></div>
+    </div>
+    <div class="m-bas" data-in="5.4" data-anim="up">Sur ton téléphone, <b>en quelques secondes.</b><br>Pas de pochette à fouiller.</div>
+  </div>
+
+  <!-- C · 7 à 10,8 s : avant les vacances -->
+  <div class="scene" data-in="7.0" data-dur="0.3" data-out="10.8" data-anim="fade" data-zoom="1,1.03">
+    <div class="m-haut">
+      <div class="kicker" data-in="7.1" data-anim="wipe">2 · Avant les vacances</div>
+      <div class="titre" data-in="7.25" data-dur="0.8" data-anim="words">La carte d'identité de Léa <em>expire.</em></div>
+    </div>
+    <div class="m-carte" data-in="8.2" data-dur="0.6" data-anim="drop">
+      <div class="notif or" data-in="8.2" data-dur="0.01" data-anim="fade" data-shine="8.9"><div class="ico"><img src="../../kazaia-icone.png" alt=""></div><div style="flex:1"><div class="app"><span>KAZAIA · RAPPEL</span><span>J-30</span></div><div class="msg">Carte d'identité de Léa expire</div><div class="det">À renouveler avant la date d'expiration.</div></div></div>
+    </div>
+    <div class="jours"><span data-in="8.9" data-anim="scale">J-30</span><span data-in="9.1" data-anim="scale">J-7</span></div>
+    <div class="m-bas" data-in="9.3" data-anim="up">Prévenu <b>avant</b>, pas à l'aéroport.</div>
+  </div>
+
+  <!-- D · 10,8 à 14,6 s : la panne -->
+  <div class="scene" data-in="10.8" data-dur="0.3" data-out="14.6" data-anim="fade" data-zoom="1,1.03">
+    <div class="m-haut">
+      <div class="kicker" data-in="10.9" data-anim="wipe">3 · Un mardi soir</div>
+      <div class="titre" data-in="11.05" data-dur="0.8" data-anim="words">L'aspirateur <em>tombe en panne.</em></div>
+    </div>
+    <div class="m-carte" data-in="12.0" data-dur="0.6" data-anim="drop">
+      <div class="notif or" data-in="12.0" data-dur="0.01" data-anim="fade" data-shine="12.7"><div class="ico"><img src="../../kazaia-icone.png" alt=""></div><div style="flex:1"><div class="app"><span>KAZAIA · ACHATS</span><span>Garantie</span></div><div class="msg">Aspirateur · encore sous garantie</div><div class="det">Facture jointe · date de fin de garantie notée.</div></div></div>
+    </div>
+    <div class="m-bas" data-in="12.9" data-anim="up">Tu sais tout de suite <b>si c'est couvert.</b></div>
+  </div>
+
+  <!-- E · 14,6 à 17,2 s : le vrai changement -->
+  <div class="scene" data-in="14.6" data-dur="0.3" data-out="17.2" data-anim="fade">
+    <div class="e">
+      <div class="kicker" data-in="14.7" data-anim="wipe">Le vrai changement</div>
+      <div class="titre" data-in="14.85" data-dur="0.8" data-anim="words">Tu arrêtes de <em class="or">tout garder en tête.</em></div>
+    </div>
+    <div class="e-sous" data-in="15.7" data-anim="up">Une photo. Kazaia range,<br>et te prévient au bon moment.</div>
+    <svg class="tete" viewBox="0 0 240 200" data-in="15.9" data-dur="0.6" data-anim="scale"><path d="M150 190v-34a70 70 0 1 0-92-66L40 124h20v24a16 16 0 0 0 16 16h20v26"/><path d="M118 70c-14 6-14 26 0 32M136 64c18 8 18 34 0 42"/></svg>
+  </div>
+
+  <!-- F · 17,2 à 20 s : fin -->
+  <div class="scene" data-in="17.2" data-dur="0.4" data-anim="fade">
+    <div class="f">
+      <div class="kicker" data-in="17.3" data-anim="wipe">Kazaia · ne rien oublier</div>
+      <div class="titre" data-in="17.45" data-dur="0.8" data-anim="words" style="font-size:88px">Et ta tête, <em style="display:block">elle porte combien&nbsp;?</em></div>
+      <div class="pastille" data-in="18.1" data-anim="scale" data-shine="18.6">Fais le test · kazaia.fr/verifier</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="18.4" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 314159;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(110)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+  window.onRender = function (t) {
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (50 + 110 * p.z)) % 2000 - 40, xs = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.6 + 4.5 * p.z;
+      x.globalAlpha = .3 + .55 * p.z;
+      const g = x.createRadialGradient(xs, yy, 0, xs, yy, R * 2.2); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(xs, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+})();
+</script>
+</body></html>
