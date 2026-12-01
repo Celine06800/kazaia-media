@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+  body { display: flex; flex-wrap: wrap; gap: 20px; background: #000; }
+  .couv { position: relative; width: 1080px; height: 1080px; overflow: hidden;
+    background: radial-gradient(85% 85% at 50% 38%, #1C2F57 0%, var(--navy) 52%, var(--navy-deep) 100%); }
+  .couv .halo { left: 40px; top: 20px; }
+  .couv svg { position: absolute; left: 50%; top: 50%; width: 440px; height: 440px; transform: translate(-50%, -50%);
+    fill: none; stroke: url(#or); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round;
+    filter: drop-shadow(0 0 28px rgba(230,211,163,.28)); }
+  .couv .anneau { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 2px solid rgba(201,169,96,.35); }
+
+  /* Variante B : crème, icône bleu nuit */
+  body.creme .couv { background: radial-gradient(90% 90% at 50% 35%, #FFFDF7 0%, var(--cream) 50%, var(--cream-2) 100%); }
+  body.creme .couv svg { stroke: var(--navy); filter: none; }
+  body.creme .couv .anneau { border-color: rgba(176,141,62,.45); }
+  body.creme .couv .halo, body.creme .couv .vignette { display: none; }
+  /* Variante C : or en feuille, icône bleu nuit */
+  body.or .couv { background: linear-gradient(135deg, #9C7A30 0%, #E9D49A 30%, #C9A960 50%, #F6E8BE 70%, #B08D3E 100%); }
+  body.or .couv svg { stroke: var(--navy); stroke-width: 1.3; filter: none; }
+  body.or .couv .anneau, body.or .couv .halo, body.or .couv .vignette { display: none; }
+  /* Variante D : bleu nuit, mot en Fraunces italique doré */
+  body.mot .couv svg { display: none; }
+  body.mot .couv::after { content: attr(data-mot); position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: "Fraunces"; font-style: italic; font-weight: 400; font-size: 150px; letter-spacing: -.01em;
+    background: var(--or-feuille); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .couv svg .pt { fill: url(#or); stroke: none; }
+  body.creme .couv svg .pt, body.or .couv svg .pt { fill: var(--navy); }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9D49A"/><stop offset=".45" stop-color="#C9A960"/>
+      <stop offset=".7" stop-color="#F6E8BE"/><stop offset="1" stop-color="#B08D3E"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Bulles des thèmes des tips (décembre 2026) -->
+<section class="couv" data-mot="Budget" id="c-budget"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><path d="M4 7.5h14.5a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M4 7.5 15.5 4l1 3.5"/><path d="M20 11.5h-3.6a1.75 1.75 0 0 0 0 3.5H20"/><circle class="pt" cx="16.6" cy="13.25" r=".7"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+<section class="couv" data-mot="École" id="c-ecole"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><path d="M2.8 9.2 12 5l9.2 4.2L12 13.4z"/><path d="M6.5 11.2v4.4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4"/><path d="M21.2 9.2v5.2"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+<section class="couv" data-mot="Santé" id="c-sante"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><path d="M12 20s-7.2-4.5-7.2-10.1A4.1 4.1 0 0 1 12 7.3a4.1 4.1 0 0 1 7.2 2.6C19.2 15.5 12 20 12 20z"/><path d="M7.4 12.2h2.6l1.2-2.2 1.8 4.4 1.2-2.2h2.4"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+<section class="couv" data-mot="Organisation" id="c-organisation"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3.5h6v2.4H9z"/><path d="m8 11 1.3 1.3L11.6 10M13.5 11.2H16.5M8 16l1.3 1.3 2.3-2.3M13.5 16.2H16.5"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+<section class="couv" data-mot="Charge mentale" id="c-charge-mentale"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><path d="M15.5 20.5v-3.2a6.8 6.8 0 1 0-8.6-6.6L5.3 13.6h1.8v2.3a1.6 1.6 0 0 0 1.6 1.6h1.8v3"/><path d="M12.5 7.2c1.6 0 2.8 1.1 2.8 2.5 0 1.2-1 1.9-1.9 2.2"/><circle class="pt" cx="13.4" cy="14" r=".75"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+<section class="couv" data-mot="Papiers" id="c-papiers"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4.5 4.5v12.5h-12z"/><path d="M14 3.5V8h4.5"/><path d="M9 12h6M9 15h6M9 18h3.5"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+<section class="couv" data-mot="Maison" id="c-maison"><div class="halo"></div><div class="anneau"></div>
+  <svg viewBox="0 0 24 24"><path d="M4 11 12 4.2 20 11"/><path d="M6 9.4v10.6h12V9.4"/><path d="M10 20v-5.2h4V20"/></svg>
+  <div class="vignette"></div><div class="grain"></div></section>
+</body></html>
