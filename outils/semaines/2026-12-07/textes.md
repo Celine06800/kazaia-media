@@ -100,3 +100,20 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > #chargementale #papiersadministratifs #controleroutier #vacancesdenoel #organisationfamiliale #astucemaison #kazaia
 
 - Story « À garder » (10:05, Instagram, sans texte) : kicker « À garder » · « La route des fêtes. » (« des fêtes. » en italique doré) · aperçu de la diapositive 1 · « Un des trois papiers ne sert plus. Chaque dimanche sur le compte. » · logo.
+
+## Tips du matin · mardi 08/12 → lundi 14/12 · 7:30 (contrôle du 07/12/2026)
+- Aucun tip créé cette semaine : les 7 reels de tip (préparés le 26/11, `media/tip-2026-12-08-budget.mp4` à `tip-2026-12-14-papiers.mp4`, musique de Noël intégrée, piste audio vérifiée au ffprobe) et leurs 7 stories de 7:30 existent déjà dans Metricool, tous programmés par Céline (draft false). Aucune story ajoutée (pas de doublon).
+- Bulles Instagram (règle du 25/11 ; le guide de décembre range tous les tips dans la bulle unique « Tips ») :
+
+| Jour | Thème | Tip | Son Instagram | Bulle |
+|---|---|---|---|---|
+| Mar 08/12 | Budget | Noter chaque soir les petites dépenses de la journée | 1988 · LAVLO | RAPPELS |
+| Mer 09/12 | Enfants et école | Demander la liste de fournitures de janvier avant les vacances | Night Running · Mike Block | A GARDER |
+| Jeu 10/12 | Santé | Vérifier la date des ordonnances en cours avant les fêtes | In A Neon Mood · Paul Goldo | RAPPELS |
+| Ven 11/12 | Maison et contrats | Tester chaque détecteur de fumée | Yummylicious (Instrumental) · PiNKSHGRFNGR | RAPPELS |
+| Sam 12/12 | Organisation | Faire la liste des courses du réveillon maintenant | Cafe E Cafune · Company Money | RAPPELS |
+| Dim 13/12 | Charge mentale | Choisir deux soirées, un non poli pour les autres | Too Bad (Instrumental) · Company Money | TEST |
+| Lun 14/12 | Papiers | Télécharger ses avis d'impôt et les ranger par année | Vibe Check · Jayme Stone | A GARDER |
+
+- Finition : mercredi 09/12, vendredi 11/12 (reels, tiktok déjà dans le post, musique de Noël intégrée) et dimanche 13/12 (carrousel) ont déjà l'appel « Abonne-toi… » : aucune modification.
+- Manque : reel du lundi 07/12 18:00 (La charge invisible) absent de Metricool et du dépôt.
