@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 34%, #22386a 0%, #12244a 42%, var(--navy-deep) 100%) !important; }
+  .neige { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+  em { font-style: italic; }
+  /* A : accroche */
+  .h-k { position:absolute; left:90px; right:150px; top:205px; text-align:center; }
+  .h-t { position:absolute; left:90px; right:150px; top:258px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:84px; line-height:1.05; letter-spacing:-.015em; }
+  .h-s { position:absolute; left:90px; right:150px; top:458px; text-align:center; font:500 35px/1.3 "Inter"; color:rgba(250,247,240,.78); }
+  /* Boule à neige */
+  .globe { position:absolute; left:175px; top:540px; width:670px; height:700px; transform-origin: 50% 92%; }
+  .globe svg, .globe canvas { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .trait { fill:none; stroke:url(#orf); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; filter: drop-shadow(0 0 10px rgba(230,211,163,.45)); }
+  .fin { fill:none; stroke:url(#orf); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .fenetre { fill: rgba(246,232,190,.15); }
+  /* Légende des signes */
+  .lg-k { position:absolute; left:90px; right:150px; top:1268px; text-align:center; font:600 26px "Inter"; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+  .lg { position:absolute; left:90px; right:150px; top:1314px; text-align:center; font-family:"Fraunces"; font-weight:500; font-size:52px; line-height:1.12; color:var(--cream); text-wrap:balance; }
+  .lg em { font-weight:400; color:var(--gold-light); }
+  /* B : révélation */
+  .b-k { position:absolute; left:90px; right:150px; top:230px; text-align:center; }
+  .b-t { position:absolute; left:90px; right:150px; top:282px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:96px; line-height:1.05; }
+  .b-s { position:absolute; left:90px; right:150px; top:1270px; text-align:center; font-family:"Fraunces"; font-size:52px; line-height:1.14; text-wrap:balance; }
+  .b-s2 { position:absolute; left:90px; right:150px; top:1400px; text-align:center; font:500 35px/1.3 "Inter"; color:rgba(250,247,240,.8); }
+  /* C : appel */
+  .e { position:absolute; left:90px; right:150px; top:230px; height:1220px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:34px; }
+  .e .mini { width:310px; height:347px; filter: drop-shadow(0 0 40px rgba(246,232,190,.45)); }
+  .e .titre { font-size:112px; }
+  .e .petit { font-size:38px; color:rgba(250,247,240,.8); text-wrap:balance; }
+  .e .parrain { font:500 30px/1.4 "Inter"; color:var(--gold-light); text-wrap:balance; border-top:1.5px solid rgba(201,169,96,.4); padding-top:26px; max-width:760px; }
+  .e .logo { width:380px; margin-top:4px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:400px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:760px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:900px;top:520px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1500px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1560px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+
+  <!-- Boule à neige : présente de 0 à 13,8 s -->
+  <div class="globe" data-in="-1" data-dur="0.01" data-out="13.6" data-anim="fade">
+    <svg viewBox="0 0 670 700">
+      <defs>
+        <linearGradient id="orf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9C7A30"/><stop offset=".3" stop-color="#E9D49A"/><stop offset=".5" stop-color="#C9A960"/><stop offset=".7" stop-color="#F6E8BE"/><stop offset="1" stop-color="#B08D3E"/>
+        </linearGradient>
+        <radialGradient id="verre" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="rgba(90,120,190,.18)"/><stop offset=".8" stop-color="rgba(30,50,100,.28)"/><stop offset="1" stop-color="rgba(201,169,96,.22)"/></radialGradient>
+        <linearGradient id="socle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2D52"/><stop offset="1" stop-color="#0A142C"/></linearGradient>
+        <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
+      </defs>
+      <!-- verre -->
+      <circle cx="335" cy="300" r="280" fill="url(#verre)"/>
+      <!-- sol enneigé + maison + sapin, au fil d'or -->
+      <path d="M95 430 Q335 395 575 430 L560 470 Q335 500 110 470 Z" fill="rgba(250,247,240,.16)"/>
+      <path class="fin dessin" d="M235 432 L235 330 L320 262 L405 330 L405 432"/>
+      <path class="fin dessin" d="M215 346 L320 252 L425 346"/>
+      <rect class="fenetre" x="258" y="350" width="40" height="38" rx="3"/><rect class="fin dessin" x="258" y="350" width="40" height="38" rx="3"/>
+      <path class="fin dessin" d="M338 432 L338 380 L374 380 L374 432"/>
+      <path class="fin dessin" d="M360 280 L360 248 L382 248 L382 300"/>
+      <path class="fin dessin" d="M478 432 L478 412 M478 412 L438 412 L478 352 L456 352 L478 318 L500 352 L478 352 M478 412 L518 412 L478 352"/>
+      <!-- verre (contour + reflet) -->
+      <circle class="trait dessin" cx="335" cy="300" r="280"/>
+      <path d="M170 140 Q215 80 300 58" fill="none" stroke="url(#reflet)" stroke-width="16" stroke-linecap="round"/>
+      <!-- socle -->
+      <path d="M120 520 Q335 560 550 520 L590 640 Q335 680 80 640 Z" fill="url(#socle)"/>
+      <path class="trait dessin" d="M120 520 Q335 560 550 520 L590 640 Q335 680 80 640 Z"/>
+      <path class="fin" d="M104 580 Q335 618 566 580" opacity=".7"/>
+    </svg>
+    <canvas class="flocons" width="670" height="700"></canvas>
+  </div>
+
+  <!-- A · 0 à 10,6 s : on secoue la boule à chaque signe -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="10.6" data-anim="fade">
+    <div class="h-k kicker" data-in="-1" data-dur="0.01" data-anim="fade">Le test de la boule à neige</div>
+    <div class="h-t" data-in="-1" data-dur="0.01" data-anim="fade">Chez toi, qui porte<br><em class="accent" data-shine="0.5">tous les papiers&nbsp;?</em></div>
+    <div class="h-s" data-in="0.6" data-anim="up">Pense à quelqu'un (ou à toi). Compte ses signes.</div>
+
+    <div class="lg-k" data-in="1.4" data-dur="0.3" data-anim="fade">Signe <span class="cpt">1</span> / 6</div>
+    <div class="lg" data-in="1.4"  data-out="2.75" data-dur="0.45" data-anim="blur">Connaît par cœur <em>la date du contrôle technique.</em></div>
+    <div class="lg" data-in="2.9"  data-out="4.25" data-dur="0.45" data-anim="blur">Sait où est le carnet de santé <em>de chaque enfant.</em></div>
+    <div class="lg" data-in="4.4"  data-out="5.75" data-dur="0.45" data-anim="blur">Pense aux cartes d'identité <em>avant les vacances.</em></div>
+    <div class="lg" data-in="5.9"  data-out="7.25" data-dur="0.45" data-anim="blur">Garde les tickets des cadeaux <em>de toute la famille.</em></div>
+    <div class="lg" data-in="7.4"  data-out="8.75" data-dur="0.45" data-anim="blur">Remplit la cantine, le sport, <em>la mutuelle.</em></div>
+    <div class="lg" data-in="8.9"  data-out="10.4" data-dur="0.45" data-anim="blur">Dit «&nbsp;je&nbsp;m'en&nbsp;occupe&nbsp;». <em>Et s'en occupe.</em></div>
+  </div>
+
+  <!-- B · 10,6 à 13,8 s : la neige retombe -->
+  <div class="scene" data-in="10.6" data-dur="0.3" data-out="13.8" data-anim="fade">
+    <div class="b-k kicker" data-in="10.7" data-anim="wipe">Résultat</div>
+    <div class="b-t" data-in="10.8" data-dur="0.7" data-anim="words">Un prénom <em class="accent nw">t'est venu&nbsp;?</em></div>
+    <div class="b-s" data-in="11.5" data-dur="0.5" data-anim="blur">3 signes ou plus : <em class="accent"><span class="nw">sa tête,</span> c'est cette tempête.</em></div>
+    <div class="b-s2" data-in="12.3" data-anim="up">Cette année, offre-lui un peu de calme.</div>
+  </div>
+
+  <!-- C · 13,8 à 19,5 s : le test -->
+  <div class="scene" data-in="13.8" data-dur="0.5" data-anim="fade">
+    <div class="e">
+      <svg class="mini" viewBox="0 0 250 280" data-in="13.8" data-dur="0.7" data-anim="scale">
+        <defs><linearGradient id="orf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08D3E"/><stop offset=".4" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#E9D49A"/><stop offset="1" stop-color="#9C7A30"/></linearGradient></defs>
+        <circle cx="125" cy="130" r="100" fill="rgba(60,90,160,.25)" stroke="url(#orf2)" stroke-width="4"/>
+        <path d="M45 175 Q125 160 205 175 Q125 195 45 175 Z" fill="rgba(250,247,240,.55)"/>
+        <path d="M95 172 L95 136 L125 112 L155 136 L155 172" fill="none" stroke="url(#orf2)" stroke-width="3"/>
+        <rect x="108" y="140" width="14" height="13" fill="rgba(246,232,190,.85)"/>
+        <circle cx="80" cy="95" r="3" fill="#fff"/><circle cx="165" cy="80" r="2.5" fill="#fff"/><circle cx="140" cy="60" r="2" fill="#fff"/><circle cx="100" cy="70" r="2" fill="#fff"/>
+        <path d="M48 205 Q125 222 202 205 L218 255 Q125 272 32 255 Z" fill="#1B2D52" stroke="url(#orf2)" stroke-width="3"/>
+        <!-- nœud doré -->
+        <path d="M125 226 C 95 206, 78 236, 104 244 C 112 246, 120 238, 125 230 C 130 238, 138 246, 146 244 C 172 236, 155 206, 125 226 Z" fill="url(#orf2)"/>
+        <path d="M118 236 L104 270 M132 236 L146 270" stroke="url(#orf2)" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="125" cy="232" r="8" fill="#E9D49A"/>
+      </svg>
+      <div class="kicker" data-in="14.1" data-anim="wipe">Ton vrai score sur 100 ?</div>
+      <div class="titre" data-in="14.3" data-dur="0.7" data-anim="words">Fais le <em>test.</em></div>
+      <div class="petit" data-in="14.9" data-anim="up">Et envoie-le à la personne à qui tu as pensé.</div>
+      <div class="pastille" data-in="15.4" data-anim="scale" data-shine="16.0">Lien en bio · kazaia.fr/verifier</div>
+      <div class="parrain" data-in="16.0" data-anim="up">Déjà sur Kazaia ? Avec ton lien de parrainage, elle ou il reçoit 1 mois de Premium offert.</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="16.5" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const SECOUSSES = [1.4, 2.9, 4.4, 5.9, 7.4, 8.9];
+  const globe = document.querySelector(".globe");
+  const dessins = [...document.querySelectorAll(".dessin")];
+  dessins.forEach((p) => { p.dataset.L = p.getTotalLength(); });
+  const cpt = document.querySelector(".cpt");
+  // neige du fond
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 77001;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(110)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+  // flocons dans la boule
+  const cg = document.querySelector("canvas.flocons"), g = cg.getContext("2d");
+  const CX = 335, CY = 300, RAY = 268;
+  const fb = [...Array(170)].map(() => {
+    const sx = 120 + r() * 430;
+    return { sx, sy: 430 + (r() - .5) * 2 * (18 - Math.abs(sx - 335) / 30), a: r() * 6.283, rho: 40 + r() * 210, w: (.6 + r() * 1.4) * (r() < .5 ? -1 : 1), ph: r() * 6.283, z: .4 + r() * .6, d: r() };
+  });
+  // agitation : monte à chaque secousse, retombe après 10,8 s
+  function agitation(t) {
+    let n = 0; for (const s0 of SECOUSSES) if (t >= s0) n++;
+    let a = n ? .35 + .65 * (n / 6) : .12;
+    if (n) { const last = SECOUSSES[n - 1]; a = Math.min(1, a * (.75 + .25 * eo((t - last) / .4))); }
+    if (t > 10.8) a = a * (1 - eo((t - 10.8) / 2.4));
+    return Math.max(a, t < 13 ? 0 : 0);
+  }
+  window.onRender = function (t) {
+    // tracé au fil d'or à l'ouverture
+    dessins.forEach((p) => { const L = +p.dataset.L, k = .8 + .2 * eo(t / .7); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - k); });
+    // secousse
+    let rot = 0, dx = 0;
+    for (const s0 of SECOUSSES) {
+      const u = t - s0; if (u >= 0 && u < .9) { const amp = (1 - u / .9); rot += Math.sin(u * 32) * 5 * amp; dx += Math.sin(u * 32 + 1) * 16 * amp; }
+    }
+    const calme = cl((t - 11.2) / 1.6), sc = 1 + .03 * calme;
+    globe.style.transform = `translateX(${dx}px) rotate(${rot}deg) scale(${sc})`;
+    globe.style.filter = `drop-shadow(0 0 ${30 + 40 * calme}px rgba(246,232,190,${.18 + .25 * calme}))`;
+    let n = 0; for (const s0 of SECOUSSES) if (t >= s0) n++;
+    if (cpt) cpt.textContent = Math.max(1, n);
+    // flocons de la boule
+    const A = agitation(t);
+    g.clearRect(0, 0, 670, 700);
+    g.save(); g.beginPath(); g.arc(CX, CY, RAY, 0, 6.283); g.clip();
+    for (const f of fb) {
+      const ang = f.a + f.w * t * (.6 + 1.6 * A);
+      const sx = CX + Math.cos(ang) * f.rho, sy = CY - 20 + Math.sin(ang) * f.rho * .85 + Math.sin(t * 1.3 + f.ph) * 14;
+      // à l'arrêt, les flocons tombent lentement vers le sol
+      const fall = cl(1 - A * 1.15);
+      const yFall = sy + (f.sy - sy) * eo(fall);
+      const xx = sx + (f.sx - sx) * eo(fall), yy = yFall;
+      const R = 1.6 + 3.6 * f.z;
+      g.globalAlpha = .45 + .5 * f.z;
+      const gr = g.createRadialGradient(xx, yy, 0, xx, yy, R * 2);
+      gr.addColorStop(0, f.d < .25 ? "rgba(246,232,190,1)" : "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(xx, yy, R * 2, 0, 6.283); g.fill();
+    }
+    g.restore(); g.globalAlpha = 1;
+    // neige du fond
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (45 + 100 * p.z)) % 2000 - 40, xx = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.5 + 4 * p.z;
+      x.globalAlpha = .25 + .5 * p.z;
+      const gg = x.createRadialGradient(xx, yy, 0, xx, yy, R * 2.2); gg.addColorStop(0, "rgba(255,255,255,1)"); gg.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = gg; x.beginPath(); x.arc(xx, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+})();
+</script>
+</body></html>
