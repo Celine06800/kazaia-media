@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<style>
+  body { display: flex; flex-direction: column; gap: 40px; padding: 40px; background: #555; width: max-content; }
+  .slide .grain { position: absolute; inset: 0; }
+  .nw { white-space: nowrap; }
+  canvas.neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bokeh { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(24px);
+    background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .slide:not(.sombre) .bokeh { background: radial-gradient(circle, rgba(201,169,96,.28), rgba(201,169,96,0) 70%); }
+
+  /* Boules suspendues (Noël) */
+  .boule { position: absolute; top: 44px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .boule .fil { width: 2px; background: linear-gradient(180deg, rgba(201,169,96,.2), var(--gold)); }
+  .boule .cap { width: 26px; height: 18px; border-radius: 4px 4px 2px 2px; background: var(--or-feuille); margin-top: -1px; }
+  .boule .b { width: var(--d, 110px); height: var(--d, 110px); border-radius: 50%; margin-top: -3px; position: relative; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+  .boule .b::after { content: ""; position: absolute; left: 18%; top: 14%; width: 30%; height: 22%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); }
+  .b.or    { background: radial-gradient(circle at 35% 30%, #FFF6DA 0%, #E6C878 35%, #8A6A26 100%); }
+  .b.neige { background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E9EEF7 45%, #9AA8C4 100%); }
+  .b.nuit  { background: radial-gradient(circle at 35% 30%, #7C93C8 0%, #2B4682 40%, #0D1A38 100%); border: 2px solid rgba(201,169,96,.8); }
+  .flocon { position: absolute; pointer-events: none; color: var(--gold); opacity: .35; }
+  .slide.sombre .flocon { color: var(--gold-light); opacity: .5; }
+
+  /* Route en pointillés dorés (fond des diapositives claires) */
+  svg.route { position: absolute; right: 0; bottom: 0; width: 1080px; height: 1350px; pointer-events: none; }
+
+  /* ---------- 1 · Couverture : les 3 papiers en éventail ---------- */
+  .pile { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; pointer-events: none; }
+  .papier { position: absolute; border-radius: 22px; padding: 30px 34px; color: var(--navy);
+    box-shadow: 0 34px 70px rgba(0,0,0,.5), inset 0 0 0 1.5px rgba(176,141,62,.45); }
+  .papier .h { font: 700 17px "Inter"; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-deep); }
+  .papier .ls { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .papier .ls i { display: block; height: 9px; border-radius: 5px; background: rgba(15,30,58,.14); }
+  .papier .ls i:nth-child(2n) { width: 64%; } .papier .ls i:nth-child(3n) { width: 80%; }
+  .p-permis { left: 90px; top: 170px; z-index: 2; width: 430px; height: 272px; transform: rotate(-12deg);
+    background: linear-gradient(135deg, #FFFDF8 0%, #F3E7C8 100%); display: grid; grid-template-columns: 110px 1fr; gap: 26px; align-content: start; }
+  .p-permis .h { grid-column: 1 / -1; }
+  .p-permis .em { width: 110px; height: 136px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; }
+  .p-grise { left: 410px; top: 120px; width: 520px; height: 340px; transform: rotate(4deg);
+    background: linear-gradient(160deg, #FFFFFF 0%, #ECEFF5 100%); }
+  .p-grise .h { text-align: right; }
+  .p-grise .grille { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .p-grise .grille i { display: block; height: 42px; border-radius: 6px; border: 1.5px solid rgba(15,30,58,.14); }
+  .tampon { position: absolute; right: 30px; bottom: 26px; width: 104px; height: 104px; border-radius: 50%;
+    border: 4px solid var(--gold-deep); color: var(--gold-deep); display: grid; place-items: center; transform: rotate(-14deg);
+    font: 700 26px "Inter"; letter-spacing: .08em; opacity: .85; }
+  .p-assur { left: 600px; top: 300px; z-index: 3; width: 380px; height: 250px; transform: rotate(14deg);
+    background: linear-gradient(160deg, #FFFFFF 0%, #F6F1E4 100%); }
+  .p-assur .q { position: absolute; right: 26px; top: 70px; font: italic 400 150px/1 "Fraunces"; color: var(--gold); opacity: .9; }
+  .plaque-c { position: absolute; left: 200px; top: 455px; z-index: 4; transform: rotate(-3deg); display: flex; height: 96px; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 26px 60px rgba(0,0,0,.5); border: 2.5px solid #C9A960; background: #FAF7F0; }
+  .plaque-c .bd { width: 52px; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .plaque-c .bd span { font: 700 22px "Inter"; color: var(--gold-light); }
+  .plaque-c .bd i { width: 22px; height: 22px; border-radius: 50%; border: 2px dotted var(--gold); }
+  .plaque-c .tx { padding: 0 30px; display: flex; align-items: center; font: 700 62px "Inter"; letter-spacing: .08em; color: var(--navy); }
+
+  /* ---------- Diapositives claires : la plaque ---------- */
+  .slide.claire { justify-content: flex-start; padding-top: 150px; }
+  .plaque { position: relative; align-self: flex-start; display: flex; height: 118px; border-radius: 16px; overflow: hidden;
+    background: var(--navy); border: 3px solid var(--gold); box-shadow: 0 22px 50px rgba(15,30,58,.22); }
+  .plaque .bd { width: 104px; background: var(--or-feuille); display: flex; align-items: baseline; justify-content: center; padding-top: 22px;
+    font-family: "Fraunces"; font-weight: 600; font-size: 62px; color: var(--navy); line-height: 1; }
+  .plaque .bd small { font-style: italic; font-weight: 400; font-size: 28px; }
+  .plaque .tx { display: flex; align-items: center; gap: 22px; padding: 0 44px 0 36px; font: 700 40px "Inter"; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); }
+  .plaque .tx::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(201,169,96,.8); }
+
+  .doc { margin-top: 56px; font-family: "Fraunces"; font-weight: 600; font-size: 84px; line-height: 1.05; letter-spacing: -.012em; }
+  .doc em { font-style: italic; font-weight: 400; color: var(--gold-deep); }
+  .verdict { margin-top: 30px; align-self: flex-start; display: flex; align-items: center; gap: 16px; padding: 14px 28px 14px 18px; border-radius: 999px;
+    background: rgba(201,169,96,.14); border: 1.5px solid rgba(176,141,62,.5); font: 700 22px "Inter"; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-deep); }
+  .verdict i { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; font-style: normal; color: var(--gold-light); font-size: 20px; letter-spacing: 0; }
+  .lignes { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+  .lignes div { display: flex; gap: 24px; align-items: baseline; font: 400 34px/1.4 "Inter"; color: var(--muted); }
+  .lignes div b { color: var(--ink); font-weight: 600; }
+  .lignes div::before { content: ""; flex: 0 0 14px; height: 14px; transform: translateY(-5px) rotate(45deg); background: var(--or-feuille); }
+
+  .reflexe { margin-top: 44px; position: relative; padding: 26px 34px 26px 120px; border-radius: 24px; background: #fff;
+    border: 1.5px dashed rgba(176,141,62,.65); box-shadow: 0 18px 44px rgba(15,30,58,.07); }
+  .reflexe .ico { position: absolute; left: 30px; top: 50%; margin-top: -32px; width: 64px; height: 64px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+  .reflexe .k { font: 700 19px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+  .reflexe .v { margin-top: 4px; font-family: "Fraunces"; font-style: italic; font-size: 36px; line-height: 1.18; color: var(--ink); }
+
+  .source { position: absolute; left: 110px; right: 110px; bottom: 136px; padding-top: 20px; border-top: 1.5px solid rgba(176,141,62,.3);
+    font: 400 21px/1.45 "Inter"; color: #8a91a6; }
+  .source b { font-weight: 600; color: var(--muted); }
+
+  /* ---------- 8 · Kazaia : rappels (fictifs) ---------- */
+  .liste { margin-top: 44px; background: #fff; border-radius: 32px; border: 1.5px solid rgba(176,141,62,.28); box-shadow: 0 24px 60px rgba(0,0,0,.3); overflow: hidden; color: var(--ink); }
+  .liste .entete { display: flex; justify-content: space-between; align-items: center; padding: 24px 36px; background: #F6F1E4; border-bottom: 1.5px solid rgba(176,141,62,.25); }
+  .liste .entete .t { font-family: "Fraunces"; font-weight: 600; font-size: 38px; }
+  .liste .entete small { font: 600 19px "Inter"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
+  .liste .l { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 24px 36px; border-top: 1.5px solid rgba(176,141,62,.18); }
+  .liste .l:first-of-type { border-top: 0; }
+  .liste .t2 { font: 600 30px "Inter"; }
+  .liste .t2 small { display: block; font: 400 23px "Inter"; color: var(--muted); margin-top: 4px; }
+  .liste .d { text-align: right; font-family: "Fraunces"; font-style: italic; font-size: 30px; color: var(--gold-deep); white-space: nowrap; }
+  .liste .p { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .liste .p span { font: 700 18px "Inter"; padding: 7px 12px; border-radius: 999px; background: var(--navy); color: var(--gold-pale); }
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="fl" viewBox="-50 -50 100 100">
+      <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+        <path id="br" d="M0 0 V-44 M0 -26 L-11 -37 M0 -26 L11 -37 M0 -12 L-9 -21 M0 -12 L9 -21"/>
+        <use href="#br" transform="rotate(60)"/><use href="#br" transform="rotate(120)"/>
+        <use href="#br" transform="rotate(180)"/><use href="#br" transform="rotate(240)"/><use href="#br" transform="rotate(300)"/>
+      </g>
+    </symbol>
+    <symbol id="cle" viewBox="0 0 64 64">
+      <g fill="none" stroke="#E6D3A3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="22" cy="32" r="11"/><path d="M33 32 H56 M48 32 V40 M42 32 V38"/>
+      </g>
+    </symbol>
+    <symbol id="etoile" viewBox="0 0 64 64">
+      <path d="M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z" fill="#C9A960"/>
+    </symbol>
+    <symbol id="route" viewBox="0 0 1080 1350">
+      <path d="M1180 760 C 900 900, 860 1040, 1000 1400" fill="none" stroke="rgba(176,141,62,.32)" stroke-width="4" stroke-dasharray="26 22" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1 · Accroche (sombre) -->
+<section class="slide sombre" style="justify-content:flex-end; padding-bottom:200px">
+  <canvas class="neige" width="1080" height="1350" data-n="120"></canvas>
+  <div class="bokeh" style="width:260px;height:260px;left:-60px;top:80px"></div>
+  <div class="bokeh" style="width:200px;height:200px;left:880px;top:560px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:80px;top:520px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:900px;top:40px"></div>
+  <div class="boule" style="left:110px"><div class="fil" style="height:70px"></div><div class="cap"></div><div class="b nuit" style="--d:70px"></div></div>
+  <div class="pile">
+    <div class="papier p-permis"><div class="h">Permis de conduire</div>
+      <div class="em"><svg width="60" height="60"><use href="#etoile"/></svg></div>
+      <div class="ls"><i></i><i></i><i></i><i></i></div></div>
+    <div class="papier p-grise"><div class="h">Certificat d'immatriculation</div>
+      <div class="grille"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ls" style="margin-top:18px; width:60%"><i></i><i></i></div>
+      <div class="tampon">CT</div></div>
+    <div class="papier p-assur"><div class="h">Attestation<br>d'assurance</div>
+      <div class="ls" style="width:55%"><i></i><i></i><i></i></div><div class="q">?</div></div>
+    <div class="plaque-c"><div class="bd"><i></i><span>F</span></div><div class="tx">NO-251-EL</div></div>
+  </div>
+  <div class="kicker">À garder · route des fêtes</div>
+  <div class="titre" style="margin-top:30px; font-size:78px">Contrôle sur la route des&nbsp;fêtes.<br><em>Un de ces 3 papiers ne sert&nbsp;plus.</em></div>
+  <div class="filet" style="margin-top:40px"></div>
+  <div class="petit" style="margin-top:30px; font-size:34px">Ce qu'on peut te demander, ce qu'on ne te demande plus, et la règle de&nbsp;l'hiver.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 2 · Permis -->
+<section class="slide claire">
+  <svg class="route"><use href="#route"/></svg>
+  <div class="bokeh" style="width:220px;height:220px;left:780px;top:40px"></div>
+  <div class="boule" style="left:880px"><div class="fil" style="height:90px"></div><div class="cap"></div><div class="b nuit" style="--d:90px"></div></div>
+  <svg class="flocon" style="left:770px;top:110px;width:44px;height:44px"><use href="#fl"/></svg>
+  <div class="plaque"><div class="bd">1<small>/6</small></div><div class="tx">Permis</div></div>
+  <div class="doc">Sur toi.<br><em>Et pas périmé.</em></div>
+  <div class="verdict"><i>✓</i>Obligatoire</div>
+  <div class="lignes">
+    <div><span>Le conducteur présente un permis <b>en&nbsp;cours de&nbsp;validité</b>.</span></div>
+    <div><span>Format <b>papier</b>, ou <b>numérique</b> dans l'application France&nbsp;Identité.</span></div>
+  </div>
+  <div class="reflexe"><div class="ico"><svg width="40" height="40"><use href="#cle"/></svg></div>
+    <div class="k">Le réflexe</div><div class="v">Regarde sa date de fin avant de prendre la&nbsp;route.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Quels documents du véhicule sont obligatoires lors d'un contrôle routier&nbsp;? » (F2794) · vérifié le 02/02/2026 · consulté le 07/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 3 · Carte grise -->
+<section class="slide claire">
+  <svg class="route"><use href="#route"/></svg>
+  <div class="bokeh" style="width:200px;height:200px;left:820px;top:120px"></div>
+  <svg class="flocon" style="left:900px;top:130px;width:52px;height:52px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:820px;top:240px;width:30px;height:30px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:950px;top:300px;width:38px;height:38px"><use href="#fl"/></svg>
+  <div class="plaque"><div class="bd">2<small>/6</small></div><div class="tx">Carte grise</div></div>
+  <div class="doc">Même si la voiture<br><em>n'est pas à&nbsp;toi.</em></div>
+  <div class="verdict"><i>✓</i>Obligatoire</div>
+  <div class="lignes">
+    <div><span>Tu présentes la carte grise du véhicule que tu conduis, <b>même s'il ne t'appartient pas</b>.</span></div>
+    <div><span>Une <b>copie</b> n'est acceptée que pour une <b>location de courte durée</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="ico"><svg width="40" height="40"><use href="#cle"/></svg></div>
+    <div class="k">Le réflexe</div><div class="v">Tu empruntes la voiture de tes parents&nbsp;? Vérifie qu'elle est dans la boîte à&nbsp;gants.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Quels documents du véhicule sont obligatoires lors d'un contrôle routier&nbsp;? » (F2794) · vérifié le 02/02/2026 · consulté le 07/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 4 · Assurance (la révélation) -->
+<section class="slide claire">
+  <svg class="route"><use href="#route"/></svg>
+  <div class="bokeh" style="width:240px;height:240px;left:780px;top:20px"></div>
+  <div class="boule" style="left:900px"><div class="fil" style="height:56px"></div><div class="cap"></div><div class="b or" style="--d:84px"></div></div>
+  <div class="boule" style="left:800px"><div class="fil" style="height:150px"></div><div class="cap"></div><div class="b neige" style="--d:62px"></div></div>
+  <div class="plaque"><div class="bd">3<small>/6</small></div><div class="tx">Assurance</div></div>
+  <div class="doc">La carte verte<br><em>peut rester au&nbsp;tiroir.</em></div>
+  <div class="verdict"><i>✕</i>Plus exigée depuis 2024</div>
+  <div class="lignes">
+    <div><span>Depuis le <b>1er avril 2024</b>, la carte verte n'est plus délivrée, ni exigée.</span></div>
+    <div><span>Au contrôle, on vérifie dans le <b>fichier des véhicules assurés</b> (FVA).</span></div>
+  </div>
+  <div class="reflexe"><div class="ico"><svg width="40" height="40"><use href="#cle"/></svg></div>
+    <div class="k">Le réflexe</div><div class="v">C'était lui, le papier qui ne sert plus. Le contrat, lui, reste à&nbsp;jour.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Comment prouver qu'un véhicule terrestre à moteur est assuré&nbsp;? » (F1362) · vérifié le 10/04/2026 · et F2794 · consultés le 07/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 5 · Oublié à la maison -->
+<section class="slide claire">
+  <svg class="route"><use href="#route"/></svg>
+  <div class="bokeh" style="width:200px;height:200px;left:820px;top:200px"></div>
+  <svg class="flocon" style="left:880px;top:120px;width:70px;height:70px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:960px;top:240px;width:30px;height:30px"><use href="#fl"/></svg>
+  <div class="plaque"><div class="bd">4<small>/6</small></div><div class="tx">Oubli</div></div>
+  <div class="doc">Restés à la maison&nbsp;?<br><em>Tu as 5&nbsp;jours.</em></div>
+  <div class="verdict"><i>!</i>Jusqu'à 750&nbsp;€ ensuite</div>
+  <div class="lignes">
+    <div><span>Pas de papiers sur le moment&nbsp;: amende <b class="nw">jusqu'à 38&nbsp;€</b>.</span></div>
+    <div><span>Tu es invité à les présenter <b>dans les 5&nbsp;jours</b>.</span></div>
+    <div><span>Passé ce délai&nbsp;: amende <b>jusqu'à 750&nbsp;€</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="ico"><svg width="40" height="40"><use href="#cle"/></svg></div>
+    <div class="k">Le réflexe</div><div class="v">Permis et carte grise, ensemble, la veille du&nbsp;départ.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Quels documents du véhicule sont obligatoires lors d'un contrôle routier&nbsp;? » (F2794) · vérifié le 02/02/2026 · consulté le 07/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 6 · Contrôle technique -->
+<section class="slide claire">
+  <svg class="route"><use href="#route"/></svg>
+  <div class="bokeh" style="width:220px;height:220px;left:800px;top:60px"></div>
+  <svg class="flocon" style="left:900px;top:250px;width:56px;height:56px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:820px;top:330px;width:30px;height:30px"><use href="#fl"/></svg>
+  <div class="plaque"><div class="bd">5<small>/6</small></div><div class="tx">Contrôle technique</div></div>
+  <div class="doc">La date est<br><em>sur la carte&nbsp;grise.</em></div>
+  <div class="verdict"><i>2</i>Valable 2 ans (voiture)</div>
+  <div class="lignes">
+    <div><span>Un tampon y indique la <b>date limite de validité</b> du&nbsp;contrôle.</span></div>
+    <div><span>Rouler sans contrôle valide&nbsp;: en général <b>135&nbsp;€</b> d'amende, et une <b>immobilisation</b> possible.</span></div>
+  </div>
+  <div class="reflexe"><div class="ico"><svg width="40" height="40"><use href="#cle"/></svg></div>
+    <div class="k">Le réflexe</div><div class="v">Personne ne te le rappelle. Note la date&nbsp;quelque&nbsp;part.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Contrôle technique d'une voiture (catégorie M1) » (F2878) · vérifié le 01/01/2026 · consulté le 07/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 7 · Montagne -->
+<section class="slide claire">
+  <svg class="route"><use href="#route"/></svg>
+  <div class="bokeh" style="width:240px;height:240px;left:760px;top:140px"></div>
+  <svg class="flocon" style="left:840px;top:150px;width:60px;height:60px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:950px;top:110px;width:28px;height:28px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:930px;top:290px;width:42px;height:42px"><use href="#fl"/></svg>
+  <div class="plaque"><div class="bd">6<small>/6</small></div><div class="tx">Montagne</div></div>
+  <div class="doc">Direction le ski&nbsp;?<br><em>Pense au coffre.</em></div>
+  <div class="verdict"><i>❄</i>Jusqu'au 31 mars 2027</div>
+  <div class="lignes">
+    <div><span>Dans les communes listées par les préfets de <b>34&nbsp;départements</b> de montagne.</span></div>
+    <div><span><b>4 pneus hiver</b> (marquage 3PMSF), ou des <b>chaînes</b> ou <b>chaussettes à neige</b> dans le&nbsp;coffre.</span></div>
+  </div>
+  <div class="reflexe"><div class="ico"><svg width="40" height="40"><use href="#cle"/></svg></div>
+    <div class="k">Le réflexe</div><div class="v">Vérifie si ta destination est sur la liste avant de&nbsp;partir.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Pneus hiver, chaînes : quelles sont vos obligations jusqu'au 31 mars 2027&nbsp;? » (A14389) · publié le 20/10/2026 · consulté le 07/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 8 · Kazaia + appel à l'action (sombre) -->
+<section class="slide sombre" style="justify-content:flex-start; padding-top:130px">
+  <canvas class="neige" width="1080" height="1350" data-n="90"></canvas>
+  <div class="bokeh" style="width:240px;height:240px;left:820px;top:40px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:-40px;top:900px"></div>
+  <div class="boule" style="left:900px"><div class="fil" style="height:60px"></div><div class="cap"></div><div class="b or" style="--d:86px"></div></div>
+  <div class="kicker">Et le reste de l'année&nbsp;?</div>
+  <div class="titre" style="margin-top:28px; font-size:68px"><span class="nw">Tu notes la date une fois.</span><br><em>Kazaia te&nbsp;prévient.</em></div>
+  <div class="liste">
+    <div class="entete"><div class="t">Prochaines échéances</div><small>Exemple fictif</small></div>
+    <div class="l"><div class="t2">Contrôle technique · Clio<small>la voiture de la famille</small></div><div><div class="d">mars 2027</div><div class="p"><span>J-30</span><span>J-7</span></div></div></div>
+    <div class="l"><div class="t2">Permis de conduire · Léa<small>fin de validité</small></div><div><div class="d">juin 2027</div><div class="p"><span>J-30</span><span>J-7</span></div></div></div>
+  </div>
+  <div class="titre" style="margin-top:56px; font-size:54px; text-align:center">Le papier que tu as déjà cherché <em>au fond de la boîte à&nbsp;gants&nbsp;?</em></div>
+  <div class="petit" style="margin-top:18px; font-size:30px; text-align:center">Raconte-nous en commentaire. Et ton score de charge mentale sur 100&nbsp;: kazaia.fr/verifier, lien en&nbsp;bio.</div>
+  <div class="grain"></div><div class="pied"><img src="../../kazaia-logo.png" alt="Kazaia" style="width:170px"><span>Ne rien oublier.</span></div>
+</section>
+
+<script>
+  document.querySelectorAll("canvas.neige").forEach((c, k) => {
+    const g = c.getContext("2d"); let s = 13 + k * 29;
+    const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const n = +c.dataset.n || 100;
+    for (let i = 0; i < n; i++) {
+      const x = r() * c.width, y = r() * c.height, d = 1 + r() * 3.2, a = .25 + r() * .55;
+      g.beginPath(); g.arc(x, y, d, 0, Math.PI * 2);
+      g.fillStyle = `rgba(250,247,240,${a})`; g.shadowColor = "rgba(250,247,240,.8)"; g.shadowBlur = d * 3; g.fill();
+    }
+  });
+</script>
+</body></html>

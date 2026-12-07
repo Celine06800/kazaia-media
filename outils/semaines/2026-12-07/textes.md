@@ -64,3 +64,39 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #garantie #extensiondegarantie #cadeaudenoel #noel #papiersadministratifs #chargementale #kazaia
+
+## Dimanche 13/12 · 10:00 · À garder · carrousel 8 diapositives (Instagram + Facebook) + story bulle « À garder » (10:05)
+- Préparé le 07/12/2026 par la tâche « dimanche ». Pas de decisions.md cette semaine ; le plan de décembre (doc « Réseaux de décembre 2026 ») prévoit pour le 13/12 « Carrousel À garder + story » sans sujet. Sujet choisi : départs en voiture pour les fêtes.
+- Sujet : « Contrôle sur la route des fêtes : les papiers qu'on peut te demander » (nouveau : ne recoupe ni « 5 signes », ni « papiers gardés pour rien », ni « 6 papiers en 2 minutes », ni « 4 dates avant le 1er janvier », ni « papiers des enfants avant Noël », ni « garanties des cadeaux » ; le 27/12 est réservé aux contrats du 1er janvier).
+- Décor de Noël (décembre) : boules or / nuit / neige, flocons, neige et lumières floues. Mise en page nouvelle : couverture = permis, carte grise et attestation d'assurance en éventail (la dernière marquée d'un « ? ») + plaque fictive « NO-251-EL » ; diapositives claires = une plaque d'immatriculation bleu nuit à bande or (1/6 à 6/6), un verdict en pastille, un encadré « Le réflexe », une route en pointillés dorés.
+- Décisions du bilan du 20/11 appliquées (prioritaires sur la consigne de la tâche) : pas de « Enregistre ce post » ; dernière diapositive = question ouverte en commentaire + test en bio (kazaia.fr/verifier).
+- Fichiers : `media/2026-12-07-route-des-fetes-1.png` à `-8.png` (source `dimanche-route-des-fetes.html`) ; story `media/2026-12-07-story-a-garder-1.png` (source `story-a-garder.html`).
+- Rendu : `node outils/render-slides.mjs outils/semaines/2026-12-07/dimanche-route-des-fetes.html media 2026-12-07-route-des-fetes` · `node outils/render-stories.mjs outils/semaines/2026-12-07/story-a-garder.html media 2026-12-07-story-a-garder story`
+- Diapositives :
+  1. (sombre) « À garder · route des fêtes » · « Contrôle sur la route des fêtes. Un de ces 3 papiers ne sert plus. » · « Ce qu'on peut te demander, ce qu'on ne te demande plus, et la règle de l'hiver. »
+  2. 1/6 Permis · « Sur toi. Et pas périmé. » · Obligatoire · en cours de validité ; papier ou numérique (France Identité). Réflexe : regarde sa date de fin. Source F2794.
+  3. 2/6 Carte grise · « Même si la voiture n'est pas à toi. » · Obligatoire · copie acceptée seulement pour une location de courte durée. Réflexe : la voiture des parents. Source F2794.
+  4. 3/6 Assurance · « La carte verte peut rester au tiroir. » · Plus exigée depuis 2024 · depuis le 1er avril 2024, ni délivrée ni exigée ; vérification au fichier des véhicules assurés (FVA). Sources F1362, F2794.
+  5. 4/6 Oubli · « Restés à la maison ? Tu as 5 jours. » · amende jusqu'à 38 € sur le moment ; 5 jours pour présenter ; ensuite jusqu'à 750 €. Source F2794.
+  6. 5/6 Contrôle technique · « La date est sur la carte grise. » · valable 2 ans (voiture) ; tampon = date limite ; sans CT valide : en général 135 €, immobilisation possible. Source F2878.
+  7. 6/6 Montagne · « Direction le ski ? Pense au coffre. » · jusqu'au 31 mars 2027, communes listées par les préfets de 34 départements ; 4 pneus hiver 3PMSF, ou chaînes / chaussettes à neige dans le coffre. Source A14389.
+  8. (sombre) « Tu notes la date une fois. Kazaia te prévient. » · échéances fictives : Contrôle technique · Clio (mars 2027) et Permis de conduire · Léa (juin 2027), pastilles J-30 / J-7 · « Le papier que tu as déjà cherché au fond de la boîte à gants ? » · commentaire + kazaia.fr/verifier, lien en bio.
+- Sources (service-public.fr), consultées le 07/12/2026 :
+  - « Quels documents du véhicule sont obligatoires lors d'un contrôle routier ? » (F2794, https://www.service-public.gouv.fr/particuliers/vosdroits/F2794), « Vérifié le 02 février 2026 ».
+  - « Comment prouver qu'un véhicule terrestre à moteur est assuré ? » (F1362, https://www.service-public.gouv.fr/particuliers/vosdroits/F1362), « Vérifié le 10 avril 2026 ».
+  - « Contrôle technique d'une voiture (catégorie M1) » (F2878, https://www.service-public.gouv.fr/particuliers/vosdroits/F2878), « Vérifié le 01 janvier 2026 ».
+  - « Pneus hiver, chaînes : quelles sont vos obligations jusqu'au 31 mars 2027 ? » (A14389, https://www.service-public.gouv.fr/particuliers/actualites/A14389), « Publié le 20 octobre 2026 ».
+- Kazaia (dépôt kazaia, main, lecture seule) : événement `vehicle_ct` « Contrôle technique — {véhicule} » depuis `ctNextDate` et pièce d'identité « Permis de conduire » avec date d'expiration (src/lib/events.ts) ; e-mails J-30 / J-7 (plans.ts « Emails de rappel J-30 / J-7 »). Aucun prix, essai, formule ni nombre de questions cité.
+- Texte publié :
+
+> Contrôle sur la route des fêtes : un de ces 3 papiers ne sert plus 🚗
+>
+> Permis, carte grise, attestation d'assurance… Avant de charger les cadeaux dans le coffre, voici ce qu'on peut vraiment te demander au bord de la route, ce qu'on ne te demande plus depuis 2024, ce que tu risques si tout est resté à la maison, et la règle de l'hiver si tu montes au ski. Règles vérifiées sur service-public.fr.
+>
+> Et toi, le papier que tu as déjà cherché au fond de la boîte à gants ? Raconte-nous en commentaire. Ton score de charge mentale sur 100 : lien en bio.
+>
+> Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
+>
+> #chargementale #papiersadministratifs #controleroutier #vacancesdenoel #organisationfamiliale #astucemaison #kazaia
+
+- Story « À garder » (10:05, Instagram, sans texte) : kicker « À garder » · « La route des fêtes. » (« des fêtes. » en italique doré) · aperçu de la diapositive 1 · « Un des trois papiers ne sert plus. Chaque dimanche sur le compte. » · logo.
