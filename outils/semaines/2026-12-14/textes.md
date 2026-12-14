@@ -97,3 +97,20 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > #chargementale #noel #donation #papiersadministratifs #organisationfamiliale #grandsparents #kazaia
 
 - Story « À garder » (10:05, Instagram, sans texte) : kicker « À garder » · « L'enveloppe de Noël. » (« de Noël. » en italique doré) · aperçu de la diapositive 1 · « Cadeau ou donation ? 6 règles. Chaque dimanche sur le compte. » · logo ; boules et neige de Noël.
+
+## Tips du matin · mardi 15/12 → lundi 21/12 · 7:30 (contrôle du 14/12/2026)
+- Aucun tip créé cette semaine : les 7 reels de tip (préparés le 26/11, `media/tip-2026-12-15-budget.mp4` à `tip-2026-12-21-papiers.mp4`, gabarit enneigé `outils/semaines/2026-12-tips/`, musique de Noël intégrée, piste audio AAC vérifiée au ffprobe, 10 s) et leurs 7 stories de 7:30 existent déjà dans Metricool, tous programmés par Céline (draft false). Aucune story ajoutée (pas de doublon).
+- Bulles Instagram (règle du 25/11) :
+
+| Jour | Thème | Tip | Son Instagram | Bulle |
+|---|---|---|---|---|
+| Mar 15/12 | Budget | Cadeau payé en plusieurs fois : noter chaque échéance dans l'agenda dès l'achat | Stories · Chela Rivas | RAPPELS |
+| Mer 16/12 | Enfants et école | Scanner chaque bulletin dès réception, un dossier par enfant et par année | Set Me Free · Chela Rivas | A GARDER |
+| Jeu 17/12 | Santé | Une trousse des vacances prête, avec les traitements en cours et leur ordonnance | Shattered Glasses · Zeefellaz | A GARDER |
+| Ven 18/12 | Maison et contrats | Colis abîmé : photos du carton tout de suite, signaler au vendeur | 1988 · LAVLO | A GARDER |
+| Sam 19/12 | Organisation | Une liste de valise enregistrée dans le téléphone, reprise à chaque départ | Night Running · Mike Block | A GARDER |
+| Dim 20/12 | Charge mentale | Rayer une chose de sa liste : Noël serein plutôt que parfait | In A Neon Mood · Paul Goldo | TEST |
+| Lun 21/12 | Papiers | Photographier chaque carte cadeau avec sa date limite | Yummylicious (Instrumental) · PiNKSHGRFNGR | RAPPELS |
+
+- Finition : mercredi 16/12 (reel, programmé par Céline), vendredi 18/12 (reel, brouillon) et dimanche 20/12 (carrousel, brouillon) ont déjà l'appel « Abonne-toi… » ; les deux reels ont déjà TikTok dans le post et la musique de Noël intégrée (piste audio vérifiée) : aucune modification.
+- Manque : reel du lundi 14/12 18:00 (La charge invisible) absent de Metricool et du dépôt.
