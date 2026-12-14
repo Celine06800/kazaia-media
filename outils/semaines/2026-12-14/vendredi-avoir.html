@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 30%, #22386a 0%, #12244a 42%, var(--navy-deep) 100%) !important; }
+  .neige { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+  /* le bon d'avoir (commun aux scènes A et C) */
+  .bon { position:absolute; left:200px; width:640px; height:330px; background:#FBF8F1; color:#2A3350; border-radius:10px;
+    box-shadow:0 34px 70px rgba(0,0,0,.5); overflow:visible; }
+  .bon .talon { position:absolute; left:0; top:0; bottom:0; width:150px; border-right:3px dashed rgba(42,51,80,.28);
+    display:flex; align-items:center; justify-content:center; }
+  .bon .talon span { transform:rotate(-90deg); font:700 30px "Inter"; letter-spacing:.34em; color:#8C6B22; white-space:nowrap; }
+  .bon .corps { position:absolute; left:186px; right:34px; top:34px; }
+  .bon .mag { font:600 24px "Inter"; letter-spacing:.24em; text-transform:uppercase; color:#8A90A6; }
+  .bon .mt { margin-top:8px; font:600 96px/1 "Fraunces"; color:#0F1E3A; letter-spacing:-.02em; }
+  .bon .li { margin-top:16px; font:500 27px/1.5 "Inter"; color:#2A3350; }
+  .bon .li b { color:#8C6B22; }
+  .bon .encoche { position:absolute; left:136px; width:30px; height:30px; border-radius:50%; background:#12244a; }
+  .noeud { position:absolute; right:-34px; top:-46px; width:150px; height:120px; overflow:visible; }
+  .tampon { position:absolute; right:22px; bottom:20px; padding:6px 20px; border:6px solid #A3363A; border-radius:14px; color:#A3363A;
+    font:800 48px "Inter"; letter-spacing:.14em; transform:rotate(-8deg); opacity:0; mix-blend-mode:multiply; }
+  /* A */
+  .a { position:absolute; left:90px; right:150px; top:230px; text-align:center; }
+  .a .titre { margin-top:30px; font-size:92px; line-height:1.06; }
+  .a .titre em { display:block; }
+  .a-qui { position:absolute; left:90px; right:150px; top:1290px; text-align:center; font:500 34px/1.45 "Inter"; color:rgba(250,247,240,.75); }
+  /* B : l'année qui passe */
+  .b { position:absolute; left:90px; right:150px; top:240px; text-align:center; }
+  .b .titre { margin-top:26px; font-size:100px; line-height:1.05; }
+  .cal { position:absolute; left:120px; width:780px; top:620px; display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
+  .mois { height:170px; border-radius:22px; border:1.5px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font:600 34px "Inter"; color:rgba(250,247,240,.35); }
+  .mois small { font:500 22px "Inter"; letter-spacing:.16em; color:rgba(250,247,240,.3); }
+  .mois.fin { position:relative; }
+  .annee { position:absolute; left:90px; right:150px; top:1240px; text-align:center; font:600 46px "Fraunces"; color:var(--cream); }
+  .b-bas { position:absolute; left:90px; right:150px; top:1330px; text-align:center; font:500 36px/1.4 "Inter"; color:rgba(250,247,240,.78); }
+  /* C */
+  .c { position:absolute; left:90px; right:150px; top:240px; text-align:center; }
+  .c .titre { margin-top:26px; font-size:96px; line-height:1.05; }
+  .c-bas { position:absolute; left:90px; right:150px; top:1240px; text-align:center; }
+  .c-bas .gros { font:600 80px "Fraunces"; }
+  .c-bas .pt { margin-top:18px; font:500 34px/1.4 "Inter"; color:rgba(250,247,240,.75); }
+  /* D : la règle */
+  .d { position:absolute; left:90px; right:150px; top:240px; text-align:center; }
+  .unan { margin-top:10px; font:600 230px/1 "Fraunces"; letter-spacing:-.03em; }
+  .d-t { position:absolute; left:90px; right:150px; top:620px; text-align:center; font-family:"Fraunces"; font-size:62px; line-height:1.14; text-wrap:balance; }
+  .d-t em { font-style:italic; color:var(--gold-light); }
+  .regles { position:absolute; left:120px; right:180px; top:880px; display:flex; flex-direction:column; gap:22px; align-items:center; }
+  .regles span { width:680px; text-align:center; padding:22px 30px; border-radius:24px; font:600 38px/1.25 "Fraunces"; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.16); }
+  .regles span.cible { border:3px solid #E6D3A3; background:linear-gradient(135deg, rgba(201,169,96,.36), rgba(201,169,96,.10)); box-shadow:0 0 70px rgba(201,169,96,.30); color:var(--gold-pale); }
+  .src { position:absolute; left:90px; right:150px; top:1400px; text-align:center; font:400 28px "Inter"; color:rgba(250,247,240,.55); }
+  /* E : Kazaia */
+  .e { position:absolute; left:90px; right:150px; top:250px; text-align:center; }
+  .e .titre { margin-top:26px; font-size:90px; line-height:1.06; }
+  .e .titre em { display:block; }
+  .e-carte { position:absolute; left:90px; right:150px; top:820px; }
+  .e-carte .notif .msg { font-size:38px; } .e-carte .notif .det { font-size:31px; }
+  .jours { position:absolute; left:90px; right:150px; top:1130px; display:flex; gap:22px; justify-content:center; }
+  .jours span { padding:20px 34px; border-radius:999px; font:600 34px "Inter"; border:1.5px solid rgba(201,169,96,.6); color:var(--gold-pale); background:rgba(201,169,96,.10); }
+  .e-bas { position:absolute; left:90px; right:150px; top:1280px; text-align:center; font:500 36px/1.4 "Inter"; color:rgba(250,247,240,.8); }
+  /* F : fin */
+  .f { position:absolute; left:90px; right:150px; top:380px; height:1060px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:44px; }
+  .f .gros-noeud { width:230px; height:180px; overflow:visible; }
+  .f .logo { width:400px; margin-top:10px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:420px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:760px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:880px;top:560px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1500px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1560px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="orf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7A30"/><stop offset=".4" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#E9D49A"/><stop offset="1" stop-color="#9C7A30"/></linearGradient>
+  </defs></svg>
+
+  <!-- A · 0 à 3,6 s : l'avoir reçu après Noël -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="3.6" data-anim="fade" data-zoom="1,1.04">
+    <div class="a">
+      <div class="kicker" data-in="-1" data-dur="0.01" data-anim="fade">Témoignage · situation fictive</div>
+      <div class="titre" data-in="-1" data-dur="0.01" data-anim="fade">«&nbsp;Mon cadeau<br>de Noël&nbsp;? <em class="or">Un avoir de 59&nbsp;€.&nbsp;»</em></div>
+    </div>
+    <div class="bon" id="bonA" style="top:780px">
+      <div class="talon"><span>AVOIR</span></div>
+      <div class="encoche" style="top:-15px"></div><div class="encoche" style="bottom:-15px"></div>
+      <div class="corps">
+        <div class="mag">Boutique Lumière</div>
+        <div class="mt">59,00&nbsp;€</div>
+        <div class="li">Émis le <b>27/12/2024</b><br>Valable 1 an</div>
+      </div>
+      <svg class="noeud" viewBox="0 0 150 120"><path d="M75 60 C40 10 5 20 20 55 C30 78 60 70 75 60 C90 70 120 78 130 55 C145 20 110 10 75 60 Z" fill="url(#orf)"/><path d="M75 60 L50 115 M75 60 L102 112" stroke="url(#orf)" stroke-width="12" stroke-linecap="round"/><circle cx="75" cy="60" r="13" fill="#C9A960"/></svg>
+    </div>
+    <div class="a-qui" data-in="1.3" data-anim="up">Inès (prénom fictif) · un pull trop petit,<br>échangé juste après Noël</div>
+  </div>
+
+  <!-- B · 3,6 à 7,4 s : l'année passe -->
+  <div class="scene" data-in="3.6" data-dur="0.3" data-out="7.4" data-anim="fade">
+    <div class="b">
+      <div class="kicker" data-in="3.7" data-anim="wipe">Puis l'année passe</div>
+      <div class="titre" data-in="3.85" data-dur="0.7" data-anim="words">Rangé. <em>Oublié.</em></div>
+    </div>
+    <div class="cal" id="cal">
+      <div class="mois">janv.<small>2025</small></div><div class="mois">févr.<small>2025</small></div><div class="mois">mars<small>2025</small></div><div class="mois">avr.<small>2025</small></div>
+      <div class="mois">mai<small>2025</small></div><div class="mois">juin<small>2025</small></div><div class="mois">juil.<small>2025</small></div><div class="mois">août<small>2025</small></div>
+      <div class="mois">sept.<small>2025</small></div><div class="mois">oct.<small>2025</small></div><div class="mois">nov.<small>2025</small></div><div class="mois fin">déc.<small>27 · FIN</small></div>
+    </div>
+    <div class="b-bas" data-in="6.3" data-anim="up">Le 27/12/2025, sa validité s'arrête.<br>Personne ne le voit passer.</div>
+  </div>
+
+  <!-- C · 7,4 à 11 s : en caisse -->
+  <div class="scene" data-in="7.4" data-dur="0.3" data-out="11.0" data-anim="fade" data-zoom="1,1.03">
+    <div class="c">
+      <div class="kicker" data-in="7.5" data-anim="wipe">Décembre 2026 · en caisse</div>
+      <div class="titre" data-in="7.65" data-dur="0.7" data-anim="words">«&nbsp;Il est périmé, <em class="nw">madame.&nbsp;»</em></div>
+    </div>
+    <div class="bon" id="bonC" style="top:740px" data-shake="8.85,9.15">
+      <div class="talon"><span>AVOIR</span></div>
+      <div class="encoche" style="top:-15px"></div><div class="encoche" style="bottom:-15px"></div>
+      <div class="corps">
+        <div class="mag">Boutique Lumière</div>
+        <div class="mt">59,00&nbsp;€</div>
+        <div class="li">Émis le <b>27/12/2024</b><br>Valable 1 an</div>
+      </div>
+      <div class="tampon" id="tampon">EXPIRÉ</div>
+    </div>
+    <div class="c-bas">
+      <div class="gros or" data-in="9.4" data-dur="0.5" data-anim="scale" data-shine="9.9">59&nbsp;€ envolés.</div>
+      <div class="pt" data-in="9.9" data-anim="up">Il dormait dans son portefeuille.</div>
+    </div>
+  </div>
+
+  <!-- D · 11 à 14,6 s : la règle -->
+  <div class="scene" data-in="11.0" data-dur="0.3" data-out="14.6" data-anim="fade">
+    <div class="d">
+      <div class="kicker" data-in="11.1" data-anim="wipe">La règle, en général</div>
+      <div class="unan or" data-in="11.2" data-dur="0.5" data-anim="scale" data-shine="11.8">1&nbsp;an</div>
+    </div>
+    <div class="d-t" data-in="11.6" data-dur="0.5" data-anim="blur">Un avoir est <em>en principe</em> valable 1&nbsp;an.</div>
+    <div class="regles">
+      <span data-in="12.3" data-anim="left">Pas obligatoire pour le magasin</span>
+      <span class="cible" data-in="12.55" data-anim="left" data-shine="13.2">Il sert pour un prochain achat</span>
+      <span data-in="12.8" data-anim="left">Défectueux&nbsp;? Remboursement.</span>
+    </div>
+    <div class="src" data-in="12.9" data-anim="fade">Source : service-public.fr · situation fictive</div>
+  </div>
+
+  <!-- E · 14,6 à 17,4 s : Kazaia -->
+  <div class="scene" data-in="14.6" data-dur="0.3" data-out="17.4" data-anim="fade" data-zoom="1.02,1">
+    <div class="e">
+      <div class="kicker" data-in="14.7" data-anim="wipe">Avec Kazaia</div>
+      <div class="titre" data-in="14.85" data-dur="0.7" data-anim="words">L'avoir a sa date. <em>Et son rappel.</em></div>
+    </div>
+    <div class="e-carte" data-in="15.3" data-dur="0.6" data-anim="drop">
+      <div class="notif or" data-in="15.3" data-dur="0.01" data-anim="fade" data-shine="16.0"><div class="ico"><img src="../../kazaia-icone.png" alt=""></div><div style="flex:1"><div class="app"><span>KAZAIA · RAPPEL</span><span>J-30</span></div><div class="msg">Avoir bientôt expiré<br>Boutique Lumière</div><div class="det">59,00 € · pense à l'utiliser</div></div></div>
+    </div>
+    <div class="jours"><span data-in="15.9" data-anim="scale">J-30</span><span data-in="16.1" data-anim="scale">J-7</span></div>
+    <div class="e-bas" data-in="16.3" data-anim="up">Un e-mail avant la date limite.</div>
+  </div>
+
+  <!-- F · 17,4 à 20 s -->
+  <div class="scene" data-in="17.4" data-dur="0.4" data-anim="fade">
+    <div class="f">
+      <svg class="gros-noeud" viewBox="0 0 150 120" data-in="17.4" data-dur="0.6" data-anim="scale"><path d="M75 60 C40 10 5 20 20 55 C30 78 60 70 75 60 C90 70 120 78 130 55 C145 20 110 10 75 60 Z" fill="none" stroke="url(#orf)" stroke-width="4"/><path d="M75 60 L50 115 M75 60 L102 112" stroke="url(#orf)" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="60" r="9" fill="url(#orf)"/></svg>
+      <div class="kicker" data-in="17.6" data-anim="wipe">Kazaia · ne rien oublier</div>
+      <div class="titre" data-in="17.8" data-dur="0.8" data-anim="words" style="font-size:90px">30 jours d'essai <em style="display:block">sans carte bancaire.</em></div>
+      <div class="pastille" data-in="18.5" data-anim="scale" data-shine="19.0">Lien en bio · kazaia.fr</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="18.8" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const bonA = document.getElementById("bonA"), bonC = document.getElementById("bonC"), tampon = document.getElementById("tampon");
+  const mois = [...document.querySelectorAll("#cal .mois")];
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 271828;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(110)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+
+  window.onRender = function (t) {
+    // A : l'avoir flotte, puis glisse « dans le portefeuille »
+    const rg = eo((t - 2.5) / .8);
+    bonA.style.transform = `translateY(${Math.sin(t * 2) * 8 + 420 * rg}px) rotate(${-3 + 2 * Math.sin(t * 1.3) + 6 * rg}deg) scale(${1 - .25 * rg})`;
+    bonA.style.opacity = 1 - rg;
+    // B : les mois s'allument un à un, décembre passe au rouge
+    mois.forEach((m, i) => {
+      const on = cl((t - (4.4 + i * .15)) / .2);
+      const fin = i === 11;
+      if (fin) {
+        const red = cl((t - 6.15) / .25);
+        m.style.borderColor = red > 0 ? `rgba(196,74,78,${.5 + .5 * red})` : `rgba(230,211,163,${.15 + .7 * on})`;
+        m.style.background = red > 0 ? `rgba(163,54,58,${.35 * red})` : `rgba(201,169,96,${.22 * on})`;
+        m.style.color = `rgba(250,247,240,${.35 + .65 * on})`;
+        m.querySelector("small").style.color = red > 0 ? "#F2B4B6" : `rgba(250,247,240,${.3 + .4 * on})`;
+        m.style.transform = `scale(${1 + .08 * Math.max(0, 1 - Math.abs(t - 6.3) / .3)})`;
+        m.style.boxShadow = red > 0 ? `0 0 ${50 * red}px rgba(196,74,78,.45)` : "none";
+      } else {
+        m.style.borderColor = `rgba(230,211,163,${.14 + .5 * on})`;
+        m.style.background = `rgba(201,169,96,${.16 * on})`;
+        m.style.color = `rgba(250,247,240,${.35 + .6 * on})`;
+        m.querySelector("small").style.color = `rgba(250,247,240,${.3 + .35 * on})`;
+        m.style.transform = `scale(${1 + .06 * Math.max(0, 1 - Math.abs(t - (4.5 + i * .15)) / .2)})`;
+      }
+    });
+    // C : le bon remonte du portefeuille, tampon EXPIRÉ
+    const up = eo((t - 7.6) / .7);
+    bonC.style.transform = `translateY(${300 * (1 - up)}px) rotate(${2 * (1 - up) - 2}deg)`;
+    const tp = t - 8.8;
+    tampon.style.opacity = tp < 0 ? 0 : .9;
+    tampon.style.transform = `rotate(-8deg) scale(${tp < 0 ? 2.2 : 1 + 1.2 * Math.max(0, 1 - tp / .18)})`;
+    // neige
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (50 + 110 * p.z)) % 2000 - 40, xs = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.6 + 4.5 * p.z;
+      x.globalAlpha = .3 + .55 * p.z;
+      const gr = x.createRadialGradient(xs, yy, 0, xs, yy, R * 2.2); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = gr; x.beginPath(); x.arc(xs, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+})();
+</script>
+</body></html>

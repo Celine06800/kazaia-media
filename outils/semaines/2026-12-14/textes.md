@@ -28,3 +28,36 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #chargementale #testchargementale #noel #organisationfamiliale #viedeparent #papiersadministratifs #kazaia
+
+## Vendredi 18/12 · 18:00 · Le papier qui coûte cher · reel 20 s · musique de Noël (atlasaudio « Happy Christmas »)
+- Préparé le 14/12/2026 par la tâche « vendredi ». Pas de decisions.md cette semaine ; plan de décembre (doc « Réseaux de décembre 2026 ») : « Garde la facture du cadeau (3) » (garanties, tickets, avoirs).
+- Fichier : `media/2026-12-14-avoir-cadeau.mp4` (source `vendredi-avoir.html`).
+- Sujets évités (déjà faits) : contrôle technique (02/11, 27/11), garantie du lave-linge (09/11), reconduction, papiers d'identité (17/11), box, salle de sport, avoir de 80 € expiré (26/11, sans règle ni contexte), ticket du cadeau jeté (04/12), extension de garantie (11/12). Angle nouveau : l'avoir donné quand on échange un cadeau après Noël, et la règle (en principe 1 an, pas obligatoire, remboursement si l'article est défectueux).
+- Musique : décembre = sons/noel (décision du 26/11 ; remplace le style « nuit » de la tâche, comme les vendredis précédents). Morceau jamais utilisé dans un reel jusqu'ici ; 2 extraits fondus :
+  `ffmpeg -i outils/sons/noel/noel-atlasaudio-happy-christmas-1.mp3 -i outils/sons/noel/noel-atlasaudio-happy-christmas-2.mp3 -filter_complex "[0][1]acrossfade=d=2.5:c1=tri:c2=tri" avoir-son.mp3`
+- Rendu : `node outils/render-reel.mjs outils/semaines/2026-12-14/vendredi-avoir.html 20 media/2026-12-14-avoir-cadeau.mp4 --musique noel --son avoir-son.mp3 --accents 3.6,7.4,11.0,14.6,17.4`
+- Mise en scène nouvelle pour ce pilier (après fiche amende, règle en lignes, scooter au fil d'or, ticket qui s'envole, télé au fil d'or + frise) : un bon d'avoir crème à talon perforé et nœud doré, qui glisse « dans le portefeuille » ; un calendrier de 12 mois (2025) qui s'allument un à un sous la neige, décembre passe au rouge « 27 · FIN » ; le bon remonte en caisse, tampon « EXPIRÉ » ; « 1 an » en or en feuille. Témoignage fictif (décision du 20/11), pas de scénette de nuit, pas de « Enregistre ».
+- Déroulé :
+  - 0 s : « Témoignage · situation fictive » · « « Mon cadeau de Noël ? Un avoir de 59 €. » » + bon d'avoir (Boutique Lumière · 59,00 € · émis le 27/12/2024 · valable 1 an), visible à l'image 1 ; 1,3 s : « Inès (prénom fictif) · un pull trop petit, échangé juste après Noël » ; 2,5 s : le bon glisse et disparaît.
+  - 3,6 s : « Puis l'année passe » · « Rangé. Oublié. » ; les 12 mois de 2025 s'allument, décembre « 27 · FIN » en rouge ; « Le 27/12/2025, sa validité s'arrête. Personne ne le voit passer. »
+  - 7,4 s : « Décembre 2026 · en caisse » · « « Il est périmé, madame. » » ; tampon « EXPIRÉ » (8,8 s) ; « 59 € envolés. » · « Il dormait dans son portefeuille. »
+  - 11 s : « La règle, en général » · « 1 an » · « Un avoir est en principe valable 1 an. » · Pas obligatoire pour le magasin · Il sert pour un prochain achat · Défectueux ? Remboursement. · « Source : service-public.fr · situation fictive ».
+  - 14,6 s : « Avec Kazaia » · « L'avoir a sa date. Et son rappel. » ; rappel « Avoir bientôt expiré · Boutique Lumière · 59,00 € · pense à l'utiliser » J-30 · J-7 · « Un e-mail avant la date limite. »
+  - 17,4 s : nœud doré · « Kazaia · ne rien oublier » · « 30 jours d'essai sans carte bancaire. » · Lien en bio · kazaia.fr + logo.
+- Source : service-public.fr, « Acompte, avance, arrhes et avoir : quelles différences ? » (F31187, https://www.service-public.gouv.fr/particuliers/vosdroits/F31187), page « Vérifié le 05 août 2025 », consultée le 14/12/2026 : l'avoir « correspond à la valeur d'une marchandise que vous rendez au vendeur » ; le commerçant le propose par geste commercial « car il n'y est pas obligé par la loi » ; « sa durée de validité est en principe d'1 an » ; si le vendeur est fautif (article défectueux, livraison hors délai), on n'est pas obligé d'accepter un avoir : « Le vendeur doit vous rembourser le prix. » Inès, la boutique, les dates et le montant : fictifs.
+- Non retenu : la carte cadeau (aucune fiche service-public.fr trouvée sur sa durée de validité).
+- Kazaia (dépôt kazaia, main, lecture seule, relu le 14/12) : table `credit_notes` avec `expiryDate` « date de péremption (bon d'achat, carte cadeau…) » et pièce jointe (src/lib/db/schema.ts) ; événement `credit_expiry` « Avoir bientôt expiré — {libellé} », « {montant} € · pense à l'utiliser », ignoré une fois l'avoir utilisé (src/lib/events.ts) ; e-mails J-30 et J-7 (src/app/api/cron/reminders/route.ts, REMINDER_DELTAS = [30, 7]) ; essai 30 jours (src/app/api/trial/start/route.ts, TRIAL_DAYS = 30) ; module « Achats, Garanties & Avoirs » (src/lib/plans.ts). Aucun prix cité.
+- Couverture : 9,8 s (bon tamponné « EXPIRÉ » + « 59 € envolés. »).
+- Texte publié :
+
+> « Mon cadeau de Noël ? Un avoir de 59 €. » 🎁
+>
+> Inès échange un pull trop petit juste après Noël 2024. Le magasin lui donne un avoir, qu'elle range dans son portefeuille… et oublie. Décembre 2026, en caisse : périmé depuis un an. Situation fictive, règles réelles (service-public.fr).
+>
+> En règle générale, un avoir est valable 1 an, et le magasin n'est pas obligé d'en proposer. Si tu en reçois un en échangeant un cadeau, note sa date tout de suite.
+>
+> Avec Kazaia, l'avoir est rangé avec sa date et on te prévient par e-mail 30 jours puis 7 jours avant. 30 jours d'essai sans carte bancaire, lien en bio.
+>
+> Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
+>
+> #avoir #cadeaudenoel #noel #budgetfamilial #papiersadministratifs #chargementale #kazaia
