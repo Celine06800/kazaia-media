@@ -61,3 +61,39 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #avoir #cadeaudenoel #noel #budgetfamilial #papiersadministratifs #chargementale #kazaia
+
+## Dimanche 20/12 · 10:00 · À garder · carrousel 8 diapositives (Instagram + Facebook) + story bulle « À garder » (10:05)
+- Préparé le 14/12/2026 par la tâche « dimanche ». Pas de decisions.md cette semaine ; le plan de décembre (doc « Réseaux de décembre 2026 ») prévoit le 20/12 « Carrousel À garder, fin du concours » sans sujet. La fin du concours n'est PAS mentionnée (la tâche interdit toute promo ou concours dans ce contenu) : à poster à part si Céline le souhaite.
+- Sujet : « L'enveloppe de Noël : cadeau ou donation ? » (nouveau : ne recoupe ni « 5 signes », ni « papiers gardés pour rien », ni « 6 papiers en 2 minutes », ni « 4 dates avant le 1er janvier », ni « papiers des enfants avant Noël », ni « garanties des cadeaux », ni « route des fêtes » ; le 27/12 reste réservé aux contrats du 1er janvier).
+- Décor de Noël : neige, lumières floues, boules or / nuit / neige ; mise en page nouvelle : couverture = enveloppe crème au ruban d'or et sceau de cire « K », carte « Pour toi » avec un « ? » ; diapositives claires = ruban doré en diagonale avec nœud dans le coin, numéro dans un cachet de cire doré, pastille verdict bleu nuit, encadré à filet d'or.
+- Décisions du bilan du 20/11 appliquées (prioritaires sur la consigne de la tâche) : pas de « Enregistre ce post » ; dernière diapositive = question ouverte en commentaire + test en bio (kazaia.fr/verifier).
+- Fichiers : `media/2026-12-14-enveloppe-noel-1.png` à `-8.png` (source `dimanche-enveloppe.html`) ; story `media/2026-12-14-story-a-garder-1.png` (source `story-a-garder.html`).
+- Rendu : `node outils/render-slides.mjs outils/semaines/2026-12-14/dimanche-enveloppe.html media 2026-12-14-enveloppe-noel` · `node outils/render-stories.mjs outils/semaines/2026-12-14/story-a-garder.html media 2026-12-14-story-a-garder story`
+- Diapositives :
+  1. (sombre) « À garder · l'enveloppe de Noël » · « L'enveloppe de mamie sous le sapin. Cadeau… ou donation ? » · « Ce qui ne se déclare pas, ce qui se déclare, et la date qu'on oublie toujours. »
+  2. 1/6 Le présent d'usage · « Un cadeau de Noël n'est pas un don. » · Rien à déclarer · occasion particulière (Noël, anniversaire, mariage, naissance, examen réussi) + valeur raisonnable. Source F1265.
+  3. 2/6 « Raisonnable » · « Combien ? Aucun barème. » · Au cas par cas · patrimoine et revenus de celui qui offre, occasion, personne qui reçoit. Réflexe : un doute → service des impôts ou notaire. Sources F1265, impots.gouv.fr.
+  4. 3/6 Le don manuel · « Une grosse somme ? C'est un don. » · À déclarer · de la main à la main, irrévocable ; don d'argent déclaré en ligne (espace Finances publiques) ; c'est celui qui reçoit qui déclare. Sources F1265, F36656.
+  5. 4/6 Le délai · « Un mois. Même sans rien à payer. » · déclaration dans le mois qui suit le don, même exonéré ; droits éventuels payés en ligne en même temps. Source F36656.
+  6. 5/6 Les abattements · « 31 865 € tous les 15 ans. » · grand-parent → petit-enfant 31 865 € sur 15 ans ; moins de 80 ans + petit-enfant majeur : jusqu'à 63 730 € en tout ; parent → enfant 100 000 €. « Exonéré ne veut pas dire rien à déclarer. » Sources F14203, F36656.
+  7. 6/6 Le coup de pouce logement · « Il s'arrête le 31 décembre. » · don d'argent pour logement neuf ou rénovation énergétique de la résidence principale : jusqu'à 100 000 € exonérés par donateur, versements jusqu'au 31/12/2026, somme utilisée dans les 6 mois, résidence principale 5 ans. Source F36656.
+  8. (sombre) « Le don a une date. Kazaia s'en souvient. » · agenda fictif : « Déclarer le don de Mamie Jo » (25 janv., J-7) et « Travaux de la maison » (juin 2027, J-30 J-7) · « Chez toi, l'enveloppe de Noël, c'est une tradition ? » · commentaire + kazaia.fr/verifier, lien en bio · « Règles générales, pas un conseil fiscal. Prénoms et dates fictifs. »
+- Sources, consultées le 14/12/2026 :
+  - service-public.fr, « Quelles sont les démarches fiscales pour un don manuel ? » (F1265, https://www.service-public.gouv.fr/particuliers/vosdroits/F1265), « Vérifié le 01 janvier 2026 » : présent d'usage = occasion particulière (dont Noël) + valeur raisonnable, « aucun barème de référence », « vous n'avez rien à déclarer » ; don manuel = transmission de la main à la main, irrévocable ; déclaration en ligne obligatoire pour les sommes d'argent.
+  - impots.gouv.fr, « J'ai fait un cadeau à l'occasion d'un événement particulier doit-il être déclaré ? » (https://www.impots.gouv.fr/particulier/questions/jai-fait-un-cadeau-loccasion-dun-evenement-particulier-doit-il-etre-declare), modifié le 07/07/2026 : valeur raisonnable selon la personne, l'occasion, le patrimoine et les revenus.
+  - service-public.fr, « Droits de donation - Don d'une somme d'argent » (F36656, https://www.service-public.gouv.fr/particuliers/vosdroits/F36656), « Vérifié le 01 janvier 2026 » : don familial 31 865 € (donateur < 80 ans, bénéficiaire majeur), cumul jusqu'à 63 730 € d'un grand-parent ; déclaration par le bénéficiaire dans le mois, même exonéré ; exonération logement neuf / rénovation énergétique jusqu'à 100 000 € par donateur pour les sommes versées jusqu'au 31/12/2026, utilisées dans les 6 mois, résidence principale 5 ans.
+  - service-public.fr, « Quels sont les droits à payer sur une donation selon le lien avec le donateur ? » (F14203, https://www.service-public.gouv.fr/particuliers/vosdroits/F14203), « Vérifié le 13 mai 2026 » : abattements 100 000 € (enfant), 31 865 € (petit-enfant), sur 15 ans.
+- Kazaia (dépôt kazaia, main, lecture seule, relu le 14/12) : événements perso (`custom_event`, src/lib/events.ts) dans l'agenda ; e-mails de rappel J-30 et J-7 sur les événements de l'agenda (src/app/api/cron/reminders/route.ts, REMINDER_DELTAS = [30, 7]) ; « Emails de rappel J-30 / J-7 » dès Essentiel (src/lib/plans.ts). Aucun prix, essai, formule ni nombre de questions cité.
+- Texte publié :
+
+> L'enveloppe de mamie sous le sapin : cadeau… ou donation ? 🎁
+>
+> Un cadeau de Noël d'une valeur raisonnable ne se déclare pas. Une grosse somme, si : c'est un don, et celui qui le reçoit a un mois pour le déclarer, même quand il n'y a rien à payer. Abattements entre grands-parents et petits-enfants, coup de pouce logement qui s'arrête le 31 décembre : 6 règles vérifiées sur service-public.fr et impots.gouv.fr. Règles générales : pour ton cas précis, un notaire ou ton service des impôts.
+>
+> Et chez toi, l'enveloppe de Noël, c'est une tradition ? Dis-le en commentaire. Ton score de charge mentale sur 100 : le test est en bio.
+>
+> Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
+>
+> #chargementale #noel #donation #papiersadministratifs #organisationfamiliale #grandsparents #kazaia
+
+- Story « À garder » (10:05, Instagram, sans texte) : kicker « À garder » · « L'enveloppe de Noël. » (« de Noël. » en italique doré) · aperçu de la diapositive 1 · « Cadeau ou donation ? 6 règles. Chaque dimanche sur le compte. » · logo ; boules et neige de Noël.

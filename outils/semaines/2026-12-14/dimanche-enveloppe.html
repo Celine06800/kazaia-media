@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<style>
+  body { display: flex; flex-direction: column; gap: 40px; padding: 40px; background: #555; width: max-content; }
+  .slide .grain { position: absolute; inset: 0; }
+  .nw { white-space: nowrap; }
+  canvas.neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bokeh { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(24px);
+    background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .slide:not(.sombre) .bokeh { background: radial-gradient(circle, rgba(201,169,96,.26), rgba(201,169,96,0) 70%); }
+
+  /* Boules suspendues (Noël) */
+  .boule { position: absolute; top: 44px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .boule .fil { width: 2px; background: linear-gradient(180deg, rgba(201,169,96,.2), var(--gold)); }
+  .boule .cap { width: 26px; height: 18px; border-radius: 4px 4px 2px 2px; background: var(--or-feuille); margin-top: -1px; }
+  .boule .b { width: var(--d, 110px); height: var(--d, 110px); border-radius: 50%; margin-top: -3px; position: relative; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+  .boule .b::after { content: ""; position: absolute; left: 18%; top: 14%; width: 30%; height: 22%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); }
+  .b.or    { background: radial-gradient(circle at 35% 30%, #FFF6DA 0%, #E6C878 35%, #8A6A26 100%); }
+  .b.neige { background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E9EEF7 45%, #9AA8C4 100%); }
+  .b.nuit  { background: radial-gradient(circle at 35% 30%, #7C93C8 0%, #2B4682 40%, #0D1A38 100%); border: 2px solid rgba(201,169,96,.8); }
+  .flocon { position: absolute; pointer-events: none; color: var(--gold); opacity: .35; }
+  .slide.sombre .flocon { color: var(--gold-light); opacity: .5; }
+
+  /* Ruban doré en diagonale + nœud (coin haut droit des diapositives claires) */
+  svg.ruban { position: absolute; right: 0; top: 0; width: 420px; height: 420px; pointer-events: none; }
+
+  /* ---------- 1 · Couverture : l'enveloppe ---------- */
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; pointer-events: none; }
+  .carte-v { position: absolute; left: 300px; top: 70px; width: 480px; height: 300px; border-radius: 14px; transform: rotate(-4deg);
+    background: linear-gradient(160deg, #FFFFFF 0%, #F6EFDC 100%); box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(176,141,62,.45);
+    padding: 40px 44px; color: var(--navy); }
+  .carte-v .h { font-family: "Fraunces"; font-style: italic; font-size: 46px; color: var(--gold-deep); }
+  .carte-v .ls { margin-top: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .carte-v .ls i { display: block; height: 9px; border-radius: 5px; background: rgba(15,30,58,.13); width: 78%; }
+  .carte-v .ls i:nth-child(2) { width: 56%; }
+  .carte-v .q { position: absolute; right: 40px; top: 30px; font: italic 400 170px/1 "Fraunces"; color: var(--gold); }
+  .env { position: absolute; left: 220px; top: 210px; width: 640px; height: 360px; transform: rotate(-4deg); border-radius: 16px; overflow: hidden;
+    background: linear-gradient(160deg, #FBF6E9 0%, #EADFC2 100%); box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+  .env svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sceau { position: absolute; left: 50%; top: 52%; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #F6E8BE 0%, #D8B867 35%, #9C7A30 100%);
+    box-shadow: 0 10px 24px rgba(0,0,0,.35), inset 0 0 0 7px rgba(156,122,48,.55); display: grid; place-items: center; }
+  .sceau span { font-family: "Fraunces"; font-weight: 600; font-style: italic; font-size: 66px; color: #7A5C1E; text-shadow: 0 1px 0 rgba(255,246,218,.7); }
+  .ruban-env { position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; margin-left: -23px; background: var(--or-feuille); opacity: .9; }
+
+  /* ---------- Diapositives claires ---------- */
+  .slide.claire { justify-content: flex-start; padding-top: 150px; }
+  .tete { display: flex; align-items: center; gap: 28px; }
+  .cachet { width: 118px; height: 118px; border-radius: 50%; flex: 0 0 118px; display: grid; place-items: center;
+    background: radial-gradient(circle at 38% 32%, #F6E8BE 0%, #D8B867 38%, #9C7A30 100%);
+    box-shadow: 0 16px 34px rgba(15,30,58,.2), inset 0 0 0 6px rgba(156,122,48,.45); }
+  .cachet span { font-family: "Fraunces"; font-weight: 600; font-size: 56px; color: #6E5219; line-height: 1; }
+  .cachet span small { font-style: italic; font-weight: 400; font-size: 26px; }
+  .tete .lab { font: 700 24px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+  .tete .lab b { display: block; margin-top: 8px; font: 600 38px "Fraunces"; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+  .doc { margin-top: 46px; font-family: "Fraunces"; font-weight: 600; font-size: 82px; line-height: 1.05; letter-spacing: -.012em; }
+  .doc em { font-style: italic; font-weight: 400; color: var(--gold-deep); }
+  .verdict { margin-top: 30px; align-self: flex-start; display: flex; align-items: center; gap: 16px; padding: 14px 28px 14px 18px; border-radius: 999px;
+    background: var(--navy); font: 700 21px "Inter"; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); }
+  .verdict i { width: 34px; height: 34px; border-radius: 50%; background: var(--or-feuille); display: grid; place-items: center; font-style: normal; color: var(--navy); font-size: 19px; letter-spacing: 0; }
+  .lignes { margin-top: 34px; display: flex; flex-direction: column; gap: 18px; }
+  .lignes div { display: flex; gap: 24px; align-items: baseline; font: 400 33px/1.4 "Inter"; color: var(--muted); }
+  .lignes div b { color: var(--ink); font-weight: 600; }
+  .lignes div::before { content: ""; flex: 0 0 14px; height: 14px; transform: translateY(-5px) rotate(45deg); background: var(--or-feuille); }
+
+  .reflexe { margin-top: 40px; position: relative; padding: 24px 34px 24px 34px; border-radius: 0 24px 24px 0; background: #fff;
+    border-left: 6px solid var(--gold); box-shadow: 0 18px 44px rgba(15,30,58,.07); }
+  .reflexe .k { font: 700 19px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+  .reflexe .v { margin-top: 4px; font-family: "Fraunces"; font-style: italic; font-size: 35px; line-height: 1.2; color: var(--ink); }
+
+  .source { position: absolute; left: 110px; right: 110px; bottom: 136px; padding-top: 18px; border-top: 1.5px solid rgba(176,141,62,.3);
+    font: 400 21px/1.45 "Inter"; color: #8a91a6; }
+  .source b { font-weight: 600; color: var(--muted); }
+
+  /* ---------- 8 · Kazaia : agenda (fictif) ---------- */
+  .liste { margin-top: 40px; background: #fff; border-radius: 32px; border: 1.5px solid rgba(176,141,62,.28); box-shadow: 0 24px 60px rgba(0,0,0,.3); overflow: hidden; color: var(--ink); }
+  .liste .entete { display: flex; justify-content: space-between; align-items: center; padding: 22px 36px; background: #F6F1E4; border-bottom: 1.5px solid rgba(176,141,62,.25); }
+  .liste .entete .t { font-family: "Fraunces"; font-weight: 600; font-size: 36px; }
+  .liste .entete small { font: 600 19px "Inter"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
+  .liste .l { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 22px 36px; border-top: 1.5px solid rgba(176,141,62,.18); }
+  .liste .l:first-of-type { border-top: 0; }
+  .liste .t2 { font: 600 29px "Inter"; }
+  .liste .t2 small { display: block; font: 400 23px "Inter"; color: var(--muted); margin-top: 4px; }
+  .liste .d { text-align: right; font-family: "Fraunces"; font-style: italic; font-size: 30px; color: var(--gold-deep); white-space: nowrap; }
+  .liste .p { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .liste .p span { font: 700 18px "Inter"; padding: 7px 12px; border-radius: 999px; background: var(--navy); color: var(--gold-pale); }
+  .mention { margin-top: 26px; text-align: center; font: 400 21px/1.4 "Inter"; color: rgba(250,247,240,.5); }
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="fl" viewBox="-50 -50 100 100">
+      <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+        <path id="br" d="M0 0 V-44 M0 -26 L-11 -37 M0 -26 L11 -37 M0 -12 L-9 -21 M0 -12 L9 -21"/>
+        <use href="#br" transform="rotate(60)"/><use href="#br" transform="rotate(120)"/>
+        <use href="#br" transform="rotate(180)"/><use href="#br" transform="rotate(240)"/><use href="#br" transform="rotate(300)"/>
+      </g>
+    </symbol>
+    <linearGradient id="orR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9C7A30"/><stop offset=".3" stop-color="#E9D49A"/><stop offset=".5" stop-color="#C9A960"/>
+      <stop offset=".7" stop-color="#F6E8BE"/><stop offset="1" stop-color="#B08D3E"/>
+    </linearGradient>
+    <symbol id="ruban" viewBox="0 0 420 420">
+      <path d="M120 -20 L440 300 L440 360 L60 -20 Z" fill="url(#orR)" opacity=".88"/>
+      <g transform="translate(262 158) rotate(45)">
+        <path d="M0 0 C -70 -70, -130 -20, -96 18 C -70 46, -30 20, 0 0 Z" fill="url(#orR)" stroke="#9C7A30" stroke-width="2"/>
+        <path d="M0 0 C 70 -70, 130 -20, 96 18 C 70 46, 30 20, 0 0 Z" fill="url(#orR)" stroke="#9C7A30" stroke-width="2"/>
+        <path d="M-6 6 L-40 92 L-22 84 L-14 104 Z" fill="url(#orR)" stroke="#9C7A30" stroke-width="2"/>
+        <path d="M6 6 L40 92 L22 84 L14 104 Z" fill="url(#orR)" stroke="#9C7A30" stroke-width="2"/>
+        <ellipse cx="0" cy="2" rx="18" ry="15" fill="#C9A960" stroke="#9C7A30" stroke-width="2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1 · Accroche (sombre) -->
+<section class="slide sombre" style="justify-content:flex-end; padding-bottom:200px">
+  <canvas class="neige" width="1080" height="1350" data-n="120"></canvas>
+  <div class="bokeh" style="width:260px;height:260px;left:-60px;top:60px"></div>
+  <div class="bokeh" style="width:200px;height:200px;left:880px;top:520px"></div>
+  <div class="bokeh" style="width:150px;height:150px;left:60px;top:560px"></div>
+  <div class="boule" style="left:130px"><div class="fil" style="height:90px"></div><div class="cap"></div><div class="b or" style="--d:78px"></div></div>
+  <div class="boule" style="left:900px"><div class="fil" style="height:40px"></div><div class="cap"></div><div class="b nuit" style="--d:92px"></div></div>
+  <div class="scene">
+    <div class="carte-v"><div class="h">Pour toi</div><div class="ls"><i></i><i></i></div><div class="q">?</div></div>
+    <div class="env">
+      <svg viewBox="0 0 680 400" preserveAspectRatio="none">
+        <path d="M0 0 L340 210 L680 0" fill="none" stroke="rgba(156,122,48,.45)" stroke-width="3"/>
+        <path d="M0 400 L280 190 M680 400 L400 190" fill="none" stroke="rgba(156,122,48,.25)" stroke-width="2.5"/>
+      </svg>
+      <div class="ruban-env"></div>
+      <div class="sceau"><span>K</span></div>
+    </div>
+  </div>
+  <div class="kicker">À garder · l'enveloppe de Noël</div>
+  <div class="titre" style="margin-top:30px; font-size:80px">L'enveloppe de mamie sous le&nbsp;sapin.<br><em>Cadeau… ou donation&nbsp;?</em></div>
+  <div class="filet" style="margin-top:40px"></div>
+  <div class="petit" style="margin-top:28px; font-size:34px">Ce qui ne se déclare pas, ce qui se déclare, et la date qu'on oublie toujours.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 2 · Présent d'usage -->
+<section class="slide claire">
+  <svg class="ruban"><use href="#ruban"/></svg>
+  <div class="bokeh" style="width:220px;height:220px;left:820px;top:300px"></div>
+  <svg class="flocon" style="left:900px;top:430px;width:44px;height:44px"><use href="#fl"/></svg>
+  <div class="tete"><div class="cachet"><span>1<small>/6</small></span></div><div class="lab">La règle<b>Le présent d'usage</b></div></div>
+  <div class="doc">Un cadeau de Noël<br><em>n'est pas un&nbsp;don.</em></div>
+  <div class="verdict"><i>✓</i>Rien à déclarer</div>
+  <div class="lignes">
+    <div><span>Il est offert pour une <b>occasion particulière</b>&nbsp;: Noël, anniversaire, mariage, naissance, examen réussi.</span></div>
+    <div><span>Et sa valeur reste <b>raisonnable</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">À garder</div><div class="v">Rien du tout. Si les deux conditions sont remplies, profite&nbsp;bien.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Quelles sont les démarches fiscales pour un don manuel&nbsp;? » (F1265) · vérifié le 01/01/2026 · consulté le 14/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 3 · Raisonnable -->
+<section class="slide claire">
+  <svg class="ruban"><use href="#ruban"/></svg>
+  <div class="bokeh" style="width:200px;height:200px;left:840px;top:360px"></div>
+  <svg class="flocon" style="left:930px;top:420px;width:36px;height:36px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:850px;top:500px;width:24px;height:24px"><use href="#fl"/></svg>
+  <div class="tete"><div class="cachet"><span>2<small>/6</small></span></div><div class="lab">La nuance<b>« Raisonnable »</b></div></div>
+  <div class="doc">Combien&nbsp;?<br><em>Aucun barème.</em></div>
+  <div class="verdict"><i>≈</i>Au cas par cas</div>
+  <div class="lignes">
+    <div><span>On regarde le <b>patrimoine et les revenus de celui qui offre</b>, l'occasion et la personne qui reçoit.</span></div>
+    <div><span>Une même somme peut être un cadeau dans une famille, et un don dans une&nbsp;autre.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Un doute sur une grosse somme&nbsp;? Ton service des impôts ou un notaire tranche pour ton&nbsp;cas.</div></div>
+  <div class="source"><b>Sources :</b> service-public.fr, F1265 · vérifié le 01/01/2026 · impots.gouv.fr, « J'ai fait un cadeau à l'occasion d'un événement particulier, doit-il être déclaré&nbsp;? » · modifié le 07/07/2026 · consultés le 14/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 4 · Don manuel -->
+<section class="slide claire">
+  <svg class="ruban"><use href="#ruban"/></svg>
+  <div class="boule" style="left:930px; top:470px"><div class="fil" style="height:40px"></div><div class="cap"></div><div class="b nuit" style="--d:70px"></div></div>
+  <div class="tete"><div class="cachet"><span>3<small>/6</small></span></div><div class="lab">Au-delà<b>Le don manuel</b></div></div>
+  <div class="doc">Une grosse somme&nbsp;?<br><em>C'est un don.</em></div>
+  <div class="verdict"><i>!</i>À déclarer</div>
+  <div class="lignes">
+    <div><span>Le don manuel&nbsp;: un bien transmis <b>de la main à la main</b> (une somme d'argent, un objet). Il est <b>irrévocable</b>.</span></div>
+    <div><span>Un don d'argent se déclare <b>en ligne</b>, depuis l'espace Finances&nbsp;publiques.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">C'est celui qui reçoit qui déclare. Pas celui qui&nbsp;donne.</div></div>
+  <div class="source"><b>Sources : service-public.fr</b> · F1265 · vérifié le 01/01/2026 · « Droits de donation - Don d'une somme d'argent » (F36656) · vérifié le 01/01/2026 · consultés le 14/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 5 · Le délai (la révélation) -->
+<section class="slide claire">
+  <svg class="ruban"><use href="#ruban"/></svg>
+  <div class="bokeh" style="width:240px;height:240px;left:800px;top:320px"></div>
+  <div class="tete"><div class="cachet"><span>4<small>/6</small></span></div><div class="lab">Le piège<b>Le délai</b></div></div>
+  <div class="doc">Un mois.<br><em>Même sans rien à&nbsp;payer.</em></div>
+  <div class="verdict"><i>1</i>Dans le mois qui suit le don</div>
+  <div class="lignes">
+    <div><span>Le bénéficiaire déclare le don <b>dans le mois qui suit</b> la date du&nbsp;don.</span></div>
+    <div><span>Le délai vaut <b>aussi pour un don exonéré</b>.</span></div>
+    <div><span>S'il y a des droits, ils se paient en ligne, <b>en même temps</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Un chèque reçu le 25&nbsp;? Note la date limite le soir&nbsp;même.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Droits de donation - Don d'une somme d'argent » (F36656) · vérifié le 01/01/2026 · consulté le 14/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 6 · Grands-parents -->
+<section class="slide claire">
+  <svg class="ruban"><use href="#ruban"/></svg>
+  <div class="bokeh" style="width:200px;height:200px;left:830px;top:340px"></div>
+  <svg class="flocon" style="left:940px;top:430px;width:34px;height:34px"><use href="#fl"/></svg>
+  <div class="tete"><div class="cachet"><span>5<small>/6</small></span></div><div class="lab">En famille<b>Les abattements</b></div></div>
+  <div class="doc"><span class="nw">31 865 €</span><br><em>tous les 15&nbsp;ans.</em></div>
+  <div class="verdict"><i>€</i>Sans droits à payer</div>
+  <div class="lignes">
+    <div><span>D'un grand-parent à chaque petit-enfant&nbsp;: <b class="nw">31 865 €</b>, sur 15&nbsp;ans.</span></div>
+    <div><span>Moins de 80&nbsp;ans, petit-enfant <b>majeur</b>&nbsp;: un don d'argent en plus, jusqu'à <b class="nw">63 730 €</b> en&nbsp;tout.</span></div>
+    <div><span>D'un parent à son enfant&nbsp;: <b class="nw">100 000 €</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Exonéré ne veut pas dire «&nbsp;rien à déclarer&nbsp;».</div></div>
+  <div class="source"><b>Sources : service-public.fr</b> · « Quels sont les droits à payer sur une donation selon le lien avec le donateur&nbsp;? » (F14203) · vérifié le 13/05/2026 · F36656 · vérifié le 01/01/2026 · consultés le 14/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 7 · Avant le 31/12 -->
+<section class="slide claire">
+  <svg class="ruban"><use href="#ruban"/></svg>
+  <div class="boule" style="left:920px; top:320px"><div class="fil" style="height:60px"></div><div class="cap"></div><div class="b or" style="--d:74px"></div></div>
+  <div class="tete"><div class="cachet"><span>6<small>/6</small></span></div><div class="lab">Fin d'année<b>Le coup de pouce logement</b></div></div>
+  <div class="doc">Il s'arrête<br><em>le 31 décembre.</em></div>
+  <div class="verdict"><i>⌛</i>Versements jusqu'au 31/12/2026</div>
+  <div class="lignes">
+    <div><span>Un don d'argent pour un <b>logement neuf</b> ou la <b>rénovation énergétique</b> de la résidence principale&nbsp;: jusqu'à <b class="nw">100 000 €</b> exonérés par donateur.</span></div>
+    <div><span>Somme utilisée <b>dans les 6&nbsp;mois</b>, logement gardé en résidence principale <b>5&nbsp;ans</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Un projet en cours&nbsp;? Parles-en vite à un&nbsp;notaire.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Droits de donation - Don d'une somme d'argent » (F36656) · vérifié le 01/01/2026 · consulté le 14/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 8 · Kazaia + appel à l'action (sombre) -->
+<section class="slide sombre" style="justify-content:flex-start; padding-top:130px">
+  <canvas class="neige" width="1080" height="1350" data-n="90"></canvas>
+  <div class="bokeh" style="width:240px;height:240px;left:820px;top:40px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:-40px;top:900px"></div>
+  <div class="boule" style="left:910px"><div class="fil" style="height:50px"></div><div class="cap"></div><div class="b or" style="--d:84px"></div></div>
+  <div class="boule" style="left:820px"><div class="fil" style="height:120px"></div><div class="cap"></div><div class="b neige" style="--d:54px"></div></div>
+  <div class="kicker">Et la date limite&nbsp;?</div>
+  <div class="titre" style="margin-top:28px; font-size:70px">Le don a une date.<br><em>Kazaia s'en souvient.</em></div>
+  <div class="liste">
+    <div class="entete"><div class="t">Mon agenda</div><small>Exemple fictif</small></div>
+    <div class="l"><div class="t2">Déclarer le don de Mamie&nbsp;Jo<small>rappel perso · espace Finances publiques</small></div><div><div class="d">25 janv.</div><div class="p"><span>J-7</span></div></div></div>
+    <div class="l"><div class="t2">Travaux de la maison<small>utiliser la somme dans les 6 mois</small></div><div><div class="d">juin 2027</div><div class="p"><span>J-30</span><span>J-7</span></div></div></div>
+  </div>
+  <div class="titre" style="margin-top:50px; font-size:54px; text-align:center">Chez toi, l'enveloppe de Noël,<br><em>c'est une tradition&nbsp;?</em></div>
+  <div class="petit" style="margin-top:18px; font-size:30px; text-align:center">Raconte-nous en commentaire. Ton score de charge mentale sur 100&nbsp;: kazaia.fr/verifier, lien en&nbsp;bio.</div>
+  <div class="mention">Règles générales, pas un conseil fiscal. Prénoms et dates fictifs.</div>
+  <div class="grain"></div><div class="pied"><img src="../../kazaia-logo.png" alt="Kazaia" style="width:170px"><span>Ne rien oublier.</span></div>
+</section>
+
+<script>
+  document.querySelectorAll("canvas.neige").forEach((c, k) => {
+    const g = c.getContext("2d"); let s = 17 + k * 31;
+    const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const n = +c.dataset.n || 100;
+    for (let i = 0; i < n; i++) {
+      const x = r() * c.width, y = r() * c.height, d = 1 + r() * 3.2, a = .25 + r() * .55;
+      g.beginPath(); g.arc(x, y, d, 0, Math.PI * 2);
+      g.fillStyle = `rgba(250,247,240,${a})`; g.shadowColor = "rgba(250,247,240,.8)"; g.shadowBlur = d * 3; g.fill();
+    }
+  });
+</script>
+</body></html>
