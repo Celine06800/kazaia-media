@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 40%, #213769 0%, #11234a 45%, var(--navy-deep) 100%) !important; }
+  .neige { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+  em { font-style: italic; }
+  /* A : accroche */
+  .h-k { position:absolute; left:90px; right:150px; top:205px; text-align:center; }
+  .h-t { position:absolute; left:80px; right:140px; top:256px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:80px; line-height:1.05; letter-spacing:-.015em; }
+  .h-s { position:absolute; left:90px; right:150px; top:448px; text-align:center; font:500 31px/1.3 "Inter"; color:rgba(250,247,240,.78); white-space:nowrap; }
+  /* Guirlande + petites étiquettes */
+  .guirlande { position:absolute; left:0; top:0; width:1080px; height:900px; pointer-events:none; }
+  .pt { position:absolute; width:62px; height:120px; }
+  .pt .sw { position:absolute; inset:0; transform-origin: 31px 0; }
+  .pt svg { width:62px; height:122px; overflow:visible; }
+  /* Grande étiquette */
+  .gt { position:absolute; left:150px; top:790px; width:660px; height:470px; transform-origin: 50% -60px; }
+  .gt svg.forme { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter: drop-shadow(0 24px 50px rgba(0,0,0,.45)) drop-shadow(0 0 30px rgba(246,232,190,.18)); }
+  .gt .pour { position:absolute; left:150px; right:60px; top:70px; font:600 26px "Inter"; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-deep); }
+  .gt .pour b { display:inline-block; min-width:60px; border-bottom:2px dashed rgba(176,141,62,.7); text-align:center; color:var(--navy); font-family:"Fraunces"; font-style:italic; font-weight:500; letter-spacing:0; text-transform:none; font-size:40px; line-height:1; padding:0 18px 4px; }
+  .gt .tache { position:absolute; left:150px; right:60px; top:150px; height:250px; display:flex; align-items:center; font-family:"Fraunces"; font-weight:500; font-size:50px; line-height:1.14; color:var(--navy); text-wrap:balance; }
+  .gt .tache em { color:#9C7A30; font-weight:400; }
+  .gt .intro { font-size:46px; }
+  .cpt-k { position:absolute; left:90px; right:150px; top:1330px; text-align:center; font:600 26px "Inter"; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+  .cpt-s { position:absolute; left:90px; right:150px; top:1380px; text-align:center; font:500 30px/1.3 "Inter"; color:rgba(250,247,240,.72); }
+  /* B : révélation */
+  .b-k { position:absolute; left:90px; right:150px; top:205px; text-align:center; }
+  .b-t { position:absolute; left:80px; right:140px; top:256px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:90px; line-height:1.05; }
+  .b-s { position:absolute; left:90px; right:150px; top:1000px; text-align:center; font-family:"Fraunces"; font-size:62px; line-height:1.14; text-wrap:balance; }
+  .b-s2 { position:absolute; left:90px; right:150px; top:1250px; text-align:center; font:500 36px/1.3 "Inter"; color:rgba(250,247,240,.82); text-wrap:balance; }
+  /* C : appel */
+  .e { position:absolute; left:90px; right:150px; top:215px; height:1235px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:30px; }
+  .e .cadeau { width:330px; height:330px; filter: drop-shadow(0 0 40px rgba(246,232,190,.4)); }
+  .e .titre { font-size:112px; }
+  .e .petit { font-size:38px; color:rgba(250,247,240,.82); text-wrap:balance; font-family:"Inter"; font-weight:500; line-height:1.3; }
+  .e .parrain { font:500 30px/1.4 "Inter"; color:var(--gold-light); text-wrap:balance; border-top:1.5px solid rgba(201,169,96,.4); padding-top:24px; max-width:780px; }
+  .e .parrain strong { font-family:"Fraunces"; font-style:italic; font-weight:500; font-size:36px; color:var(--cream); display:block; margin-bottom:6px; }
+  .e .logo { width:360px; margin-top:2px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:60px; top:620px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:980px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:880px;top:420px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1520px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1580px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+
+  <!-- Guirlande dorée (0 à 13,8 s) -->
+  <div class="guirlande-wrap" data-in="-1" data-dur="0.01" data-out="13.6" data-anim="fade">
+    <svg class="guirlande" viewBox="0 0 1080 900">
+      <defs>
+        <linearGradient id="orf" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#9C7A30"/><stop offset=".3" stop-color="#E9D49A"/><stop offset=".5" stop-color="#C9A960"/><stop offset=".7" stop-color="#F6E8BE"/><stop offset="1" stop-color="#B08D3E"/>
+        </linearGradient>
+      </defs>
+      <path class="fil" d="M20 560 Q500 680 980 560" fill="none" stroke="url(#orf)" stroke-width="4" stroke-linecap="round" style="filter: drop-shadow(0 0 8px rgba(230,211,163,.5))"/>
+      <g class="lumieres"></g>
+    </svg>
+    <div class="pts"></div>
+  </div>
+
+  <!-- A · 0 à 10,6 s -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="10.6" data-anim="fade">
+    <div class="h-k kicker" data-in="-1" data-dur="0.01" data-anim="fade">Le test des étiquettes</div>
+    <div class="h-t" data-in="-1" data-dur="0.01" data-anim="fade">Combien d'étiquettes<br><em class="accent" data-shine="0.5">sont à ton nom&nbsp;?</em></div>
+    <div class="h-s" data-in="0.5" data-anim="up">1 étiquette = 1 chose à gérer. Compte les tiennes.</div>
+
+    <div class="gt">
+      <svg class="forme" viewBox="0 0 660 470">
+        <defs>
+          <linearGradient id="papier" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#EDE3CE"/></linearGradient>
+          <linearGradient id="orf3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7A30"/><stop offset=".35" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#C9A960"/><stop offset="1" stop-color="#B08D3E"/></linearGradient>
+        </defs>
+        <!-- ficelle -->
+        <path d="M86 235 C 40 120, 190 0, 300 -20" fill="none" stroke="url(#orf3)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M120 20 L640 20 Q650 20 650 30 L650 440 Q650 450 640 450 L120 450 L20 335 L20 135 Z" fill="url(#papier)"/>
+        <path d="M120 20 L640 20 Q650 20 650 30 L650 440 Q650 450 640 450 L120 450 L20 335 L20 135 Z" fill="none" stroke="url(#orf3)" stroke-width="5"/>
+        <path d="M128 40 L630 40 L630 430 L128 430 L40 328 L40 142 Z" fill="none" stroke="rgba(176,141,62,.45)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <circle cx="86" cy="235" r="20" fill="#0F1E3A" stroke="url(#orf3)" stroke-width="5"/>
+        <!-- houx -->
+        <g transform="translate(560 78) rotate(-12)">
+          <path d="M0 0 C 14 -16, 34 -10, 40 -24 C 42 -8, 56 -6, 52 8 C 40 4, 30 14, 0 0 Z" fill="#1E4D3A"/>
+          <path d="M0 0 C -6 -20, 6 -36, -4 -50 C 10 -42, 22 -50, 26 -36 C 14 -30, 14 -18, 0 0 Z" fill="#245C45"/>
+          <circle cx="-2" cy="4" r="8" fill="#A8323B"/><circle cx="12" cy="10" r="7" fill="#8E2A33"/>
+        </g>
+      </svg>
+      <div class="pour">Pour&nbsp;: <b class="qui">?</b></div>
+      <div class="tache intro" data-in="-1" data-dur="0.01" data-out="1.3" data-anim="fade">Toi&nbsp;? Ou quelqu'un d'autre&nbsp;? <em>Réponds dans ta tête.</em></div>
+      <div class="tache" data-in="1.45" data-out="2.65" data-dur="0.35" data-anim="blur">Réserver les billets du 24 <em>(et ceux du retour).</em></div>
+      <div class="tache" data-in="2.75" data-out="3.95" data-dur="0.35" data-anim="blur">Inscrire les enfants <em>au centre de loisirs des vacances.</em></div>
+      <div class="tache" data-in="4.05" data-out="5.25" data-dur="0.35" data-anim="blur">Les étrennes du gardien, <em>du facteur, des pompiers.</em></div>
+      <div class="tache" data-in="5.35" data-out="6.55" data-dur="0.35" data-anim="blur">Le rendez-vous chez le pédiatre, <em>avant la fermeture.</em></div>
+      <div class="tache" data-in="6.65" data-out="7.85" data-dur="0.35" data-anim="blur">La liste au Père Noël, <em>recopiée pour chaque mamie.</em></div>
+      <div class="tache" data-in="7.95" data-out="9.15" data-dur="0.35" data-anim="blur">Le dossier de la cantine <em>pour janvier.</em></div>
+      <div class="tache" data-in="9.25" data-out="10.5" data-dur="0.35" data-anim="blur">Se souvenir de qui a offert quoi <em>l'an dernier.</em></div>
+    </div>
+    <div class="cpt-k" data-in="1.4" data-dur="0.3" data-anim="fade">Étiquette <span class="cpt">1</span> / 7</div>
+    <div class="cpt-s" data-in="1.6" data-anim="fade">À ton nom ? Compte&nbsp;1.</div>
+  </div>
+
+  <!-- B · 10,6 à 13,8 s : la guirlande s'allume -->
+  <div class="scene" data-in="10.6" data-dur="0.3" data-out="13.8" data-anim="fade">
+    <div class="b-k kicker" data-in="10.7" data-anim="wipe">Résultat</div>
+    <div class="b-t" data-in="10.8" data-dur="0.7" data-anim="words">Ton prénom, <em class="accent nw">combien de&nbsp;fois&nbsp;?</em></div>
+    <div class="b-s" data-in="11.5" data-dur="0.5" data-anim="blur">4 ou plus&nbsp;: <em class="accent">c'est toi, le Père Noël des papiers.</em></div>
+    <div class="b-s2" data-in="12.3" data-anim="up">Et pas seulement en décembre.</div>
+  </div>
+
+  <!-- C · 13,8 à 19,5 s : le test + parrainage -->
+  <div class="scene" data-in="13.8" data-dur="0.5" data-anim="fade">
+    <div class="e">
+      <svg class="cadeau" viewBox="0 0 300 300" data-in="13.8" data-dur="0.7" data-anim="scale">
+        <defs><linearGradient id="orf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08D3E"/><stop offset=".4" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#E9D49A"/><stop offset="1" stop-color="#9C7A30"/></linearGradient>
+          <linearGradient id="boite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22386A"/><stop offset="1" stop-color="#0E1C3C"/></linearGradient></defs>
+        <rect x="60" y="130" width="180" height="150" rx="6" fill="url(#boite)" stroke="url(#orf2)" stroke-width="3"/>
+        <rect x="48" y="104" width="204" height="40" rx="6" fill="#1B2D52" stroke="url(#orf2)" stroke-width="3"/>
+        <rect x="138" y="104" width="24" height="176" fill="url(#orf2)"/>
+        <path d="M150 104 C 112 60, 72 88, 104 104 Z M150 104 C 188 60, 228 88, 196 104 Z" fill="url(#orf2)"/>
+        <circle cx="150" cy="104" r="11" fill="#E9D49A"/>
+        <!-- étiquette « Pour : toi » -->
+        <path d="M206 150 L252 150 L252 208 L206 208 L194 179 Z" fill="#FBF8F1" stroke="url(#orf2)" stroke-width="2.5" transform="rotate(10 222 179)"/>
+        <circle cx="203" cy="179" r="4" fill="#0F1E3A" transform="rotate(10 222 179)"/>
+        <text x="228" y="186" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="18" fill="#0F1E3A" transform="rotate(10 222 179)">toi</text>
+        <circle cx="40" cy="60" r="3" fill="#fff"/><circle cx="262" cy="46" r="2.5" fill="#fff"/><circle cx="230" cy="28" r="2" fill="#fff"/><circle cx="70" cy="30" r="2" fill="#fff"/>
+      </svg>
+      <div class="kicker" data-in="14.1" data-anim="wipe">Ton vrai score sur 100 ?</div>
+      <div class="titre" data-in="14.3" data-dur="0.7" data-anim="words">Fais le <em>test.</em></div>
+      <div class="pastille" data-in="14.9" data-anim="scale" data-shine="15.5">Lien en bio · kazaia.fr/verifier</div>
+      <div class="parrain" data-in="15.6" data-anim="up"><strong>Offre un mois à ta famille.</strong>Déjà sur Kazaia&nbsp;? Avec ton lien de parrainage, ton proche reçoit 1&nbsp;mois de Premium offert.</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="16.3" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const CHANGES = [1.4, 2.7, 4.0, 5.3, 6.6, 7.9, 9.2];
+  // courbe de la guirlande : Q (20,585) (500,745) (980,585)
+  const P = (u) => ({ x: (1-u)*(1-u)*20 + 2*u*(1-u)*500 + u*u*980, y: (1-u)*(1-u)*560 + 2*u*(1-u)*680 + u*u*560 });
+  const xs = [125, 240, 355, 470, 585, 700, 815];
+  const pts = document.querySelector(".pts");
+  const petites = xs.map((X, i) => {
+    let u = (X - 20) / 960; for (let k = 0; k < 20; k++) { const p = P(u); u += (X - p.x) / 960; }
+    const p = P(u);
+    const out = document.createElement("div");
+    out.className = "pt"; out.style.left = (p.x - 31) + "px"; out.style.top = (p.y - 2) + "px";
+    out.dataset.in = (CHANGES[i] + 1.05).toFixed(2); out.dataset.dur = "0.5"; out.dataset.anim = "drop";
+    out.innerHTML = `<div class="sw"><svg viewBox="0 0 76 150">
+      <path d="M38 0 L38 34" stroke="#C9A960" stroke-width="2.5"/>
+      <path d="M14 44 L38 32 L62 44 L62 140 Q62 146 56 146 L20 146 Q14 146 14 140 Z" fill="#F7F1E3" stroke="#C9A960" stroke-width="2.5"/>
+      <circle cx="38" cy="50" r="5" fill="#0F1E3A" stroke="#C9A960" stroke-width="2"/>
+      <text x="38" y="96" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="22" fill="#9C7A30">${i + 1}</text>
+      <path d="M24 116 L52 116" stroke="rgba(176,141,62,.5)" stroke-width="2" stroke-dasharray="2 5"/>
+    </svg></div>`;
+    pts.appendChild(out);
+    return out.querySelector(".sw");
+  });
+  // petites lumières sur le fil
+  const lum = document.querySelector(".lumieres"); const leds = [];
+  for (let k = 0; k <= 16; k++) {
+    const p = P(k / 16 * .96 + .02);
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", p.x); c.setAttribute("cy", p.y + 2); c.setAttribute("r", 6); c.setAttribute("fill", "#F6E8BE");
+    lum.appendChild(c); leds.push(c);
+  }
+  document.querySelectorAll('.tache').forEach((el) => { el.innerHTML = '<span>' + el.innerHTML + '</span>'; });
+  const gt = document.querySelector(".gt");
+  const qui = document.querySelector(".qui");
+  const cpt = document.querySelector(".cpt");
+  // neige du fond
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 51203;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(110)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+  window.onRender = function (t) {
+    // grande étiquette : balancement + retournement à chaque changement
+    let flip = 0, n = 0;
+    for (const c0 of CHANGES) { if (t >= c0) n++; const u = t - c0; if (u >= -0.12 && u < 0.4) flip = Math.max(flip, u < 0.08 ? (u + .12) / .2 : 1 - eo((u - .08) / .32)); }
+    const swing = Math.sin(t * 1.7) * 2.2 - 3;
+    const entree = eo(t / .6);
+    gt.style.transform = `perspective(1400px) rotate(${swing}deg) rotateY(${flip * 78}deg) translateY(${(1 - entree) * -40}px)`;
+    if (cpt) cpt.textContent = Math.max(1, n);
+    // « Pour : ? » : le point d'interrogation pulse
+    const pul = .55 + .45 * Math.abs(Math.sin(t * 3.2));
+    qui.style.opacity = pul;
+    // petites étiquettes : balancement
+    petites.forEach((el, i) => { el.style.transform = `rotate(${Math.sin(t * 1.9 + i * .9) * 6}deg)`; });
+    // lumières : clignotent doucement, s'allument toutes au résultat
+    const allume = eo((t - 10.8) / 1.2);
+    leds.forEach((c, k) => {
+      const base = .35 + .35 * (0.5 + 0.5 * Math.sin(t * 2.4 + k * 1.3));
+      const o = base + (1 - base) * allume;
+      c.setAttribute("opacity", o.toFixed(3));
+      c.setAttribute("r", (5 + 3 * allume).toFixed(2));
+      c.style.filter = `drop-shadow(0 0 ${6 + 14 * allume}px rgba(246,232,190,.9))`;
+    });
+    // neige du fond
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (45 + 100 * p.z)) % 2000 - 40, xx = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.5 + 4 * p.z;
+      x.globalAlpha = .25 + .5 * p.z;
+      const gg = x.createRadialGradient(xx, yy, 0, xx, yy, R * 2.2); gg.addColorStop(0, "rgba(255,255,255,1)"); gg.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = gg; x.beginPath(); x.arc(xx, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+})();
+</script>
+</body></html>
