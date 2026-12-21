@@ -105,3 +105,20 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #chargementale #impots #creditdimpot #papiersadministratifs #organisationfamiliale #noel #kazaia
+
+## Tips du matin · mardi 22/12 → lundi 28/12 · 7:30 (contrôle du 21/12/2026)
+- Aucun tip créé cette semaine : les 7 reels de tip (préparés le 26/11, `media/tip-2026-12-22-budget.mp4` à `tip-2026-12-28-papiers.mp4`, gabarit enneigé `outils/semaines/2026-12-tips/`, musique de Noël intégrée, piste audio AAC vérifiée au ffprobe, 10 s) et leurs 7 stories de 7:30 existent déjà dans Metricool, tous programmés par Céline (draft false), avec TikTok dans le post et l'appel « Abonne-toi… ». Aucune story ajoutée (pas de doublon).
+- Bulles Instagram (règle du 25/11) :
+
+| Jour | Thème | Tip | Son Instagram | Bulle |
+|---|---|---|---|---|
+| Mar 22/12 | Budget | Cadeau en double : garder le ticket cadeau avec le paquet, échanger avant la date limite | Cafe E Cafune · Company Money | A GARDER |
+| Mer 23/12 | Enfants et école | Devoirs de vacances : deux créneaux courts notés dans l'agenda familial | Too Bad (Instrumental) · Company Money | RAPPELS |
+| Jeu 24/12 | Santé | Le 15 sur le frigo et la pharmacie de garde repérée avant le réveillon | Vibe Check · Jayme Stone | A GARDER |
+| Ven 25/12 | Joyeux Noël | « Aujourd'hui, ta tête est en congé » | Stories · Chela Rivas | TEST |
+| Sam 26/12 | Organisation | Avant de jeter les boîtes : garder notice et preuve d'achat de chaque appareil offert | Set Me Free · Chela Rivas | A GARDER |
+| Dim 27/12 | Charge mentale | Écrire trois choses réussies cette année | Shattered Glasses · Zeefellaz | TEST |
+| Lun 28/12 | Papiers | Télécharger les relevés de compte de l'année, un dossier par année | 1988 · LAVLO | A GARDER |
+
+- Finition : mercredi 23/12 (reel, brouillon), vendredi 25/12 (reel, brouillon) et dimanche 27/12 (carrousel, brouillon) ont déjà l'appel « Abonne-toi… » ; les deux reels ont déjà TikTok dans le post et la musique de Noël Pixabay intégrée (piste audio vérifiée) : aucune modification.
+- Manque : reel du lundi 21/12 18:00 (La charge invisible) absent de Metricool et du dépôt.
