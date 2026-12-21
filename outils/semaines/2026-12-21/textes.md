@@ -22,11 +22,9 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 
 > Avant les vacances, qui pense à tout ? 🎄
 >
-> Les cartes d'identité encore valides, les ordonnances, le chat, la réservation du gîte, le courrier, l'autorisation de sortie du territoire si ton ado part à l'étranger sans vous, le doudou (le vrai). Compte ceux qui t'ont attendu toi.
+> Les cartes d'identité encore valides, les ordonnances, le chat, la réservation du gîte, le courrier, l'autorisation de sortie du territoire si ton ado part à l'étranger sans ses parents, le doudou (le vrai). Compte ceux qui t'ont attendu toi.
 >
 > Ton vrai score de charge mentale sur 100 : fais le test, lien en bio.
->
-> Et toi, c'est quoi la chose que tu vérifies trois fois avant de partir ? Dis-le en commentaire.
 >
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
