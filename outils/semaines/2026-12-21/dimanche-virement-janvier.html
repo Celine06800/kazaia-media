@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<style>
+  body { display: flex; flex-direction: column; gap: 40px; padding: 40px; background: #555; width: max-content; }
+  .slide .grain { position: absolute; inset: 0; }
+  .nw { white-space: nowrap; }
+  canvas.neige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bokeh { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(24px);
+    background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .slide:not(.sombre) .bokeh { background: radial-gradient(circle, rgba(201,169,96,.24), rgba(201,169,96,0) 70%); }
+  .flocon { position: absolute; pointer-events: none; color: var(--gold); opacity: .35; }
+  .slide.sombre .flocon { color: var(--gold-light); opacity: .5; }
+
+  /* Guirlande lumineuse (Noël) : générée par le script en bas de page */
+  svg.guirlande { position: absolute; left: 0; top: 0; width: 1080px; height: 260px; pointer-events: none; overflow: visible; }
+
+  /* ---------- 1 · Couverture : le virement ---------- */
+  .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; pointer-events: none; }
+  .virement { position: absolute; left: 150px; top: 215px; width: 780px; padding: 34px 40px 36px; border-radius: 40px; transform: rotate(-3deg);
+    background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); border: 1.5px solid rgba(230,211,163,.55);
+    box-shadow: 0 40px 90px rgba(0,0,0,.55); backdrop-filter: blur(10px); color: var(--cream); }
+  .virement .haut { display: flex; justify-content: space-between; font: 600 24px "Inter"; letter-spacing: .06em; color: rgba(250,247,240,.6); }
+  .virement .lib { margin-top: 18px; display: flex; gap: 26px; align-items: center; }
+  .virement .ico { flex: 0 0 84px; height: 84px; border-radius: 24px; background: var(--or-feuille); display: grid; place-items: center;
+    font: 600 46px "Fraunces"; color: var(--navy); }
+  .virement .msg { font: 600 36px/1.25 "Inter"; }
+  .virement .msg small { display: block; font: 400 27px "Inter"; color: rgba(250,247,240,.7); margin-top: 4px; }
+  .virement .montant { margin-top: 22px; font-family: "Fraunces"; font-weight: 400; font-size: 104px; line-height: 1; letter-spacing: -.02em; }
+  .virement .montant span { font-style: italic; }
+  .virement .fictif { position: absolute; right: 36px; bottom: 30px; font: 600 19px "Inter"; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light); opacity: .7; }
+  .piece { position: absolute; width: var(--d, 150px); height: var(--d, 150px); border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #FFF4D2 0%, #E3C574 34%, #A9852F 78%, #7A5C1E 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 0 0 calc(var(--d,150px) * .07) rgba(122,92,30,.35); display: grid; place-items: center; }
+  .piece::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; border: 2px solid rgba(122,92,30,.45); }
+  .piece span { font-family: "Fraunces"; font-weight: 600; font-style: italic; font-size: calc(var(--d,150px) * .42); color: #6E5219; text-shadow: 0 1px 0 rgba(255,246,218,.7); }
+  .boule { position: absolute; top: 44px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .boule .fil { width: 2px; background: linear-gradient(180deg, rgba(201,169,96,.2), var(--gold)); }
+  .boule .cap { width: 26px; height: 18px; border-radius: 4px 4px 2px 2px; background: var(--or-feuille); margin-top: -1px; }
+  .boule .b { width: var(--d, 110px); height: var(--d, 110px); border-radius: 50%; margin-top: -3px; position: relative; box-shadow: 0 24px 50px rgba(0,0,0,.28); }
+  .boule .b::after { content: ""; position: absolute; left: 18%; top: 14%; width: 30%; height: 22%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); }
+  .b.or    { background: radial-gradient(circle at 35% 30%, #FFF6DA 0%, #E6C878 35%, #8A6A26 100%); }
+  .b.neige { background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E9EEF7 45%, #9AA8C4 100%); }
+  .b.nuit  { background: radial-gradient(circle at 35% 30%, #7C93C8 0%, #2B4682 40%, #0D1A38 100%); border: 2px solid rgba(201,169,96,.8); }
+
+  /* ---------- Diapositives claires : une ligne de relevé + une pièce numérotée ---------- */
+  .slide.claire { justify-content: flex-start; padding-top: 180px; }
+  .releve { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 26px; padding: 16px 30px; border-radius: 22px;
+    background: #fff; border: 1.5px solid rgba(176,141,62,.28); box-shadow: 0 16px 40px rgba(15,30,58,.07); }
+  .releve .dt { font: 700 20px "Inter"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.25; text-align: center;
+    padding-right: 26px; border-right: 1.5px dashed rgba(176,141,62,.4); }
+  .releve .lb { font: 500 26px/1.3 "Inter"; color: var(--muted); }
+  .releve .lb b { display: block; font-weight: 600; color: var(--ink); }
+  .releve .mt { font-family: "Fraunces"; font-weight: 600; font-size: 40px; color: var(--ink); white-space: nowrap; }
+  .releve .mt.plus { color: #2E6B4F; } .releve .mt.moins { color: #A33A2B; }
+  .tete { margin-top: 36px; display: flex; align-items: center; gap: 28px; }
+  .tete .piece { position: relative; --d: 112px; flex: 0 0 112px; box-shadow: 0 14px 30px rgba(15,30,58,.22), inset 0 0 0 8px rgba(122,92,30,.3); }
+  .tete .piece span { font-size: 50px; font-style: normal; }
+  .tete .piece span small { font-style: italic; font-weight: 400; font-size: 24px; }
+  .tete .lab { font: 700 24px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+  .tete .lab b { display: block; margin-top: 8px; font: 600 38px "Fraunces"; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+  .doc { margin-top: 28px; font-family: "Fraunces"; font-weight: 600; font-size: 72px; line-height: 1.05; letter-spacing: -.012em; }
+  .doc em { font-style: italic; font-weight: 400; color: var(--gold-deep); }
+  .lignes { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .lignes div { display: flex; gap: 24px; align-items: baseline; font: 400 29px/1.38 "Inter"; color: var(--muted); }
+  .lignes div b { color: var(--ink); font-weight: 600; }
+  .lignes div::before { content: ""; flex: 0 0 14px; height: 14px; transform: translateY(-5px); border-radius: 50%; background: var(--or-feuille); box-shadow: 0 0 10px rgba(201,169,96,.7); }
+  .reflexe { margin-top: 28px; position: relative; padding: 18px 32px; border-radius: 0 24px 24px 0; background: var(--navy); color: var(--cream);
+    border-left: 6px solid var(--gold); box-shadow: 0 18px 44px rgba(15,30,58,.16); }
+  .reflexe .k { font: 700 19px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .reflexe .v { margin-top: 4px; font-family: "Fraunces"; font-style: italic; font-size: 30px; line-height: 1.22; color: var(--cream); }
+  .source { position: absolute; left: 110px; right: 110px; bottom: 136px; padding-top: 16px; border-top: 1.5px solid rgba(176,141,62,.3);
+    font: 400 20px/1.45 "Inter"; color: #8a91a6; }
+  .source b { font-weight: 600; color: var(--muted); }
+
+  /* ---------- 8 · Kazaia (sombre) ---------- */
+  .appli { margin-top: 34px; background: #fff; border-radius: 30px; border: 1.5px solid rgba(176,141,62,.28); box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: hidden; color: var(--ink); }
+  .appli .entete { display: flex; justify-content: space-between; align-items: center; padding: 20px 34px; background: #F6F1E4; border-bottom: 1.5px solid rgba(176,141,62,.25); }
+  .appli .entete .t { font-family: "Fraunces"; font-weight: 600; font-size: 34px; }
+  .appli .entete small { font: 600 18px "Inter"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); }
+  .appli .onglets { display: flex; gap: 10px; padding: 16px 34px 0; }
+  .appli .onglets span { font: 600 20px "Inter"; padding: 9px 18px; border-radius: 999px; color: var(--muted); background: #F3EEE2; }
+  .appli .onglets span.on { background: var(--navy); color: var(--gold-pale); }
+  .appli .l { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 20px; padding: 16px 34px; border-top: 1.5px solid rgba(176,141,62,.16); }
+  .appli .onglets + .l { border-top: 0; margin-top: 8px; }
+  .appli .ic { width: 54px; height: 64px; border-radius: 8px; background: #F6F1E4; border: 1.5px solid rgba(176,141,62,.35); display: grid; place-items: center; font: 700 15px "Inter"; color: var(--gold-deep); letter-spacing: .05em; }
+  .appli .t2 { font: 600 27px "Inter"; }
+  .appli .t2 small { display: block; font: 400 21px "Inter"; color: var(--muted); margin-top: 3px; }
+  .appli .ok { font: 700 17px "Inter"; padding: 7px 12px; border-radius: 999px; background: rgba(46,107,79,.1); color: #2E6B4F; letter-spacing: .06em; }
+  .appli .rappel { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 34px; background: var(--navy); color: var(--cream); }
+  .appli .rappel b { font: 600 26px "Inter"; }
+  .appli .rappel b small { display: block; font: 400 20px "Inter"; color: rgba(250,247,240,.65); margin-top: 3px; }
+  .appli .rappel .p { display: flex; gap: 8px; }
+  .appli .rappel .p span { font: 700 18px "Inter"; padding: 7px 12px; border-radius: 999px; background: var(--or-feuille); color: var(--navy); }
+  .mention { margin-top: 22px; text-align: center; font: 400 20px/1.4 "Inter"; color: rgba(250,247,240,.5); }
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="fl" viewBox="-50 -50 100 100">
+      <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+        <path id="br" d="M0 0 V-44 M0 -26 L-11 -37 M0 -26 L11 -37 M0 -12 L-9 -21 M0 -12 L9 -21"/>
+        <use href="#br" transform="rotate(60)"/><use href="#br" transform="rotate(120)"/>
+        <use href="#br" transform="rotate(180)"/><use href="#br" transform="rotate(240)"/><use href="#br" transform="rotate(300)"/>
+      </g>
+    </symbol>
+    <radialGradient id="ampoule" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#F1D78E"/><stop offset="1" stop-color="#B08D3E"/>
+    </radialGradient>
+    <radialGradient id="lueur"><stop offset="0" stop-color="rgba(246,226,160,.75)"/><stop offset="1" stop-color="rgba(246,226,160,0)"/></radialGradient>
+  </defs>
+</svg>
+
+<!-- 1 · Accroche (sombre) -->
+<section class="slide sombre" style="justify-content:flex-end; padding-bottom:200px">
+  <canvas class="neige" width="1080" height="1350" data-n="120"></canvas>
+  <svg class="guirlande" data-sag="70" data-y="58" data-n="13"></svg>
+  <div class="bokeh" style="width:260px;height:260px;left:-60px;top:160px"></div>
+  <div class="bokeh" style="width:200px;height:200px;left:880px;top:560px"></div>
+  <div class="boule" style="left:96px; top:110px"><div class="fil" style="height:40px"></div><div class="cap"></div><div class="b nuit" style="--d:70px"></div></div>
+    <div class="scene">
+    <div class="piece" style="--d:116px; left:880px; top:548px; transform:rotate(14deg)"><span>€</span></div>
+    <div class="piece" style="--d:96px; left:80px; top:470px; transform:rotate(-10deg)"><span>€</span></div>
+    <div class="virement">
+      <div class="haut"><span>Ma banque · 15 janv.</span><span>Virement reçu</span></div>
+      <div class="lib"><div class="ico">€</div><div class="msg">Finances publiques<small>Avance réductions et crédits d'impôt</small></div></div>
+      <div class="montant">+ 1 200,00 <span>€</span></div>
+      <div class="fictif">Exemple fictif</div>
+    </div>
+  </div>
+  <div class="kicker">À garder · le virement de janvier</div>
+  <div class="titre" style="margin-top:30px; font-size:80px">Mi-janvier, un virement des&nbsp;impôts.<br><em>Cadeau&nbsp;? Pas tout à&nbsp;fait.</em></div>
+  <div class="filet" style="margin-top:38px"></div>
+  <div class="petit" style="margin-top:26px; font-size:32px">D'où il vient, quand il se rembourse, et les 3 papiers à garder dès&nbsp;maintenant.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 2 · L'avance -->
+<section class="slide claire">
+  <svg class="guirlande" data-sag="44" data-y="40" data-n="11"></svg>
+  <div class="bokeh" style="width:220px;height:220px;left:840px;top:560px"></div>
+  <svg class="flocon" style="left:930px;top:640px;width:40px;height:40px"><use href="#fl"/></svg>
+  <div class="releve"><div class="dt">Mi<br>janv.</div><div class="lb"><b>Avance de l'État</b>réductions et crédits d'impôt</div><div class="mt plus">+ 60 %</div></div>
+  <div class="tete"><div class="piece"><span>1<small>/5</small></span></div><div class="lab">D'où il vient<b>L'avance</b></div></div>
+  <div class="doc">60 % en janvier.<br><em>Le reste à l'été.</em></div>
+  <div class="lignes">
+    <div><span>Un avantage l'an dernier pour un <b>emploi à domicile</b>, la <b>garde d'un jeune enfant</b>, des <b>dons</b>, des cotisations syndicales…&nbsp;?</span></div>
+    <div><span><b>60 %</b> te sont versés en janvier, par virement, d'après ta dernière&nbsp;déclaration.</span></div>
+    <div><span>Le <b>solde</b> arrive à l'été, après ta déclaration du printemps, sur tes dépenses&nbsp;réelles.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">L'exemple officiel</div><div class="v">2 000 € d'avantage&nbsp;: 1 200 € versés mi-janvier 2027.</div></div>
+  <div class="source"><b>Sources :</b> service-public.fr, « Comment les réductions et crédits d'impôt sont-ils versés&nbsp;? » (F35936) · vérifié le 01/01/2026 · impots.gouv.fr, « Suis-je concerné par le versement de l'avance de 60 % en janvier&nbsp;? » · modifié le 22/07/2026 · consultés le 21/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 3 · Le piège -->
+<section class="slide claire">
+  <svg class="guirlande" data-sag="60" data-y="34" data-n="12"></svg>
+  <div class="bokeh" style="width:200px;height:200px;left:850px;top:600px"></div>
+  <svg class="flocon" style="left:920px;top:1060px;width:40px;height:40px"><use href="#fl"/></svg>
+  <div class="releve"><div class="dt">Sept.</div><div class="lb"><b>Trop-perçu</b>à rembourser</div><div class="mt moins">− ?</div></div>
+  <div class="tete"><div class="piece"><span>2<small>/5</small></span></div><div class="lab">Le piège<b>Le trop-perçu</b></div></div>
+  <div class="doc">Trop perçu&nbsp;?<br><em>À rendre en septembre.</em></div>
+  <div class="lignes">
+    <div><span>L'avance est calculée sur <b>l'an dernier</b>. Pas sur ce que tu as dépensé cette&nbsp;année.</span></div>
+    <div><span>Tu as <b>beaucoup moins donné</b>, ou <b>arrêté l'emploi à domicile</b>&nbsp;? L'avance peut dépasser tes&nbsp;droits.</span></div>
+    <div><span>Le trop-perçu est à <b>rembourser en septembre</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Situation changée&nbsp;? L'avance se modifie ou s'annule en fin d'année, dans ton espace en&nbsp;ligne.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Comment les réductions et crédits d'impôt sont-ils versés&nbsp;? » (F35936) · vérifié le 01/01/2026 · consulté le 21/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 4 · Papier 1 : emploi à domicile -->
+<section class="slide claire">
+  <svg class="guirlande" data-sag="50" data-y="44" data-n="11"></svg>
+  <div class="bokeh" style="width:220px;height:220px;left:820px;top:620px"></div>
+  <svg class="flocon" style="left:920px;top:660px;width:36px;height:36px"><use href="#fl"/></svg>
+  <svg class="flocon" style="left:850px;top:740px;width:22px;height:22px"><use href="#fl"/></svg>
+  <div class="releve"><div class="dt">Papier<br>n° 1</div><div class="lb"><b>Ménage, jardin, soutien scolaire</b>emploi à domicile</div><div class="mt">50 %</div></div>
+  <div class="tete"><div class="piece"><span>3<small>/5</small></span></div><div class="lab">À garder<b>Emploi à domicile</b></div></div>
+  <div class="doc">L'attestation Urssaf.<br><em>Ou la facture.</em></div>
+  <div class="lignes">
+    <div><span>Tu emploies quelqu'un toi-même&nbsp;: garde les <b>attestations de l'Urssaf</b>.</span></div>
+    <div><span>Tu passes par une association ou une entreprise&nbsp;: garde <b>leurs&nbsp;factures</b>.</span></div>
+    <div><span>Rien à joindre à ta déclaration. Mais tu dois pouvoir les fournir <b>si les impôts les demandent</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Attention</div><div class="v">Une facture payée en espèces n'est pas acceptée comme&nbsp;justificatif.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Crédit d'impôt pour l'emploi d'un salarié à domicile » (F12) · vérifié le 15/04/2026 · consulté le 21/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 5 · Papier 2 : garde hors du domicile -->
+<section class="slide claire">
+  <svg class="guirlande" data-sag="66" data-y="36" data-n="12"></svg>
+  <div class="bokeh" style="width:200px;height:200px;left:840px;top:640px"></div>
+  <svg class="flocon" style="left:925px;top:1075px;width:36px;height:36px"><use href="#fl"/></svg>
+  <div class="releve"><div class="dt">Papier<br>n° 2</div><div class="lb"><b>Crèche, assistante maternelle</b>enfant de moins de 6 ans</div><div class="mt">50 %</div></div>
+  <div class="tete"><div class="piece"><span>4<small>/5</small></span></div><div class="lab">À garder<b>Garde hors du domicile</b></div></div>
+  <div class="doc">L'attestation fiscale<br><em>Pajemploi.</em></div>
+  <div class="lignes">
+    <div><span>Assistante maternelle agréée&nbsp;: demande ton <b>attestation fiscale Pajemploi</b>.</span></div>
+    <div><span>L'enfant a <b>moins de 6&nbsp;ans au 1er&nbsp;janvier</b> de l'année d'imposition.</span></div>
+    <div><span>Frais retenus jusqu'à <b class="nw">3 500 €</b> par enfant (<b class="nw">1 750 €</b> en garde&nbsp;alternée).</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Pas à joindre. À fournir sur demande. Donc à retrouver.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Frais de garde d'enfant hors du domicile (crédit d'impôt) » (F8) · vérifié le 15/04/2026 · consulté le 21/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 6 · Papier 3 : dons -->
+<section class="slide claire">
+  <svg class="guirlande" data-sag="48" data-y="42" data-n="11"></svg>
+  <div class="bokeh" style="width:230px;height:230px;left:810px;top:600px"></div>
+  <svg class="flocon" style="left:935px;top:640px;width:38px;height:38px"><use href="#fl"/></svg>
+  <div class="releve"><div class="dt">Papier<br>n° 3</div><div class="lb"><b>Dons à une association</b>organisme d'intérêt général</div><div class="mt">66 %</div></div>
+  <div class="tete"><div class="piece"><span>5<small>/5</small></span></div><div class="lab">À garder<b>Les dons</b></div></div>
+  <div class="doc">Le reçu fiscal.<br><em>Même déclaré en&nbsp;ligne.</em></div>
+  <div class="lignes">
+    <div><span>Déclaration en ligne&nbsp;: le reçu <b>n'est pas à joindre</b>.</span></div>
+    <div><span>Mais il est <b>à conserver</b>, et à présenter si l'administration le&nbsp;demande.</span></div>
+    <div><span>Réduction de <b>66 %</b> du don (75 % pour certains organismes, jusqu'à un&nbsp;plafond).</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Jusqu'à quand&nbsp;?</div><div class="v">Jusqu'au 31&nbsp;décembre de la 2e&nbsp;année après la mise en recouvrement de l'impôt (date sur ton&nbsp;avis).</div></div>
+  <div class="source"><b>Sources :</b> impots.gouv.fr, BOFiP BOI-IR-RICI-250-40 (12/09/2012) · service-public.fr, F426 · vérifié le 15/04/2026 · « Durée de conservation des papiers » (F19134) · vérifié le 18/11/2026 · consultés le 21/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 7 · Kazaia (sombre) -->
+<section class="slide sombre" style="justify-content:flex-start; padding-top:190px">
+  <canvas class="neige" width="1080" height="1350" data-n="90"></canvas>
+  <svg class="guirlande" data-sag="56" data-y="50" data-n="12"></svg>
+  <div class="bokeh" style="width:240px;height:240px;left:830px;top:120px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:-40px;top:980px"></div>
+  <div class="kicker">Avec Kazaia</div>
+  <div class="titre" style="margin-top:26px; font-size:72px">Trois papiers.<br><em>Un seul endroit.</em></div>
+  <div class="appli">
+    <div class="entete"><div class="t">Impôts · année 2026</div><small>Exemple fictif</small></div>
+    <div class="onglets"><span>Revenus</span><span>Déductions</span><span class="on">Documents</span></div>
+    <div class="l"><div class="ic">PDF</div><div class="t2">Attestation Urssaf<small>emploi à domicile · 2026</small></div><div class="ok">RANGÉ</div></div>
+    <div class="l"><div class="ic">PDF</div><div class="t2">Attestation fiscale Pajemploi<small>garde de Jade · 2026</small></div><div class="ok">RANGÉ</div></div>
+    <div class="l"><div class="ic">JPG</div><div class="t2">Reçu fiscal<small>don à une association · 2026</small></div><div class="ok">RANGÉ</div></div>
+    <div class="rappel"><b>Déclaration 2026 à transmettre<small>un e-mail avant la date limite</small></b><div class="p"><span>J-30</span><span>J-7</span></div></div>
+  </div>
+  <div class="petit" style="margin-top:34px; font-size:30px; text-align:center">Formule Premium&nbsp;: tes années fiscales, leurs justificatifs, et la date limite rappelée.</div>
+  <div class="mention">Prénom et documents fictifs.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 8 · Question + test (sombre) -->
+<section class="slide sombre" style="justify-content:center; text-align:center; align-items:center">
+  <canvas class="neige" width="1080" height="1350" data-n="140"></canvas>
+  <svg class="guirlande" data-sag="80" data-y="54" data-n="14"></svg>
+  <div class="bokeh" style="width:280px;height:280px;left:-70px;top:820px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:860px;top:240px"></div>
+  <div class="boule" style="left:150px; top:120px"><div class="fil" style="height:90px"></div><div class="cap"></div><div class="b or" style="--d:80px"></div></div>
+  <div class="boule" style="left:860px; top:128px"><div class="fil" style="height:40px"></div><div class="cap"></div><div class="b neige" style="--d:60px"></div></div>
+  <div class="piece" style="position:relative; --d:120px; margin-bottom:46px"><span>?</span></div>
+  <div class="kicker">À toi</div>
+  <div class="titre" style="margin-top:26px; font-size:70px">Ce virement de janvier,<br><em>tu savais d'où il&nbsp;venait&nbsp;?</em></div>
+  <div class="petit" style="margin-top:28px; font-size:32px">Dis-le-nous en commentaire.</div>
+  <div class="filet" style="margin:46px auto 0"></div>
+  <div class="petit" style="margin-top:40px; font-size:30px">Et ta charge mentale, elle est à combien sur&nbsp;100&nbsp;?</div>
+  <div class="bouton" style="margin-top:26px">Fais le test · kazaia.fr/verifier</div>
+  <div class="petit" style="margin-top:20px; font-size:24px; color:rgba(250,247,240,.5)">Lien en bio. Règles générales, pas un conseil fiscal.</div>
+  <div class="grain"></div><div class="pied"><img src="../../kazaia-logo.png" alt="Kazaia" style="width:170px"><span>Ne rien oublier.</span></div>
+</section>
+
+<script>
+  document.querySelectorAll("canvas.neige").forEach((c, k) => {
+    const g = c.getContext("2d"); let s = 23 + k * 37;
+    const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const n = +c.dataset.n || 100;
+    for (let i = 0; i < n; i++) {
+      const x = r() * c.width, y = r() * c.height, d = 1 + r() * 3.2, a = .25 + r() * .55;
+      g.beginPath(); g.arc(x, y, d, 0, Math.PI * 2);
+      g.fillStyle = `rgba(250,247,240,${a})`; g.shadowColor = "rgba(250,247,240,.8)"; g.shadowBlur = d * 3; g.fill();
+    }
+  });
+  // Guirlande lumineuse : fil en courbe + ampoules dorées qui pendent
+  const NS = "http://www.w3.org/2000/svg";
+  document.querySelectorAll("svg.guirlande").forEach((svg) => {
+    const sombre = svg.closest(".slide").classList.contains("sombre");
+    const y0 = +svg.dataset.y, sag = +svg.dataset.sag, n = +svg.dataset.n;
+    const x0 = 44, x1 = 1036, cx = 540, cy = y0 + sag * 2;
+    const pt = (t) => [ (1-t)*(1-t)*x0 + 2*(1-t)*t*cx + t*t*x1, (1-t)*(1-t)*y0 + 2*(1-t)*t*cy + t*t*y0 ];
+    const fil = document.createElementNS(NS, "path");
+    fil.setAttribute("d", `M${x0} ${y0} Q${cx} ${cy} ${x1} ${y0}`);
+    fil.setAttribute("fill", "none"); fil.setAttribute("stroke", sombre ? "rgba(201,169,96,.7)" : "rgba(156,122,48,.6)"); fil.setAttribute("stroke-width", "2.5");
+    svg.appendChild(fil);
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + 1), [x, y] = pt(t), rot = (i % 2 ? -8 : 8);
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("transform", `translate(${x} ${y}) rotate(${rot})`);
+      g.innerHTML = `<circle cx="0" cy="26" r="${sombre ? 30 : 22}" fill="url(#lueur)"/>
+        <rect x="-6" y="0" width="12" height="10" rx="2" fill="${sombre ? '#C9A960' : '#9C7A30'}"/>
+        <ellipse cx="0" cy="24" rx="9" ry="15" fill="url(#ampoule)"/>`;
+      svg.appendChild(g);
+    }
+  });
+</script>
+</body></html>
