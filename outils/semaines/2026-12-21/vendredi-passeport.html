@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 30%, #22386a 0%, #12244a 42%, var(--navy-deep) 100%) !important; }
+  .neige { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+
+  /* enveloppe + billet */
+  .env { position:absolute; left:190px; top:820px; width:660px; height:420px; }
+  .env .dos { position:absolute; inset:0; border-radius:14px; background:linear-gradient(160deg,#1d3266,#0f1e3a); border:2px solid rgba(201,169,96,.55); box-shadow:0 40px 80px rgba(0,0,0,.5); }
+  .env .face { position:absolute; left:0; right:0; bottom:0; height:250px; border-radius:0 0 14px 14px; overflow:hidden; z-index:3;
+    background:linear-gradient(170deg,#1a2e5f,#0d1a35); border:2px solid rgba(201,169,96,.55); border-top:none; }
+  .env .face:before { content:""; position:absolute; left:-10px; right:-10px; top:-250px; height:420px; border-bottom:2px solid rgba(201,169,96,.45);
+    transform:skewY(0); clip-path:polygon(0 60%, 50% 100%, 100% 60%, 100% 100%, 0 100%); }
+  .env .sceau { position:absolute; left:50%; top:46px; width:96px; height:96px; margin-left:-48px; border-radius:50%; z-index:4;
+    background:radial-gradient(circle at 35% 30%, #F6E8BE, #C9A960 45%, #8C6B22 100%); box-shadow:0 6px 18px rgba(0,0,0,.45);
+    display:flex; align-items:center; justify-content:center; font:600 46px "Fraunces"; color:#6E531A; }
+  .billet { position:absolute; left:40px; top:30px; width:580px; height:300px; z-index:2; background:#FBF8F1; color:#2A3350; border-radius:12px; box-shadow:0 20px 40px rgba(0,0,0,.35); }
+  .billet .bh { position:absolute; left:34px; right:34px; top:26px; display:flex; justify-content:space-between; font:700 22px "Inter"; letter-spacing:.22em; color:#8C6B22; }
+  .billet .tr { position:absolute; left:34px; right:34px; top:76px; display:flex; align-items:center; gap:22px; font:600 54px "Fraunces"; color:#0F1E3A; }
+  .billet .tr i { flex:1; height:2px; background:repeating-linear-gradient(90deg,#C9A960 0 12px,transparent 12px 22px); }
+  .billet .bd { position:absolute; left:34px; right:34px; top:170px; display:flex; justify-content:space-between; font:500 25px/1.45 "Inter"; color:#4A5370; }
+  .billet .bd b { display:block; font:700 30px "Inter"; color:#0F1E3A; }
+  .a { position:absolute; left:90px; right:150px; top:230px; text-align:center; }
+  .a .titre { margin-top:30px; font-size:88px; line-height:1.06; }
+  .a .titre em { display:block; }
+  .a-qui { position:absolute; left:90px; right:150px; top:1320px; text-align:center; font:500 34px/1.45 "Inter"; color:rgba(250,247,240,.75); }
+
+  /* passeports */
+  .b { position:absolute; left:90px; right:150px; top:240px; text-align:center; }
+  .b .titre { margin-top:26px; font-size:96px; line-height:1.05; }
+  .pp { position:absolute; top:700px; width:210px; height:296px; margin-left:-105px; border-radius:14px 22px 22px 14px;
+    background:linear-gradient(150deg,#6E2233 0%,#4F1624 60%,#3C0F1B 100%); box-shadow:0 26px 50px rgba(0,0,0,.5), inset 6px 0 0 rgba(0,0,0,.18);
+    display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:34px 0 28px; transform-origin:50% 100%; }
+  .pp .ue { font:600 13px "Inter"; letter-spacing:.2em; color:#E6D3A3; opacity:.85; }
+  .pp .emb { width:84px; height:84px; border-radius:50%; border:3px solid #D9BE7C; display:flex; align-items:center; justify-content:center; font:600 40px "Fraunces"; color:#E6D3A3; }
+  .pp .mot { font:700 19px "Inter"; letter-spacing:.3em; color:#E6D3A3; }
+  .pp .nom { position:absolute; bottom:-62px; left:-30px; right:-30px; text-align:center; font:600 30px "Inter"; color:rgba(250,247,240,.8); }
+  .page { position:absolute; left:160px; top:640px; width:700px; height:470px; border-radius:16px; background:#FBF8F1; color:#2A3350; opacity:0;
+    box-shadow:0 40px 90px rgba(0,0,0,.55); background-image:repeating-linear-gradient(135deg, rgba(201,169,96,.07) 0 2px, transparent 2px 14px); }
+  .page .ph { position:absolute; left:36px; top:30px; font:700 22px "Inter"; letter-spacing:.24em; color:#8C6B22; }
+  .page .photo { position:absolute; left:36px; top:84px; width:170px; height:220px; border-radius:10px; background:linear-gradient(180deg,#E7E1D2,#D6CDB8); }
+  .page .photo:after { content:""; position:absolute; left:50%; top:46px; width:70px; height:70px; margin-left:-35px; border-radius:50%; background:#BFB49B; box-shadow:0 92px 0 22px #BFB49B; clip-path:inset(0 -40px -40px -40px); }
+  .page .ch { position:absolute; left:236px; right:30px; top:84px; font:500 24px/1.3 "Inter"; color:#6A7290; }
+  .page .ch b { display:block; margin-bottom:14px; font:600 34px "Fraunces"; color:#0F1E3A; }
+  .page .exp { position:absolute; left:30px; right:30px; top:330px; padding:18px 26px; border-radius:14px; border:3px solid rgba(201,169,96,.5); display:flex; justify-content:space-between; align-items:center; }
+  .page .exp span { font:600 24px "Inter"; letter-spacing:.06em; color:#6A7290; }
+  .page .exp b { font:700 46px "Inter"; color:#0F1E3A; }
+  .b-bas { position:absolute; left:90px; right:150px; top:1230px; text-align:center; }
+  .b-bas .gros { font:600 64px/1.1 "Fraunces"; }
+  .b-bas .pt { margin-top:16px; font:500 34px/1.4 "Inter"; color:rgba(250,247,240,.78); }
+
+  /* C : le billet se déchire */
+  .c { position:absolute; left:90px; right:150px; top:240px; text-align:center; }
+  .c .titre { margin-top:26px; font-size:86px; line-height:1.06; }
+  .c .titre em { display:block; }
+  .moitie { position:absolute; top:760px; width:580px; height:300px; left:250px; overflow:hidden; }
+  .moitie .billet { left:0; top:0; }
+  .c-bas { position:absolute; left:90px; right:150px; top:1180px; text-align:center; }
+  .c-bas .gros { font:600 76px "Fraunces"; }
+  .c-bas .pt { margin-top:18px; font:500 34px/1.45 "Inter"; color:rgba(250,247,240,.78); }
+
+  /* D : la règle */
+  .d { position:absolute; left:90px; right:150px; top:240px; text-align:center; }
+  .cinq { margin-top:10px; font:600 230px/1 "Fraunces"; letter-spacing:-.03em; }
+  .d-t { position:absolute; left:90px; right:150px; top:620px; text-align:center; font-family:"Fraunces"; font-size:60px; line-height:1.14; text-wrap:balance; }
+  .d-t em { font-style:italic; color:var(--gold-light); }
+  .barres { position:absolute; left:130px; width:760px; top:860px; display:flex; flex-direction:column; gap:30px; }
+  .barre .lab { display:flex; justify-content:space-between; font:600 32px "Inter"; color:rgba(250,247,240,.8); margin-bottom:12px; }
+  .barre .rail { height:30px; border-radius:99px; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.14); overflow:hidden; }
+  .barre .rem { height:100%; width:0; border-radius:99px; background:rgba(250,247,240,.45); }
+  .barre.or .lab { color:var(--gold-pale); }
+  .barre.or .rem { background:linear-gradient(90deg,#9C7A30,#F6E8BE 55%,#C9A960); box-shadow:0 0 40px rgba(201,169,96,.5); }
+  .d-note { position:absolute; left:110px; right:170px; top:1150px; text-align:center; font:500 33px/1.42 "Inter"; color:rgba(250,247,240,.8); }
+  .src { position:absolute; left:90px; right:150px; top:1400px; text-align:center; font:400 28px "Inter"; color:rgba(250,247,240,.55); }
+
+  /* E : Kazaia */
+  .e { position:absolute; left:90px; right:150px; top:250px; text-align:center; }
+  .e .titre { margin-top:26px; font-size:88px; line-height:1.06; }
+  .e .titre em { display:block; }
+  .e-carte { position:absolute; left:90px; right:150px; top:810px; }
+  .e-carte .notif .msg { font-size:38px; } .e-carte .notif .det { font-size:31px; }
+  .jours { position:absolute; left:90px; right:150px; top:1120px; display:flex; gap:22px; justify-content:center; }
+  .jours span { padding:20px 34px; border-radius:999px; font:600 34px "Inter"; border:1.5px solid rgba(201,169,96,.6); color:var(--gold-pale); background:rgba(201,169,96,.10); }
+  .e-bas { position:absolute; left:90px; right:150px; top:1270px; text-align:center; font:500 35px/1.42 "Inter"; color:rgba(250,247,240,.8); }
+
+  /* F : fin */
+  .f { position:absolute; left:90px; right:150px; top:380px; height:1060px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:44px; }
+  .f .etoile { width:200px; height:200px; overflow:visible; }
+  .f .logo { width:400px; margin-top:10px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:420px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:760px"></div>
+  <div class="bokeh" style="width:160px;height:160px;left:880px;top:560px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1500px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1560px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="orf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7A30"/><stop offset=".4" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#E9D49A"/><stop offset="1" stop-color="#9C7A30"/></linearGradient>
+  </defs></svg>
+
+  <!-- A · 0 à 3,4 s : le cadeau sous le sapin -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="3.4" data-anim="fade" data-zoom="1,1.04">
+    <div class="a">
+      <div class="kicker" data-in="-1" data-dur="0.01" data-anim="fade">Témoignage · situation fictive</div>
+      <div class="titre" data-in="-1" data-dur="0.01" data-anim="fade">«&nbsp;Mon cadeau <span class="nw">de Noël&nbsp;?</span> <em class="or">Londres, à quatre.&nbsp;»</em></div>
+    </div>
+    <div class="env" id="env">
+      <div class="dos"></div>
+      <div class="billet" id="billetA">
+        <div class="bh"><span>BILLET · ALLER</span><span>4 VOYAGEURS</span></div>
+        <div class="tr">Paris<i></i>Londres</div>
+        <div class="bd"><div>Départ<b>02 janv. 2027</b></div><div style="text-align:right">Total<b>436,00&nbsp;€</b></div></div>
+      </div>
+      <div class="face"></div>
+      <div class="sceau" id="sceau">K</div>
+    </div>
+    <div class="a-qui" data-in="1.4" data-anim="up">Camille (prénom fictif) · l'enveloppe<br>ouverte sous le sapin</div>
+  </div>
+
+  <!-- B · 3,4 à 7,6 s : les passeports -->
+  <div class="scene" data-in="3.4" data-dur="0.3" data-out="7.6" data-anim="fade">
+    <div class="b">
+      <div class="kicker" data-in="3.5" data-anim="wipe">25 décembre · le tiroir</div>
+      <div class="titre" data-in="3.65" data-dur="0.7" data-anim="words">Les quatre <em class="or">passeports.</em></div>
+    </div>
+    <div class="pp" data-i="0"><span class="ue">UNION EUROPÉENNE</span><span class="emb">RF</span><span class="mot">PASSEPORT</span><span class="nom">Camille</span></div>
+    <div class="pp" data-i="1"><span class="ue">UNION EUROPÉENNE</span><span class="emb">RF</span><span class="mot">PASSEPORT</span><span class="nom">Hugo</span></div>
+    <div class="pp" data-i="2"><span class="ue">UNION EUROPÉENNE</span><span class="emb">RF</span><span class="mot">PASSEPORT</span><span class="nom">Jade</span></div>
+    <div class="pp" data-i="3"><span class="ue">UNION EUROPÉENNE</span><span class="emb">RF</span><span class="mot">PASSEPORT</span><span class="nom">Léo, 11 ans</span></div>
+    <div class="page" id="page">
+      <div class="ph">PASSEPORT · RÉPUBLIQUE FRANÇAISE</div>
+      <div class="photo"></div>
+      <div class="ch"><b>Léo</b>Délivré le<br><span style="font:600 30px Inter;color:#0F1E3A">18/12/2021</span></div>
+      <div class="exp" id="exp"><span>DATE D'EXPIRATION</span><b>18/12/2026</b></div>
+    </div>
+    <div class="b-bas">
+      <div class="gros or" data-in="6.2" data-dur="0.5" data-anim="scale" data-shine="6.7">Expiré depuis 7&nbsp;jours.</div>
+    </div>
+  </div>
+
+  <!-- C · 7,6 à 10,8 s : le billet se déchire -->
+  <div class="scene" data-in="7.6" data-dur="0.3" data-out="10.8" data-anim="fade" data-zoom="1,1.03">
+    <div class="c">
+      <div class="kicker" data-in="7.7" data-anim="wipe">Le soir de Noël</div>
+      <div class="titre" data-in="7.85" data-dur="0.7" data-anim="words">«&nbsp;Je croyais que <em class="nw">c'était 10&nbsp;ans.&nbsp;»</em></div>
+    </div>
+    <div class="moitie" id="mg" style="left:250px; width:290px;"><div class="billet"><div class="bh"><span>BILLET · ALLER</span><span>4 VOYAGEURS</span></div><div class="tr">Paris<i></i>Londres</div><div class="bd"><div>Départ<b>02 janv. 2027</b></div><div style="text-align:right">Total<b>436,00&nbsp;€</b></div></div></div></div>
+    <div class="moitie" id="md" style="left:540px; width:290px;"><div class="billet" style="left:-290px"><div class="bh"><span>BILLET · ALLER</span><span>4 VOYAGEURS</span></div><div class="tr">Paris<i></i>Londres</div><div class="bd"><div>Départ<b>02 janv. 2027</b></div><div style="text-align:right">Total<b>436,00&nbsp;€</b></div></div></div></div>
+    <div class="c-bas">
+      <div class="gros or" data-in="9.1" data-dur="0.5" data-anim="scale" data-shine="9.6">436&nbsp;€ de billets.</div>
+      <div class="pt" data-in="9.5" data-anim="up">Départ dans 8 jours.<br>Premier rendez-vous en mairie : fin janvier.</div>
+    </div>
+  </div>
+
+  <!-- D · 10,8 à 14,4 s : la règle -->
+  <div class="scene" data-in="10.8" data-dur="0.3" data-out="14.4" data-anim="fade">
+    <div class="d">
+      <div class="kicker" data-in="10.9" data-anim="wipe">La règle</div>
+      <div class="cinq or" data-in="11.0" data-dur="0.5" data-anim="scale" data-shine="11.6">5&nbsp;ans</div>
+    </div>
+    <div class="d-t" data-in="11.4" data-dur="0.5" data-anim="blur">Le passeport d'un <em>mineur</em> est valable 5&nbsp;ans.</div>
+    <div class="barres">
+      <div class="barre" data-in="11.9" data-anim="fade"><div class="lab"><span>Adulte</span><span>10 ans</span></div><div class="rail"><div class="rem" id="r1"></div></div></div>
+      <div class="barre or" data-in="12.2" data-anim="fade"><div class="lab"><span>Enfant</span><span>5 ans</span></div><div class="rail"><div class="rem" id="r2"></div></div></div>
+    </div>
+    <div class="d-note" data-in="12.8" data-anim="up">Les délais de fabrication dépendent<br>du lieu et de la période.</div>
+    <div class="src" data-in="13.0" data-anim="fade">Source : service-public.fr · situation fictive</div>
+  </div>
+
+  <!-- E · 14,4 à 17,2 s : Kazaia -->
+  <div class="scene" data-in="14.4" data-dur="0.3" data-out="17.2" data-anim="fade" data-zoom="1.02,1">
+    <div class="e">
+      <div class="kicker" data-in="14.5" data-anim="wipe">Avec Kazaia</div>
+      <div class="titre" data-in="14.65" data-dur="0.7" data-anim="words">Chaque passeport a sa date. <em class="or">Et son rappel.</em></div>
+    </div>
+    <div class="e-carte" data-in="15.1" data-dur="0.6" data-anim="drop">
+      <div class="notif or" data-in="15.1" data-dur="0.01" data-anim="fade" data-shine="15.8"><div class="ico"><img src="../../kazaia-icone.png" alt=""></div><div style="flex:1"><div class="app"><span>KAZAIA · RAPPEL</span><span>J-30</span></div><div class="msg">Passeport de Léo expire</div><div class="det">À renouveler avant la date d'expiration</div></div></div>
+    </div>
+    <div class="jours"><span data-in="15.7" data-anim="scale">J-30</span><span data-in="15.9" data-anim="scale">J-7</span></div>
+    <div class="e-bas" data-in="16.1" data-anim="up">Un e-mail avant l'expiration.<br>Pas une semaine après.</div>
+  </div>
+
+  <!-- F · 17,2 à 20 s -->
+  <div class="scene" data-in="17.2" data-dur="0.4" data-anim="fade">
+    <div class="f">
+      <svg class="etoile" viewBox="0 0 100 100" data-in="17.2" data-dur="0.6" data-anim="scale"><path d="M50 4 L61 38 L96 38 L68 59 L79 94 L50 72 L21 94 L32 59 L4 38 L39 38 Z" fill="none" stroke="url(#orf)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="52" r="5" fill="url(#orf)"/></svg>
+      <div class="kicker" data-in="17.4" data-anim="wipe">Kazaia · ne rien oublier</div>
+      <div class="titre" data-in="17.6" data-dur="0.8" data-anim="words" style="font-size:90px">30 jours d'essai <em style="display:block">sans carte bancaire.</em></div>
+      <div class="pastille" data-in="18.3" data-anim="scale" data-shine="18.8">Lien en bio · kazaia.fr</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="18.6" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const billetA = document.getElementById("billetA"), env = document.getElementById("env"), sceau = document.getElementById("sceau");
+  const pps = [...document.querySelectorAll(".pp")], page = document.getElementById("page"), exp = document.getElementById("exp");
+  const mg = document.getElementById("mg"), md = document.getElementById("md");
+  const r1 = document.getElementById("r1"), r2 = document.getElementById("r2");
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 314159;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(110)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+
+  window.onRender = function (t) {
+    // A : l'enveloppe flotte, le sceau saute, le billet sort
+    env.style.transform = `translateY(${Math.sin(t * 1.8) * 7}px) rotate(${-1.5 + Math.sin(t * 1.2)}deg)`;
+    const sc = eo((t - .5) / .35);
+    sceau.style.transform = `translateY(${-30 * sc}px) rotate(${-40 * sc}deg) scale(${1 - .2 * sc})`;
+    sceau.style.opacity = 1 - .9 * sc;
+    const out = eo((t - .7) / .9);
+    billetA.style.transform = `translateY(${-250 * out}px) rotate(${-4 * out}deg)`;
+    // B : les passeports en éventail, celui de Léo s'ouvre
+    const xs = [290, 430, 570, 710];
+    pps.forEach((p, i) => {
+      const k = eo((t - (3.7 + i * .18)) / .45);
+      const leo = i === 3;
+      const zoom = leo ? eo((t - 5.0) / .45) : 0;
+      const away = leo ? 0 : eo((t - 5.0) / .45);
+      p.style.left = (540 + (xs[i] - 540) * k) + "px";
+      p.style.transform = `translateY(${120 * (1 - k) - 40 * zoom}px) rotate(${(i - 1.5) * 7 * k * (1 - zoom)}deg) scale(${1 + .15 * zoom})`;
+      p.style.opacity = (k) * (leo ? (1 - cl((t - 5.35) / .15)) : (1 - .75 * away));
+      p.style.boxShadow = leo && t > 4.6 && t < 5.4 ? `0 0 ${60 * cl((t - 4.6) / .3)}px rgba(201,169,96,.6), 0 26px 50px rgba(0,0,0,.5)` : "";
+    });
+    const op = eo((t - 5.3) / .4);
+    page.style.opacity = op;
+    page.style.transform = `perspective(1400px) rotateY(${-70 * (1 - op)}deg) scale(${.9 + .1 * op})`;
+    page.style.transformOrigin = "0% 50%";
+    const red = cl((t - 5.85) / .25);
+    exp.style.borderColor = red > 0 ? `rgba(196,74,78,${.6 + .4 * red})` : "rgba(201,169,96,.5)";
+    exp.style.background = `rgba(196,74,78,${.12 * red})`;
+    exp.querySelector("b").style.color = red > 0 ? "#A3363A" : "#0F1E3A";
+    exp.style.transform = `scale(${1 + .06 * Math.max(0, 1 - Math.abs(t - 6.0) / .25)})`;
+    // C : le billet monte, puis se déchire en deux
+    const up = eo((t - 7.7) / .6);
+    const tear = eo((t - 8.7) / .5);
+    mg.style.transform = `translateY(${260 * (1 - up) + 30 * tear}px) translateX(${-50 * tear}px) rotate(${-9 * tear}deg)`;
+    md.style.transform = `translateY(${260 * (1 - up) + 60 * tear}px) translateX(${50 * tear}px) rotate(${11 * tear}deg)`;
+    const zig = "polygon(0 0, 100% 0, 96% 8%, 100% 17%, 95% 26%, 100% 35%, 96% 44%, 100% 53%, 95% 62%, 100% 71%, 96% 80%, 100% 89%, 96% 100%, 0 100%)";
+    const zigD = "polygon(4% 0, 100% 0, 100% 100%, 4% 100%, 0 89%, 4% 80%, 0 71%, 5% 62%, 0 53%, 4% 44%, 0 35%, 5% 26%, 0 17%, 4% 8%)";
+    mg.style.clipPath = tear > 0 ? zig : "none";
+    md.style.clipPath = tear > 0 ? zigD : "none";
+    // D : barres
+    r1.style.width = (100 * eo((t - 12.0) / .6)) + "%";
+    r2.style.width = (50 * eo((t - 12.3) / .6)) + "%";
+    // neige
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (50 + 110 * p.z)) % 2000 - 40, xs2 = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.6 + 4.5 * p.z;
+      x.globalAlpha = .3 + .55 * p.z;
+      const gr = x.createRadialGradient(xs2, yy, 0, xs2, yy, R * 2.2); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = gr; x.beginPath(); x.arc(xs2, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+})();
+</script>
+</body></html>
