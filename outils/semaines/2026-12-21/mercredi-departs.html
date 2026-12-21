@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 42%, #213769 0%, #11234a 45%, var(--navy-deep) 100%) !important; }
+  .neige { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+  em { font-style: italic; }
+  /* A : accroche */
+  .h-k { position:absolute; left:90px; right:150px; top:205px; text-align:center; }
+  .h-t { position:absolute; left:70px; right:130px; top:258px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:78px; line-height:1.06; letter-spacing:-.015em; }
+  .h-s { position:absolute; left:90px; right:150px; top:440px; text-align:center; font:500 31px/1.3 "Inter"; color:rgba(250,247,240,.78); white-space:nowrap; }
+  /* Tableau des départs */
+  .tab { position:absolute; left:70px; width:870px; top:530px; height:690px; border-radius:26px;
+         background: linear-gradient(180deg, #0B1632 0%, #081127 100%);
+         box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 40px rgba(246,232,190,.10), inset 0 0 0 1px rgba(201,169,96,.25); }
+  .tab .cadre { position:absolute; inset:-6px; border-radius:30px; padding:3px; background: var(--or-feuille);
+         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none; }
+  .tab .ent { position:absolute; left:34px; right:34px; top:26px; height:60px; display:flex; align-items:center; justify-content:space-between;
+         font:700 24px "Inter"; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); border-bottom:1.5px solid rgba(201,169,96,.35); }
+  .tab .ent .gauche { display:flex; align-items:center; gap:16px; }
+  .tab .ent .horloge { font-family:"Inter"; font-weight:600; letter-spacing:.12em; color:var(--gold-light); }
+  .tab .cols { position:absolute; left:34px; right:34px; top:96px; display:flex; justify-content:space-between; font:600 18px "Inter"; letter-spacing:.28em; text-transform:uppercase; color:rgba(230,211,163,.55); }
+  .lig { position:absolute; left:24px; right:24px; height:70px; display:flex; align-items:center; border-radius:10px; opacity:0; }
+  .lig.actif { background: linear-gradient(90deg, rgba(201,169,96,.16), rgba(201,169,96,.04)); box-shadow: inset 3px 0 0 var(--gold); }
+  .lig .num { width:56px; padding-left:12px; font:italic 500 28px "Fraunces"; color:var(--gold); }
+  .lig .txt { flex:1; font:600 32px "Inter"; letter-spacing:.01em; color:var(--cream); white-space:nowrap; }
+  .lig .qui { width:170px; display:flex; gap:5px; justify-content:flex-end; padding-right:10px; }
+  .fl { position:relative; width:30px; height:46px; border-radius:5px; background: linear-gradient(180deg, #1C2C52 0 49%, #142343 51% 100%);
+        display:flex; align-items:center; justify-content:center; font:700 28px "Inter"; color:var(--cream); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+  .gros .fl::after { content:""; position:absolute; left:0; right:0; top:50%; height:3px; background:rgba(0,0,0,.55); }
+  .fl.or { color:#F6E8BE; text-shadow: 0 0 12px rgba(246,232,190,.7); }
+  .lig .txt .c { display:inline-block; min-width:.2em; }
+  .lig .txt .c.roule { color: rgba(230,211,163,.75); }
+  /* détail + compteur */
+  .det { position:absolute; left:80px; right:140px; top:1250px; height:110px; display:flex; align-items:center; justify-content:center; text-align:center;
+         font-family:"Fraunces"; font-weight:500; font-size:42px; line-height:1.18; text-wrap:balance; }
+  .det em { color:var(--gold-light); font-weight:400; }
+  .cpt-k { position:absolute; left:90px; right:150px; top:1384px; text-align:center; font:600 25px "Inter"; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
+  /* B : résultat */
+  .b-k { position:absolute; left:90px; right:150px; top:215px; text-align:center; }
+  .b-t { position:absolute; left:80px; right:140px; top:268px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:92px; line-height:1.05; }
+  .gros { position:absolute; left:0; right:60px; top:560px; display:flex; justify-content:center; gap:16px; }
+  .gros .fl { width:190px; height:270px; border-radius:18px; font:700 180px "Inter"; }
+  .gros .fl.or { font-family:"Fraunces"; font-style:italic; font-weight:500; }
+  .b-s { position:absolute; left:90px; right:150px; top:900px; text-align:center; font-family:"Fraunces"; font-size:60px; line-height:1.14; text-wrap:balance; }
+  .b-s2 { position:absolute; left:90px; right:150px; top:1190px; text-align:center; font:500 36px/1.3 "Inter"; color:rgba(250,247,240,.82); text-wrap:balance; }
+  /* C : billet + appel */
+  .e { position:absolute; left:90px; right:150px; top:215px; height:1235px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:30px; }
+  .billet { position:relative; width:800px; height:330px; }
+  .billet svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter: drop-shadow(0 24px 50px rgba(0,0,0,.45)) drop-shadow(0 0 30px rgba(246,232,190,.2)); }
+  .billet .bk { position:absolute; left:48px; top:40px; font:700 20px "Inter"; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-deep); }
+  .billet .bl { position:absolute; left:48px; top:92px; font:600 17px "Inter"; letter-spacing:.24em; text-transform:uppercase; color:#8B93A8; }
+  .billet .bd { position:absolute; left:48px; top:118px; width:520px; text-align:left; font-family:"Fraunces"; font-weight:600; font-size:52px; line-height:1.04; color:var(--navy); }
+  .billet .bd em { color:#9C7A30; font-weight:400; }
+  .billet .bh { position:absolute; left:48px; top:254px; font:600 22px "Inter"; color:var(--navy); letter-spacing:.04em; }
+  .billet .bh b { color:#9C7A30; }
+  .billet .talon { position:absolute; left:618px; top:40px; width:150px; text-align:center; }
+  .billet .talon .bl { position:static; display:block; margin-bottom:10px; }
+  .billet .talon .grand { font-family:"Fraunces"; font-style:italic; font-size:76px; line-height:1; color:var(--navy); }
+  .billet .talon .petitt { font:600 18px "Inter"; color:#8B93A8; letter-spacing:.2em; margin-top:8px; }
+  .e .titre { font-size:112px; }
+  .e .petit { font:500 34px/1.3 "Inter"; color:rgba(250,247,240,.8); text-wrap:balance; }
+  .e .logo { width:360px; margin-top:4px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:560px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:980px"></div>
+  <div class="bokeh" style="width:170px;height:170px;left:880px;top:330px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1520px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1580px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+
+  <!-- A · 0 à 11,2 s : le tableau des départs -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="11.2" data-anim="fade">
+    <div class="h-k kicker" data-in="-1" data-dur="0.01" data-anim="fade">Le test des départs</div>
+    <div class="h-t" data-in="-1" data-dur="0.01" data-anim="fade">Avant les vacances,<br><em class="accent" data-shine="0.5">qui pense à tout&nbsp;?</em></div>
+    <div class="h-s" data-in="-1" data-dur="0.01" data-anim="fade">C'est toi&nbsp;? Compte 1. Réponds dans ta tête.</div>
+
+    <div class="tab">
+      <div class="cadre"></div>
+      <div class="ent">
+        <div class="gauche">
+          <svg width="46" height="40" viewBox="-30 -56 90 70">
+            <path d="M0 0 C 14 -16, 34 -10, 40 -24 C 42 -8, 56 -6, 52 8 C 40 4, 30 14, 0 0 Z" fill="#1E4D3A"/>
+            <path d="M0 0 C -6 -20, 6 -36, -4 -50 C 10 -42, 22 -50, 26 -36 C 14 -30, 14 -18, 0 0 Z" fill="#245C45"/>
+            <circle cx="-2" cy="4" r="8" fill="#A8323B"/><circle cx="12" cy="10" r="7" fill="#8E2A33"/>
+          </svg>
+          <span>Départs · Noël</span>
+        </div>
+        <span class="horloge">23·12</span>
+      </div>
+      <div class="cols"><span>&nbsp;&nbsp;&nbsp;&nbsp;À prévoir</span><span>Qui&nbsp;?&nbsp;</span></div>
+      <div class="lignes"></div>
+    </div>
+
+    <div class="det"></div>
+    <div class="cpt-k" data-in="0.8" data-dur="0.3" data-anim="fade">Départ <span class="cpt">1</span> / 7 · C'est toi&nbsp;? Compte&nbsp;1.</div>
+  </div>
+
+  <!-- B · 11,2 à 14,6 s : résultat -->
+  <div class="scene" data-in="11.2" data-dur="0.3" data-out="14.6" data-anim="fade">
+    <div class="b-k kicker" data-in="11.3" data-anim="wipe">Résultat</div>
+    <div class="b-t" data-in="11.4" data-dur="0.6" data-anim="words">Combien de <em class="accent nw">«&nbsp;toi&nbsp;»&nbsp;?</em></div>
+    <div class="gros"><div class="fl or g1">0</div></div>
+    <div class="b-s" data-in="12.6" data-dur="0.5" data-anim="blur">5 ou plus&nbsp;: <em class="accent">le chef de gare de la famille, c'est toi.</em></div>
+    <div class="b-s2" data-in="13.4" data-anim="up">Tout le monde part en vacances. Ta tête, elle, reste au guichet.</div>
+  </div>
+
+  <!-- C · 14,6 à 20 s : le billet du test -->
+  <div class="scene" data-in="14.6" data-dur="0.5" data-anim="fade">
+    <div class="e">
+      <div class="billet" data-in="14.6" data-dur="0.7" data-anim="drop">
+        <svg viewBox="0 0 800 330">
+          <defs>
+            <linearGradient id="papier" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#EDE3CE"/></linearGradient>
+            <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7A30"/><stop offset=".35" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#C9A960"/><stop offset="1" stop-color="#B08D3E"/></linearGradient>
+            <mask id="encoches"><rect width="800" height="330" fill="#fff"/><circle cx="592" cy="0" r="22" fill="#000"/><circle cx="592" cy="330" r="22" fill="#000"/></mask>
+          </defs>
+          <g mask="url(#encoches)">
+            <rect x="0" y="0" width="800" height="330" rx="22" fill="url(#papier)"/>
+            <rect x="2" y="2" width="796" height="326" rx="20" fill="none" stroke="url(#orb)" stroke-width="4"/>
+          </g>
+          <path d="M592 30 L592 300" stroke="rgba(176,141,62,.6)" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+          <!-- petite étoile et boule -->
+          <path d="M540 52 l7 16 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2z" fill="url(#orb)"/>
+        </svg>
+        <div class="bk">Billet · aller simple</div>
+        <div class="bl">Destination</div>
+        <div class="bd">Ton vrai score<br><em>sur 100</em></div>
+        <div class="bh">Départ : <b>maintenant</b> · Quai : lien en bio</div>
+        <div class="talon"><span class="bl">Voiture</span><div class="grand">K</div><div class="petitt">TEST</div></div>
+      </div>
+      <div class="titre" data-in="15.2" data-dur="0.7" data-anim="words">Fais le <em>test.</em></div>
+      <div class="pastille" data-in="15.8" data-anim="scale" data-shine="16.4">Lien en bio · kazaia.fr/verifier</div>
+      <div class="petit" data-in="16.5" data-anim="up">Le score de ta charge mentale, et la formule qui te va.</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="17.1" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const T0 = 0.8, PAS = 1.4;
+  const LIGNES = [
+    { t: "Cartes d'identité : valides ?", d: "Les cartes d'identité de tout le monde. <em>Encore valides&nbsp;?</em>" },
+    { t: "Ordonnances + cartes Vitale", d: "La trousse&nbsp;: ordonnances en cours <em>et cartes Vitale.</em>" },
+    { t: "Le chat : qui le garde ?", d: "Qui garde le chat&nbsp;? <em>Et où est son carnet&nbsp;?</em>" },
+    { t: "Réservation du gîte", d: "La confirmation du gîte. <em>Retrouvée dans quelle boîte mail&nbsp;?</em>" },
+    { t: "Le courrier : qui relève ?", d: "Le courrier pendant deux semaines. <em>Qui le relève&nbsp;?</em>" },
+    { t: "Autorisation de sortie", d: "L'ado part à l'étranger sans ses parents&nbsp;? <em>L'autorisation de sortie.</em>" },
+    { t: "Le doudou. Le vrai.", d: "Le doudou. <em>Le vrai, pas celui de secours.</em>" },
+  ];
+  const ALPHA = "ABCDEFGHIJKLMNOPRSTUVÉ?:+";
+  const box = document.querySelector(".lignes");
+  const rows = LIGNES.map((L, i) => {
+    const el = document.createElement("div");
+    el.className = "lig"; el.style.top = (138 + i * 76) + "px";
+    const chars = [...L.t].map((ch) => `<span class="c">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+    el.innerHTML = `<div class="num">${i + 1}</div><div class="txt">${chars}</div>
+      <div class="qui">${["T","O","I","?"].map(() => '<div class="fl">&nbsp;</div>').join("")}</div>`;
+    box.appendChild(el);
+    return { el, L, cs: [...el.querySelectorAll(".txt .c")], fls: [...el.querySelectorAll(".qui .fl")], t0: T0 + i * PAS };
+  });
+  const det = document.querySelector(".det");
+  const cpt = document.querySelector(".cpt");
+  const g1 = document.querySelector(".g1");
+  const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0); };
+  let detIdx = -1;
+  // neige
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 92311;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(110)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+  window.onRender = function (t) {
+    const frame = Math.floor(t * 30);
+    let n = 0;
+    rows.forEach((R, i) => {
+      const u = t - R.t0;
+      if (u < 0) { R.el.style.opacity = 0; return; }
+      n = i + 1;
+      R.el.style.opacity = eo(u / .2);
+      R.el.classList.toggle("actif", t < R.t0 + PAS && t < 11);
+      // texte : chaque caractère « roule » puis se fige (effet palettes)
+      R.cs.forEach((c, k) => {
+        const ch = R.L.t[k];
+        const fin = .12 + k * .018;
+        if (ch === " " || u >= fin) { if (c.dataset.v !== "1") { c.textContent = ch === " " ? "\u00a0" : ch; c.classList.remove("roule"); c.dataset.v = "1"; } }
+        else { c.textContent = ALPHA[hash(frame, k + i * 50) % ALPHA.length]; c.classList.add("roule"); c.dataset.v = "0"; }
+      });
+      // colonne « Qui ? » : palettes qui tournent puis « TOI? » en or
+      const fin2 = [.75, .85, .95, 1.05];
+      R.fls.forEach((f, k) => {
+        if (u < .55) { f.innerHTML = "&nbsp;"; f.classList.remove("or"); }
+        else if (u < fin2[k]) { f.textContent = ALPHA[hash(frame, k + 900 + i * 7) % ALPHA.length]; f.classList.remove("or"); }
+        else { f.textContent = "TOI?"[k]; f.classList.add("or"); }
+      });
+    });
+    // détail sous le tableau
+    const idx = Math.min(rows.length - 1, Math.max(0, Math.floor((t - T0) / PAS)));
+    if (t >= T0 - 0.05 && idx !== detIdx) { detIdx = idx; det.innerHTML = "<span>" + rows[idx].L.d + "</span>"; }
+    const ud = t - (T0 + idx * PAS);
+    det.style.opacity = t < T0 ? 0 : eo(ud / .3) * (t > 10.9 ? cl((11.2 - t) / .3) : 1);
+    det.style.transform = `translateY(${(1 - eo(ud / .35)) * 18}px)`;
+    if (cpt) cpt.textContent = Math.max(1, n);
+    // résultat : grande palette qui compte puis « ? »
+    if (g1) {
+      const v = t - 11.6;
+      if (v < 0) g1.textContent = "1";
+      else if (v < 1.05) g1.textContent = String(1 + Math.floor(v / .15) % 7);
+      else g1.textContent = "?";
+      const fz = v >= 1.05 && v < 1.35 ? 1 - Math.sin((v - 1.05) / .3 * Math.PI) * .08 : 1;
+      g1.style.transform = `scale(${fz})`;
+    }
+    // neige
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (45 + 100 * p.z)) % 2000 - 40, xx = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.5 + 4 * p.z;
+      x.globalAlpha = .25 + .5 * p.z;
+      const gg = x.createRadialGradient(xx, yy, 0, xx, yy, R * 2.2); gg.addColorStop(0, "rgba(255,255,255,1)"); gg.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = gg; x.beginPath(); x.arc(xx, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+  };
+})();
+</script>
+</body></html>
