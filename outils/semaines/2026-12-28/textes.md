@@ -29,3 +29,33 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #chargementale #testchargementale #bilan2026 #nouvelan #organisationfamiliale #papiersadministratifs #kazaia
+
+## Vendredi 01/01/2027 · 18:00 · Le papier qui coûte cher · reel 20 s · musique « nuit » (Pixabay melodigne « Matin givré », extrait 2)
+- Préparé le 28/12/2026 par la tâche « vendredi ». Pas de decisions.md cette semaine.
+- Fichier : `media/2026-12-28-declaration-retard.mp4` (source `vendredi-declaration.html`).
+- Publication datée du 1er janvier 2027 : AUCUN décor de Noël (retour à la charte normale), musique hors dossier noel (render-reel.mjs choisit noel pour tout fichier daté de décembre, d'où `--son` imposé).
+- Sujets évités (déjà faits) : contrôle technique (02/11, 27/11), garantie du lave-linge (09/11), reconduction / box (20/11), papiers d'identité (17/11), salle de sport (21/11), avoir (26/11, 18/12), ticket du cadeau (04/12), extension de garantie (11/12), passeport d'enfant (25/12). Angle nouveau : l'échéance fiscale, la déclaration de revenus envoyée 3 jours après la date limite (+10 %). Bonne résolution du 1er janvier.
+- Kazaia (dépôt kazaia, main, lecture seule, relu le 28/12) : `src/lib/events.ts` type `tax_declaration` (« Déclaration <année> à transmettre » · « Date limite de déclaration sur impots.gouv.fr »), rappels e-mail J-30 / J-7 (`src/app/api/cron/reminders/route.ts`) ; module « Budget & Impôts » = formule Premium (`src/lib/plans.ts`), mentionné à l'écran et dans le texte ; essai 30 jours sans carte bancaire.
+- Mise en scène nouvelle pour ce pilier (après fiche amende, règle en lignes, scooter, ticket, télé + frise, bon d'avoir + calendrier, enveloppe + passeports) : un éphéméride crème à anneaux d'or « DATE LIMITE · J » ; une boîte de réception (1 284 non lus, mails fictifs) qui défile puis ralentit sur le mail des impôts qui s'éclaire d'or ; les feuilles s'arrachent J → J+1 (« Demain, sans faute. ») → J+2 (« Ce soir, promis. ») → J+3, tampon rouge « MAJORATION » ; « +10 % » en or et compteur 0 → 180 € ; notification Kazaia J-30 ; fin « 2027 » en or. Poussière dorée, pas de neige. Témoignage fictif (bilan du 20/11), pas de scénette de nuit, pas de « Enregistre ».
+- Rendu : `node outils/render-reel.mjs outils/semaines/2026-12-28/vendredi-declaration.html 20 media/2026-12-28-declaration-retard.mp4 --son outils/sons/lumineux/lumineux-melodigne-matin-givre-2.mp3 --musique nuit --accents 3.4,7.4,10.8,14.6,17.4` (Playwright du dépôt lié au Playwright pré-installé).
+- Déroulé :
+  - 0 s : « Témoignage · situation fictive » · « « 3 jours de retard. 180 € de plus. » » + éphéméride « DATE LIMITE · J · Déclaration de revenus » (visible à l'image 1) ; 1,3 s : « Julie (prénom fictif) · sa déclaration de revenus, l'an dernier ».
+  - 3,4 s : « La date ? Elle l'avait reçue. » · « Noyée dans 1 284 non lus. » ; la boîte défile, le mail « Impôts · déclaration en ligne » s'éclaire à 6 s.
+  - 7,4 s : « Les jours passent » · « « Je l'ai envoyée trois jours après. » » ; feuilles J, J+1, J+2 arrachées ; J+3 + tampon « MAJORATION » à 10 s.
+  - 10,8 s : « La règle » · « +10 % » · « En règle générale, une déclaration en retard, c'est 10 % de plus sur l'impôt dû. » · Impôt dû (exemple) 1 800 € · Majoration de 10 % + 180 € · Intérêts de retard 0,20 % / mois · « Calculée sur l'impôt dû, même si tu as déjà payé à la source. » · « Source : service-public.fr · situation fictive ».
+  - 14,6 s : « Avec Kazaia » · « Tu notes la date. Kazaia s'en souvient. » · notification « KAZAIA · RAPPEL · J-30 · Déclaration 2026 à transmettre » · J-30 · J-7 · « Un e-mail 30 jours avant. Pas 3 jours après. » · « Module Budget & Impôts · formule Premium ».
+  - 17,4 s : « 2027 » · « Ne rien oublier » · « 30 jours d'essai sans carte bancaire. » · « Lien en bio · kazaia.fr » · logo.
+- Source : service-public.fr, « Impôt sur le revenu - Quelles sanctions en cas de déclaration en retard ? » (https://www.service-public.gouv.fr/particuliers/vosdroits/F34175), page « Vérifié le 05 juin 2026 », consultée le 28/12/2026 : majoration de 10 % de l'impôt dû, calculée sans déduire le prélèvement à la source ; intérêts de retard 0,20 % par mois. Recoupé avec l'article 1728 du CGI (Légifrance, version en vigueur, données du 18/12/2026). Seul le cas simple (10 %, sans mise en demeure) est cité : service-public.fr mentionne encore un taux de 20 % après mise en demeure que l'article 1728 en vigueur ne contient plus.
+- Couverture : 2 s (accroche + éphéméride).
+- Texte publié :
+
+> 3 jours de retard. 180 € de plus.
+>
+> Julie avait reçu le mail avec la date limite. Il a coulé sous 1 284 non lus, et sa déclaration de revenus est partie trois jours trop tard. En règle générale, c'est une majoration de 10 % de l'impôt dû, plus des intérêts de retard.
+> Situation fictive, règles réelles (service-public.fr).
+>
+> Avec Kazaia, tu notes la date une fois et tu reçois un e-mail 30 jours avant, puis 7 jours avant (module Budget & Impôts, formule Premium). 30 jours d'essai sans carte bancaire, lien en bio ✨
+>
+> Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
+>
+> #chargementale #impots #declarationderevenus #papiersadministratifs #organisationfamiliale #resolution2027 #kazaia

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 28%, #1E3363 0%, #102246 44%, var(--navy-deep) 100%) !important; }
+  .nw { white-space: nowrap; }
+  .rouge { color: #E07A7E; }
+
+  /* éphéméride (bloc-calendrier à feuilles) */
+  .eph { position:absolute; left:290px; width:500px; height:520px; }
+  .eph .anneaux { position:absolute; left:70px; right:70px; top:-26px; height:52px; display:flex; justify-content:space-between; z-index:5; }
+  .eph .anneaux i { width:22px; height:52px; border-radius:11px; background:linear-gradient(180deg,#F6E8BE,#9C7A30); box-shadow:0 4px 10px rgba(0,0,0,.4); }
+  .eph .socle { position:absolute; inset:0; border-radius:22px; background:#E9E2D2; box-shadow:0 50px 100px rgba(0,0,0,.55); }
+  .feuille { position:absolute; inset:0 0 10px 0; border-radius:22px; background:#FBF8F1; overflow:hidden; transform-origin:50% 0; backface-visibility:hidden; }
+  .feuille .bande { height:120px; background:linear-gradient(135deg,#1B2D52,#0F1E3A); display:flex; align-items:center; justify-content:center; font:700 30px "Inter"; letter-spacing:.3em; color:var(--gold-light); }
+  .feuille .jour { margin-top:36px; text-align:center; font:600 210px/1 "Fraunces"; color:#0F1E3A; letter-spacing:-.02em; }
+  .feuille .sous { margin-top:26px; text-align:center; font:600 30px/1.35 "Inter"; color:#6A7290; }
+  .feuille.retard .bande { background:linear-gradient(135deg,#7A2630,#4F1624); color:#F3D9D2; }
+  .feuille.retard .jour { color:#A3363A; }
+  .tampon { position:absolute; left:40px; right:40px; top:395px; padding:16px 0; text-align:center; border:6px solid #A3363A; border-radius:16px; font:800 44px "Inter"; letter-spacing:.14em; color:#A3363A; transform:rotate(-9deg); opacity:0; background:rgba(251,248,241,.6); }
+
+  .a { position:absolute; left:90px; right:150px; top:220px; text-align:center; }
+  .a .titre { margin-top:30px; font-size:96px; line-height:1.05; }
+  .a .titre em { display:block; }
+  .a-qui { position:absolute; left:90px; right:150px; top:1330px; text-align:center; font:500 34px/1.45 "Inter"; color:rgba(250,247,240,.75); }
+
+  /* B : la boîte de réception */
+  .b { position:absolute; left:90px; right:150px; top:220px; text-align:center; }
+  .b .titre { margin-top:26px; font-size:92px; line-height:1.05; }
+  .b .titre em { display:block; }
+  .boite { position:absolute; left:110px; width:740px; top:640px; height:720px; border-radius:40px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04)); border:1.5px solid rgba(255,255,255,.16); box-shadow:0 40px 90px rgba(0,0,0,.5); }
+  .boite .entete { position:absolute; left:0; right:0; top:0; height:110px; z-index:3; display:flex; align-items:center; justify-content:space-between; padding:0 40px;
+    background:#0B1630; border-bottom:1px solid rgba(255,255,255,.1); }
+  .boite .entete b { font:600 34px "Inter"; color:var(--cream); }
+  .boite .entete span { padding:8px 20px; border-radius:99px; background:#A3363A; font:700 26px "Inter"; color:#fff; }
+  .liste { position:absolute; left:0; right:0; top:110px; }
+  .mail { height:122px; padding:22px 40px 0; border-bottom:1px solid rgba(255,255,255,.08); position:relative; }
+  .mail .de { font:700 29px "Inter"; color:rgba(250,247,240,.92); }
+  .mail .obj { margin-top:8px; font:400 27px "Inter"; color:rgba(250,247,240,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mail:before { content:""; position:absolute; left:16px; top:34px; width:12px; height:12px; border-radius:50%; background:#5B8CFF; }
+  .mail.cible { background:linear-gradient(90deg, rgba(201,169,96,.0), rgba(201,169,96,.0)); }
+  .boite .fondu { position:absolute; left:0; right:0; bottom:0; height:120px; z-index:2; background:linear-gradient(180deg, rgba(6,13,31,0), rgba(6,13,31,.85)); }
+
+  /* C */
+  .c { position:absolute; left:90px; right:150px; top:220px; text-align:center; }
+  .c .titre { margin-top:26px; font-size:88px; line-height:1.06; }
+  .c .titre em { display:block; }
+
+  /* D : la règle */
+  .d { position:absolute; left:90px; right:150px; top:220px; text-align:center; }
+  .dix { margin-top:6px; font:600 250px/1 "Fraunces"; letter-spacing:-.03em; }
+  .d-t { position:absolute; left:100px; right:160px; top:600px; text-align:center; font-family:"Fraunces"; font-size:58px; line-height:1.16; text-wrap:balance; }
+  .d-t em { font-style:italic; color:var(--gold-light); }
+  .calc { position:absolute; left:110px; width:740px; top:860px; border-radius:30px; padding:34px 44px; background:rgba(251,248,241,.06); border:1.5px solid rgba(201,169,96,.45); }
+  .ligne { display:flex; justify-content:space-between; align-items:baseline; font:500 36px "Inter"; color:rgba(250,247,240,.82); padding:12px 0; }
+  .ligne b { font:700 44px "Inter"; color:var(--cream); }
+  .ligne.maj b { color:#E9B4B0; }
+  .ligne.sep { border-top:1.5px dashed rgba(201,169,96,.4); margin-top:8px; padding-top:22px; }
+  .d-note { position:absolute; left:110px; right:170px; top:1200px; text-align:center; font:500 32px/1.42 "Inter"; color:rgba(250,247,240,.78); }
+  .src { position:absolute; left:90px; right:150px; top:1395px; text-align:center; font:400 28px "Inter"; color:rgba(250,247,240,.55); }
+
+  /* E : Kazaia */
+  .e { position:absolute; left:90px; right:150px; top:230px; text-align:center; }
+  .e .titre { margin-top:26px; font-size:86px; line-height:1.06; }
+  .e .titre em { display:block; }
+  .e-carte { position:absolute; left:90px; right:150px; top:800px; }
+  .e-carte .notif .msg { font-size:38px; } .e-carte .notif .det { font-size:30px; }
+  .jours { position:absolute; left:90px; right:150px; top:1110px; display:flex; gap:22px; justify-content:center; }
+  .jours span { padding:20px 34px; border-radius:999px; font:600 34px "Inter"; border:1.5px solid rgba(201,169,96,.6); color:var(--gold-pale); background:rgba(201,169,96,.10); }
+  .e-bas { position:absolute; left:90px; right:150px; top:1260px; text-align:center; font:500 34px/1.42 "Inter"; color:rgba(250,247,240,.8); }
+  .e-bas small { display:block; margin-top:10px; font:500 27px "Inter"; color:rgba(250,247,240,.55); }
+
+  /* F : fin */
+  .f { position:absolute; left:90px; right:150px; top:400px; height:1040px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:46px; }
+  .f .an { font:600 150px/1 "Fraunces"; letter-spacing:-.02em; }
+  .f .logo { width:400px; margin-top:6px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:400px"></div>
+  <canvas class="poussiere"></canvas>
+
+  <!-- A · 0 à 3,4 s : accroche -->
+  <div class="scene" data-in="-1" data-dur="0.01" data-out="3.4" data-anim="fade" data-zoom="1,1.04">
+    <div class="a">
+      <div class="kicker">Témoignage · situation fictive</div>
+      <div class="titre">«&nbsp;3 jours de retard. <em class="or nw" data-shine="0.6">180&nbsp;€ de plus.&nbsp;»</em></div>
+    </div>
+    <div class="eph" id="ephA" style="top:700px">
+      <div class="anneaux"><i></i><i></i></div>
+      <div class="socle"></div>
+      <div class="feuille"><div class="bande">DATE LIMITE</div><div class="jour">J</div><div class="sous">Déclaration<br>de revenus</div></div>
+    </div>
+    <div class="a-qui" data-in="1.3" data-anim="up">Julie (prénom fictif) · sa déclaration<br>de revenus, l'an dernier</div>
+  </div>
+
+  <!-- B · 3,4 à 7,4 s : la boîte de réception -->
+  <div class="scene" data-in="3.4" data-dur="0.3" data-out="7.4" data-anim="fade">
+    <div class="b">
+      <div class="kicker" data-in="3.5" data-anim="wipe">La date ? Elle l'avait reçue.</div>
+      <div class="titre" data-in="3.65" data-dur="0.7" data-anim="words">Noyée dans <em class="or nw">1&nbsp;284 non lus.</em></div>
+    </div>
+    <div class="boite">
+      <div class="entete"><b>Boîte de réception</b><span>1 284</span></div>
+      <div class="liste" id="liste">
+        <div class="mail"><div class="de">Cantine</div><div class="obj">Les menus de la semaine</div></div>
+        <div class="mail"><div class="de">Ta banque</div><div class="obj">Ton relevé est disponible</div></div>
+        <div class="mail"><div class="de">Boutique déco</div><div class="obj">-30 % ce week-end seulement</div></div>
+        <div class="mail"><div class="de">Club de foot</div><div class="obj">Licence : pièces à fournir</div></div>
+        <div class="mail"><div class="de">Mutuelle</div><div class="obj">Un remboursement a été effectué</div></div>
+        <div class="mail"><div class="de">Livraison</div><div class="obj">Ton colis arrive demain</div></div>
+        <div class="mail"><div class="de">Crèche</div><div class="obj">Réunion des parents jeudi</div></div>
+        <div class="mail cible" id="cible"><div class="de">Impôts · déclaration en ligne</div><div class="obj">La date limite approche pour ta zone</div></div>
+        <div class="mail"><div class="de">Opérateur</div><div class="obj">Ta facture du mois</div></div>
+        <div class="mail"><div class="de">Covoiturage</div><div class="obj">Note ton dernier trajet</div></div>
+        <div class="mail"><div class="de">École</div><div class="obj">Sortie scolaire : autorisation</div></div>
+        <div class="mail"><div class="de">Assurance</div><div class="obj">Ton attestation 2026</div></div>
+        <div class="mail"><div class="de">Newsletter</div><div class="obj">10 idées pour le week-end</div></div>
+        <div class="mail"><div class="de">Pharmacie</div><div class="obj">Ta commande est prête</div></div>
+        <div class="mail"><div class="de">Salle de sport</div><div class="obj">Ton abonnement évolue</div></div>
+        <div class="mail"><div class="de">Ta banque</div><div class="obj">Nouveau message sécurisé</div></div>
+        <div class="mail"><div class="de">Cantine</div><div class="obj">Inscriptions de juin</div></div>
+        <div class="mail"><div class="de">Boutique déco</div><div class="obj">Derniers jours !</div></div>
+      </div>
+      <div class="fondu"></div>
+    </div>
+  </div>
+
+  <!-- C · 7,4 à 10,8 s : les jours passent -->
+  <div class="scene" data-in="7.4" data-dur="0.3" data-out="10.8" data-anim="fade" data-zoom="1,1.03">
+    <div class="c">
+      <div class="kicker" data-in="7.5" data-anim="wipe">Les jours passent</div>
+      <div class="titre" data-in="7.65" data-dur="0.7" data-anim="words">«&nbsp;Je l'ai envoyée <em class="nw">trois jours après.&nbsp;»</em></div>
+    </div>
+    <div class="eph" style="top:720px">
+      <div class="anneaux"><i></i><i></i></div>
+      <div class="socle"></div>
+      <div class="feuille retard" id="f3"><div class="bande">EN RETARD</div><div class="jour">J+3</div><div class="tampon" id="tampon">MAJORATION</div></div>
+      <div class="feuille retard" id="f2"><div class="bande">EN RETARD</div><div class="jour">J+2</div><div class="sous">«&nbsp;Ce soir,<br>promis.&nbsp;»</div></div>
+      <div class="feuille retard" id="f1"><div class="bande">EN RETARD</div><div class="jour">J+1</div><div class="sous">«&nbsp;Demain,<br>sans faute.&nbsp;»</div></div>
+      <div class="feuille" id="f0"><div class="bande">DATE LIMITE</div><div class="jour">J</div><div class="sous">Déclaration<br>de revenus</div></div>
+    </div>
+  </div>
+
+  <!-- D · 10,8 à 14,6 s : la règle -->
+  <div class="scene" data-in="10.8" data-dur="0.3" data-out="14.6" data-anim="fade">
+    <div class="d">
+      <div class="kicker" data-in="10.9" data-anim="wipe">La règle</div>
+      <div class="dix or" data-in="11.0" data-dur="0.5" data-anim="scale" data-shine="11.6">+10&nbsp;%</div>
+    </div>
+    <div class="d-t" data-in="11.4" data-dur="0.5" data-anim="blur">En règle générale, une déclaration en retard, c'est <em>10&nbsp;% de plus</em> sur l'impôt dû.</div>
+    <div class="calc" data-in="11.9" data-anim="up">
+      <div class="ligne"><span>Impôt dû (exemple)</span><b>1&nbsp;800&nbsp;€</b></div>
+      <div class="ligne maj"><span>Majoration de 10&nbsp;%</span><b id="maj">+ 180&nbsp;€</b></div>
+      <div class="ligne sep"><span>Intérêts de retard</span><b style="font-size:38px">0,20&nbsp;%&nbsp;/&nbsp;mois</b></div>
+    </div>
+    <div class="d-note" data-in="12.7" data-anim="up">Calculée sur l'impôt dû,<br>même si tu as déjà payé à la source.</div>
+    <div class="src" data-in="12.9" data-anim="fade">Source : service-public.fr · situation fictive</div>
+  </div>
+
+  <!-- E · 14,6 à 17,4 s : Kazaia -->
+  <div class="scene" data-in="14.6" data-dur="0.3" data-out="17.4" data-anim="fade" data-zoom="1.02,1">
+    <div class="e">
+      <div class="kicker" data-in="14.7" data-anim="wipe">Avec Kazaia</div>
+      <div class="titre" data-in="14.85" data-dur="0.7" data-anim="words">Tu notes la date. <em class="or">Kazaia s'en souvient.</em></div>
+    </div>
+    <div class="e-carte" data-in="15.25" data-dur="0.6" data-anim="drop">
+      <div class="notif or" data-shine="15.9"><div class="ico"><img src="../../kazaia-icone.png" alt=""></div><div style="flex:1"><div class="app"><span>KAZAIA · RAPPEL</span><span>J-30</span></div><div class="msg">Déclaration 2026 à transmettre</div><div class="det">Date limite de déclaration sur impots.gouv.fr</div></div></div>
+    </div>
+    <div class="jours"><span data-in="15.75" data-anim="scale">J-30</span><span data-in="15.95" data-anim="scale">J-7</span></div>
+    <div class="e-bas" data-in="16.15" data-anim="up">Un e-mail 30 jours avant. Pas 3 jours après.<small>Module Budget &amp; Impôts · formule Premium</small></div>
+  </div>
+
+  <!-- F · 17,4 à 20 s -->
+  <div class="scene" data-in="17.4" data-dur="0.4" data-anim="fade">
+    <div class="f">
+      <div class="an or" data-in="17.4" data-dur="0.6" data-anim="scale" data-shine="18.0">2027</div>
+      <div class="kicker" data-in="17.6" data-anim="wipe">Ne rien oublier</div>
+      <div class="titre" data-in="17.75" data-dur="0.8" data-anim="words" style="font-size:88px">30 jours d'essai <em style="display:block">sans carte bancaire.</em></div>
+      <div class="pastille" data-in="18.4" data-anim="scale" data-shine="18.9">Lien en bio · kazaia.fr</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="18.7" data-anim="blur">
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const ei = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const ephA = document.getElementById("ephA");
+  const liste = document.getElementById("liste"), cible = document.getElementById("cible");
+  const f = [0, 1, 2].map((i) => document.getElementById("f" + i)), tampon = document.getElementById("tampon");
+  const maj = document.getElementById("maj");
+
+  window.onRender = function (t) {
+    // A : l'éphéméride respire, la feuille J tremble légèrement
+    ephA.style.transform = `translateY(${Math.sin(t * 1.6) * 6}px) rotate(${-2 + Math.sin(t * 1.1) * .8}deg)`;
+
+    // B : défilement rapide qui ralentit, puis le mail des impôts s'éclaire... trop tard
+    const sc = ei((t - 3.6) / 2.2);           // 0 → 1
+    const yCible = 7 * 122;                    // position du mail cible dans la liste
+    const fin = yCible - 220;                  // il s'arrête au milieu de la boîte
+    liste.style.transform = `translateY(${-(fin + 900) + 900 * sc + (-fin) * 0}px)`;
+    // (départ : liste déjà descendue de 900 px vers le haut, remonte jusqu'au mail cible)
+    liste.style.transform = `translateY(${-fin - 900 * (1 - sc)}px)`;
+    const glow = cl((t - 5.9) / .35);
+    cible.style.background = `linear-gradient(90deg, rgba(201,169,96,${.38 * glow}), rgba(201,169,96,${.12 * glow}))`;
+    cible.style.boxShadow = glow > 0 ? `inset 6px 0 0 rgba(233,212,154,${glow})` : "none";
+    cible.style.transform = `scale(${1 + .03 * Math.max(0, 1 - Math.abs(t - 6.2) / .3)})`;
+
+    // C : les feuilles s'arrachent une à une
+    const ts = [8.3, 9.0, 9.7];
+    f.forEach((el, i) => {
+      const k = cl((t - ts[i]) / .3);
+      const e = k * k;
+      el.style.transform = `perspective(1600px) rotateX(${-115 * e}deg) translateY(${-40 * e}px) rotateZ(${(i % 2 ? 8 : -8) * e}deg)`;
+      el.style.opacity = 1 - cl((k - .7) / .3);
+    });
+    const st = eo((t - 10.05) / .25);
+    tampon.style.opacity = st;
+    tampon.style.transform = `rotate(-9deg) scale(${1.6 - .6 * st})`;
+
+    // D : le compteur de la majoration
+    const n = Math.round(180 * eo((t - 12.1) / .7));
+    maj.innerHTML = "+ " + n + "&nbsp;€";
+  };
+})();
+</script>
+</body></html>
