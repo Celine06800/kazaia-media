@@ -95,3 +95,28 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #chargementale #resiliation #contrats #papiersadministratifs #organisationfamiliale #budgetfamille #kazaia
+
+## Tips du matin · mardi 29/12 → lundi 04/01 · 7:30 (préparé le 28/12/2026)
+- 29, 30 et 31/12 : reels de tip (préparés le 26/11, gabarit enneigé `outils/semaines/2026-12-tips/`) et stories de 7:30 déjà en place, programmés par Céline (draft false), TikTok dans le post, appel « Abonne-toi… » présent : rien créé.
+- 01 → 04/01/2027 : 4 nouveaux tips, charte normale (aucun décor de Noël en 2027). Gabarit `tip-gabarit.html` (copie de 2026-11-16), générateur `tips-generateur.py` (lancé depuis outils/). Rendu : `node outils/render-reel.mjs outils/semaines/2026-12-28/tip-<date>-<thème>.html 10 media/tip-<date>-<thème>.mp4 --musique <style> --graine <n> --accents 3.6,7.2`. Piste audio AAC vérifiée (ffprobe), planche 2,5 / 5,5 / 9,2 s contrôlée.
+- Stories : le 01, 02, 03 et 04/01 à 7:30, une story existe déjà dans Metricool (créée par le compte de Mehdi, programmée) : aucune story de tip créée ces jours-là (règle « jamais de doublon »), à arbitrer par Céline.
+
+| Jour | Thème | Tip | Musique intégrée | Son Instagram | Bulle |
+|---|---|---|---|---|---|
+| Mar 29/12 | Budget | (existant) Lister les prélèvements connus de janvier | Noël | Night Running · Mike Block | RAPPELS |
+| Mer 30/12 | Enfants et école | (existant) Vérifier cartable et cahier de liaison dès aujourd'hui | Noël | In A Neon Mood · Paul Goldo | RAPPELS |
+| Jeu 31/12 | Santé | (existant) Prendre aujourd'hui le rendez-vous repoussé depuis des mois | Noël | Yummylicious (Instrumental) · PiNKSHGRFNGR | RAPPELS |
+| Ven 01/01 | Maison et contrats | Attestation d'assurance habitation 2027 : la télécharger et la ranger avec le bail | lumineux-atlasaudio-morning-2 | Cafe E Cafune · Company Money (777800535229032) | A GARDER |
+| Sam 02/01 | Organisation | Noter d'un coup dans l'agenda les dates qui reviennent chaque année | elan-kulakovka-uplifting-positive-2 | Too Bad (Instrumental) · Company Money (1343702306838512) | RAPPELS |
+| Dim 03/01 | Charge mentale | Bloquer une heure par semaine à son nom dans l'agenda | lumineux-melodigne-tour-de-manege-2 | Vibe Check · Jayme Stone (3541783072700683) | TEST |
+| Lun 04/01 | Papiers | Le grand tri : une boîte, 15 minutes, trois piles (garder, traiter, jeter) | elan-starostin-positive-positive-music-2 | Stories · Chela Rivas (693181922910715) | A GARDER |
+
+- Source (01/01) : service-public.fr F1349 « Obligation du locataire : assurance habitation couvrant les risques locatifs » (vérifié le 16/04/2025, consulté le 28/12/2026) : attestation à fournir « une fois par an, à la demande du propriétaire (ou de l'agence immobilière) ».
+- Fichiers : `media/tip-2027-01-01-maison.mp4`, `media/tip-2027-01-02-organisation.mp4`, `media/tip-2027-01-03-charge-mentale.mp4`, `media/tip-2027-01-04-papiers.mp4`.
+- Textes publiés :
+  - 01/01 : « Ton attestation d'assurance habitation 2027, rangée ? 🏠 / Le tip du matin : dès qu'elle est prête, télécharge-la depuis ton espace assuré et range-la avec ton bail. Locataire ? Ton propriétaire peut te la demander une fois par an. »
+  - 02/01 : « Les dates de 2027, dans ta tête ? 📅 / Le tip du matin : ouvre ton agenda et note d'un coup tout ce qui revient chaque année : anniversaires, échéances, révisions. »
+  - 03/01 : « Et ton temps à toi, il est où ? 🌿 / Le tip du matin : bloque une heure par semaine à ton nom, dans l'agenda. Ce créneau, tu ne l'annules pas. »
+  - 04/01 : « Le grand tri, par où commencer ? 📦 / Le tip du matin : une seule boîte, un minuteur de 15 minutes, trois piles : garder, traiter, jeter. Dans le doute, tu gardes. »
+- Finition du soir : mercredi 30/12 (reel), vendredi 01/01 (reel) et dimanche 03/01 (carrousel) ont déjà l'appel « Abonne-toi… » ; les reels ont TikTok dans le post et une musique Pixabay intégrée : aucune modification.
+- Manque : reel du lundi 28/12 18:00 (La charge invisible) absent de Metricool et du dépôt.
