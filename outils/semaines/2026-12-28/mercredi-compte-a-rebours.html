@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<script src="../../base.js"></script>
+<style>
+  .reel { background: radial-gradient(110% 70% at 50% 40%, #213769 0%, #11234a 45%, var(--navy-deep) 100%) !important; }
+  canvas.neige, canvas.feux { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bokeh { position:absolute; border-radius:50%; pointer-events:none; filter: blur(26px); background: radial-gradient(circle, rgba(233,212,154,.55), rgba(233,212,154,0) 70%); }
+  .nw { white-space: nowrap; }
+  em { font-style: italic; }
+  /* A : accroche */
+  .h-k { position:absolute; left:90px; right:150px; top:205px; text-align:center; }
+  .h-t { position:absolute; left:70px; right:130px; top:258px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:80px; line-height:1.06; letter-spacing:-.015em; }
+  .h-s { position:absolute; left:90px; right:150px; top:448px; text-align:center; font:500 31px/1.3 "Inter"; color:rgba(250,247,240,.78); white-space:nowrap; }
+  /* Horloge du compte à rebours */
+  .horl { position:absolute; left:230px; top:540px; width:560px; height:560px; }
+  .horl svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .horl .chiffre { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-bottom:40px;
+        font-family:"Fraunces"; font-style:italic; font-weight:400; font-size:330px; line-height:1; letter-spacing:-.02em;
+        background: var(--or-feuille); -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter: drop-shadow(0 0 30px rgba(246,232,190,.35)); }
+  .horl .sous { position:absolute; left:0; right:0; top:392px; text-align:center; font:600 22px "Inter"; letter-spacing:.34em; text-transform:uppercase; color:rgba(230,211,163,.75); }
+  /* question */
+  .q-k { position:absolute; left:90px; right:150px; top:1150px; text-align:center; font:600 25px "Inter"; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+  .q { position:absolute; left:80px; right:140px; top:1192px; height:150px; display:flex; align-items:flex-start; justify-content:center; text-align:center;
+       font-family:"Fraunces"; font-weight:500; font-size:50px; line-height:1.16; text-wrap:balance; }
+  .q em { color:var(--gold-light); font-weight:400; }
+  .pts { position:absolute; left:0; right:60px; top:1392px; display:flex; justify-content:center; gap:16px; align-items:center; }
+  .pts .p { width:16px; height:16px; border-radius:50%; border:2px solid rgba(201,169,96,.6); }
+  .pts .p.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 14px rgba(246,232,190,.7); }
+  .pts .lab { font:600 24px "Inter"; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-left:14px; }
+  /* B : résultat */
+  .b-k { position:absolute; left:90px; right:150px; top:215px; text-align:center; }
+  .b-t { position:absolute; left:80px; right:140px; top:268px; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:92px; line-height:1.05; }
+  .pal { position:absolute; left:90px; width:810px; height:150px; border-radius:24px; display:flex; align-items:center; gap:30px; padding:0 40px; box-sizing:border-box;
+         background: rgba(15,30,58,.55); border:1.5px solid rgba(201,169,96,.3); backdrop-filter: blur(10px); }
+  .pal .n { width:150px; flex:none; font-family:"Fraunces"; font-style:italic; font-size:50px; color:var(--gold); white-space:nowrap; }
+  .pal .d { font-family:"Fraunces"; font-size:42px; line-height:1.12; color:var(--cream); text-wrap:balance; }
+  .pal.fort { background: linear-gradient(100deg, rgba(201,169,96,.30), rgba(201,169,96,.10)); border:2px solid var(--gold); box-shadow: 0 0 50px rgba(246,232,190,.25); }
+  .pal.fort .d em { color:var(--gold-pale); }
+  .b-s2 { position:absolute; left:90px; right:150px; top:1150px; text-align:center; font:500 38px/1.3 "Inter"; color:rgba(250,247,240,.85); text-wrap:balance; }
+  /* C : appel */
+  .e { position:absolute; left:90px; right:150px; top:205px; height:1245px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:30px; }
+  .an { font-family:"Fraunces"; font-style:italic; font-weight:400; font-size:230px; line-height:.95; letter-spacing:-.02em; }
+  .e .titre { font-size:104px; }
+  .e .petit { font:500 34px/1.3 "Inter"; color:rgba(250,247,240,.8); text-wrap:balance; }
+  .e .logo { width:340px; margin-top:4px; }
+</style></head>
+<body>
+<div class="reel">
+  <div class="halo" style="left:40px; top:330px"></div>
+  <div class="bokeh" style="width:220px;height:220px;left:-60px;top:980px"></div>
+  <div class="bokeh" style="width:170px;height:170px;left:880px;top:330px"></div>
+  <div class="bokeh" style="width:260px;height:260px;left:820px;top:1520px"></div>
+  <div class="bokeh" style="width:140px;height:140px;left:60px;top:1580px"></div>
+  <canvas class="poussiere"></canvas>
+  <canvas class="neige" width="1080" height="1920"></canvas>
+
+  <!-- A · 0 à 10,8 s : le compte à rebours -->
+  <div class="scene sA" data-in="-1" data-dur="0.01" data-out="11.0" data-anim="fade">
+    <div class="h-k kicker" data-in="-1" data-dur="0.01" data-anim="fade">Le test du compte à rebours</div>
+    <div class="h-t" data-in="-1" data-dur="0.01" data-anim="fade">2026 se termine.<br><em class="accent nw" data-shine="0.5">Combien de «&nbsp;oui&nbsp;»&nbsp;?</em></div>
+    <div class="h-s" data-in="-1" data-dur="0.01" data-anim="fade">Un oui = 1 point. Réponds dans ta tête.</div>
+
+    <div class="horl">
+      <svg viewBox="-280 -280 560 560">
+        <defs>
+          <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7A30"/><stop offset=".35" stop-color="#F6E8BE"/><stop offset=".6" stop-color="#C9A960"/><stop offset="1" stop-color="#B08D3E"/></linearGradient>
+          <radialGradient id="cad" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#1B2F5C"/><stop offset="1" stop-color="#091430"/></radialGradient>
+        </defs>
+        <circle r="262" fill="url(#cad)" stroke="rgba(201,169,96,.25)" stroke-width="2"/>
+        <g class="ticks"></g>
+        <circle r="236" fill="none" stroke="rgba(201,169,96,.16)" stroke-width="12"/>
+        <circle class="arc" r="236" fill="none" stroke="url(#orb)" stroke-width="12" stroke-linecap="round" transform="rotate(-90)"
+                stroke-dasharray="1482.8 1482.8" stroke-dashoffset="0" style="filter: drop-shadow(0 0 10px rgba(246,232,190,.55))"/>
+        <!-- houx en haut -->
+        <g transform="translate(0,-262) scale(.9)">
+          <path d="M0 0 C 14 -16, 34 -10, 40 -24 C 42 -8, 56 -6, 52 8 C 40 4, 30 14, 0 0 Z" fill="#1E4D3A"/>
+          <path d="M0 0 C -14 -16, -34 -10, -40 -24 C -42 -8, -56 -6, -52 8 C -40 4, -30 14, 0 0 Z" fill="#245C45"/>
+          <circle cx="-7" cy="4" r="9" fill="#A8323B"/><circle cx="8" cy="6" r="8" fill="#8E2A33"/><circle cx="0" cy="-6" r="7" fill="#B23A44"/>
+        </g>
+      </svg>
+      <div class="chiffre">6</div>
+      <div class="sous">avant 2027</div>
+    </div>
+
+    <div class="q-k">En 2026…</div>
+    <div class="q"></div>
+    <div class="pts"></div>
+  </div>
+  <div class="flash" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 43%, rgba(246,232,190,.55), rgba(246,232,190,0) 70%);opacity:0"></div>
+
+  <!-- B · 11,0 à 14,6 s : résultat -->
+  <div class="scene" data-in="11.35" data-dur="0.4" data-out="14.5" data-anim="fade">
+    <div class="b-k kicker" data-in="11.45" data-anim="wipe">Minuit · Résultat</div>
+    <div class="b-t" data-in="11.55" data-dur="0.6" data-anim="words">Combien de <em class="accent nw">«&nbsp;oui&nbsp;»&nbsp;?</em></div>
+    <div class="pal" style="top:560px" data-in="12.0" data-dur="0.4" data-anim="left"><div class="n">0 à 1</div><div class="d">Tu as su déléguer. Respect.</div></div>
+    <div class="pal" style="top:740px" data-in="12.3" data-dur="0.4" data-anim="left"><div class="n">2 à 3</div><div class="d">Tu as porté beaucoup.</div></div>
+    <div class="pal fort" style="top:920px" data-in="12.7" data-dur="0.5" data-anim="scale" data-shine="13.2"><div class="n">4 ou +</div><div class="d"><em>La mémoire de la maison, c'était toi.</em></div></div>
+    <div class="b-s2" data-in="13.6" data-anim="up">Tout le monde a fêté 2026. Ta tête, elle, a tout retenu.</div>
+  </div>
+
+  <!-- C · 14,6 à 20 s : l'appel -->
+  <div class="scene" data-in="14.95" data-dur="0.5" data-anim="fade" data-zoom="1.03">
+    <div class="e">
+      <div class="an or" data-in="15.0" data-dur="0.8" data-anim="blur">2027</div>
+      <div class="kicker" data-in="15.4" data-anim="wipe">Ta première résolution</div>
+      <div class="titre" data-in="15.7" data-dur="0.7" data-anim="words">Ton vrai score <em class="nw">sur 100&nbsp;?</em></div>
+      <div class="pastille" data-in="16.4" data-anim="scale" data-shine="17.0">Fais le test · lien en bio</div>
+      <div class="petit" data-in="17.0" data-anim="up">kazaia.fr/verifier · le score de ta charge mentale, et la formule qui te va.</div>
+      <img class="logo" src="../../kazaia-logo.png" alt="Kazaia" data-in="17.5" data-anim="blur">
+    </div>
+  </div>
+
+  <canvas class="feux" width="1080" height="1920"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+<script>
+(function () {
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const T0 = 0.9, PAS = 1.65, FIN = T0 + 6 * PAS; // 10,8 s
+  const Q = [
+    "tu as cherché un papier <em>plus de 10&nbsp;minutes.</em>",
+    "tu as payé un abonnement <em>que plus personne n'utilise.</em>",
+    "tu as découvert une date limite… <em>le jour&nbsp;même.</em>",
+    "tu as rappelé un rendez&#8209;vous <em>qui n'était pas le&nbsp;tien.</em>",
+    "une garantie a expiré <em>avant que tu retrouves la&nbsp;facture.</em>",
+    "tu as dit «&nbsp;je m'en occupe&nbsp;» <em>plus souvent que les&nbsp;autres.</em>",
+  ];
+  // graduations
+  const g = document.querySelector(".ticks"); let h = "";
+  for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2, R1 = i % 5 ? 252 : 246, R2 = 258;
+    h += `<line x1="${Math.sin(a)*R1}" y1="${-Math.cos(a)*R1}" x2="${Math.sin(a)*R2}" y2="${-Math.cos(a)*R2}" stroke="rgba(230,211,163,${i % 5 ? .35 : .8})" stroke-width="${i % 5 ? 2 : 3.5}"/>`; }
+  g.innerHTML = h;
+  const arc = document.querySelector(".arc"), C = 2 * Math.PI * 236;
+  const chiffre = document.querySelector(".chiffre"), q = document.querySelector(".q"), qk = document.querySelector(".q-k");
+  const pts = document.querySelector(".pts");
+  pts.innerHTML = Q.map(() => '<div class="p"></div>').join("") + '<span class="lab">Oui&nbsp;? Compte&nbsp;1</span>';
+  const P = [...pts.querySelectorAll(".p")];
+  const flash = document.querySelector(".flash"), horl = document.querySelector(".horl");
+  let qi = -1;
+  // neige
+  const cv = document.querySelector("canvas.neige"), x = cv.getContext("2d"); let s = 51713;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const fl = [...Array(100)].map(() => ({ x: r() * 1080, y: r() * 1920, z: .3 + r() * .7, o: r() * 6 }));
+  // feux d'artifice dorés
+  const fc = document.querySelector("canvas.feux"), y = fc.getContext("2d");
+  const BURSTS = [[10.8,510,800,90,1.25],[11.25,230,470,60,.9],[11.6,800,620,60,.9],[12.3,300,1560,50,.8],[13.2,780,1500,50,.8],
+                  [14.6,510,1560,80,1.0],[15.1,220,1500,55,.8],[15.6,800,1430,55,.8],[16.9,280,1560,50,.8],[17.8,760,1540,55,.85],[18.8,500,1620,60,.9]];
+  const parts = BURSTS.map(([t0, cx, cy, n, k], bi) => { let ss = 9001 + bi * 77; const rr = () => ((ss = (ss * 16807) % 2147483647) / 2147483647);
+    return { t0, cx, cy, p: [...Array(n)].map((_, i) => { const a = (i / n) * Math.PI * 2 + rr() * .2; const v = (260 + rr() * 240) * k; return { a, v, c: rr() < .5 ? "246,232,190" : (rr() < .5 ? "201,169,96" : "255,250,238") }; }) }; });
+  window.onRender = function (t) {
+    // compte à rebours
+    const idx = t < T0 ? -1 : Math.min(5, Math.floor((t - T0) / PAS));
+    const d = t >= FIN ? 0 : 6 - Math.max(0, idx);
+    if (chiffre.textContent !== String(d)) chiffre.textContent = String(d);
+    const ud = t < T0 ? 1 : (t >= FIN ? t - FIN : (t - T0) - idx * PAS);
+    const sc = t < T0 ? 1 : 1 + .14 * (1 - eo(ud / .35));
+    chiffre.style.transform = `scale(${sc})`;
+    chiffre.style.opacity = t < T0 ? 1 : eo(ud / .25);
+    const frac = cl((t - T0) / (6 * PAS));
+    arc.setAttribute("stroke-dashoffset", String(C * frac));
+    // question
+    if (idx >= 0 && idx !== qi) { qi = idx; q.innerHTML = "<span>" + Q[idx] + "</span>"; }
+    const uq = t - (T0 + Math.max(0, idx) * PAS);
+    const qo = t < T0 ? 0 : eo(uq / .3) * (t > FIN - .25 ? cl((FIN - t) / .25) : 1);
+    q.style.opacity = qo; q.style.transform = `translateY(${(1 - eo(uq / .35)) * 18}px)`;
+    qk.style.opacity = t < T0 ? 0 : cl((t - T0) / .3) * (t > FIN - .25 ? cl((FIN - t) / .25) : 1);
+    pts.style.opacity = t < T0 - .2 ? 0 : cl((t - T0 + .2) / .3);
+    P.forEach((p, i) => p.classList.toggle("on", idx >= i && t >= T0 + i * PAS + .7));
+    // minuit : flash + horloge qui grandit puis s'efface
+    flash.style.opacity = t >= FIN ? Math.max(0, 1 - (t - FIN) / .6) : 0;
+    horl.style.transform = t >= FIN ? `scale(${1 + .12 * eo((t - FIN) / .5)})` : "none";
+    // neige
+    x.clearRect(0, 0, 1080, 1920);
+    for (const p of fl) {
+      const yy = (p.y + t * (45 + 100 * p.z)) % 2000 - 40, xx = p.x + Math.sin(t * .8 + p.o) * 28 * p.z, R = 1.5 + 4 * p.z;
+      x.globalAlpha = .22 + .45 * p.z;
+      const gg = x.createRadialGradient(xx, yy, 0, xx, yy, R * 2.2); gg.addColorStop(0, "rgba(255,255,255,1)"); gg.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = gg; x.beginPath(); x.arc(xx, yy, R * 2.2, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+    // feux
+    y.clearRect(0, 0, 1080, 1920);
+    y.globalCompositeOperation = "lighter";
+    for (const B of parts) {
+      const u = t - B.t0; if (u < 0 || u > 2.2) continue;
+      const al = u < .1 ? u / .1 : Math.pow(1 - (u - .1) / 2.1, 1.6);
+      for (const p of B.p) {
+        const dist = p.v * (1 - Math.exp(-2.6 * u)) / 2.6;
+        const px = B.cx + Math.cos(p.a) * dist, py = B.cy + Math.sin(p.a) * dist + 60 * u * u;
+        const d0 = p.v * (1 - Math.exp(-2.6 * Math.max(0, u - .12))) / 2.6;
+        const qx = B.cx + Math.cos(p.a) * d0, qy = B.cy + Math.sin(p.a) * d0 + 60 * Math.max(0, u - .12) ** 2;
+        y.strokeStyle = `rgba(${p.c},${.55 * al})`; y.lineWidth = 2.2; y.beginPath(); y.moveTo(qx, qy); y.lineTo(px, py); y.stroke();
+        y.fillStyle = `rgba(${p.c},${al})`; y.beginPath(); y.arc(px, py, 3.2, 0, 7); y.fill();
+      }
+    }
+    y.globalCompositeOperation = "source-over";
+  };
+})();
+</script>
+</body></html>
