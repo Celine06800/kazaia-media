@@ -59,3 +59,39 @@ Préparé par les tâches du lundi (une par contenu). Brouillons Metricool marqu
 > Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
 >
 > #chargementale #impots #declarationderevenus #papiersadministratifs #organisationfamiliale #resolution2027 #kazaia
+
+## Dimanche 03/01 · 10:00 · À garder · carrousel 8 diapositives (Instagram + Facebook) + story bulle « À garder » (10:05)
+- Préparé le 28/12/2026 par la tâche « dimanche ». Pas de decisions.md cette semaine. Sujet choisi selon les temps forts : contrats renouvelés au 1er janvier (piste du mois), juste avant la campagne « grand tri » de janvier déjà programmée (04/01 → 11/01).
+- Sujet : « Reconduit le 1er janvier ? Tu n'es pas coincé·e » : les règles de sortie, contrat par contrat (nouveau : le 22/11 « 4 dates avant le 1er janvier » ne traitait que l'information avant reconduction et renvoyait « assurances, mutuelles, téléphone, internet : règles à part » ; c'est ici l'objet du carrousel).
+- Retour à la charte normale (publication datée de 2027) : aucun décor de Noël. Mise en page nouvelle : couverture = courrier fictif tamponné « RECONDUIT 01·01·2027 » ; diapositives claires = onglet de classeur bleu nuit avec icône, compteur 1/5 à 5/5, frise de délais à trois points, encadré « Le réflexe ».
+- Décisions du bilan du 20/11 appliquées (prioritaires sur la consigne de la tâche) : pas de « Enregistre ce post » ; dernière diapositive = question ouverte en commentaire + test en bio.
+- Fichiers : `media/2026-12-28-reconduit-1.png` à `-8.png` (source `dimanche-reconduit.html`) ; story `media/2026-12-28-story-a-garder-1.png` (source `story-a-garder.html`).
+- Rendu : `node outils/render-slides.mjs outils/semaines/2026-12-28/dimanche-reconduit.html media 2026-12-28-reconduit` · `node outils/render-stories.mjs outils/semaines/2026-12-28/story-a-garder.html media 2026-12-28-story-a-garder story`
+- Diapositives :
+  1. (sombre) « À garder · contrats » · « Reconduit le 1er janvier ? Tu n'es pas coincé·e. » · « Assurance, mutuelle, box, salle de sport : ce que dit la règle, contrat par contrat. » · courrier fictif tamponné.
+  2. 1/5 Auto · habitation · « Après un an, tu pars quand tu veux. » Frise : 1re année → quand tu veux, sans pénalité → effet 1 mois après réception. Auto, ou habitation pour un locataire : le nouvel assureur envoie la demande ; propriétaire : tu l'envoies ; part de prime remboursée. Réflexe : comparer d'abord. Sources F19083, F2659.
+  3. 2/5 Mutuelle santé · « Un an d'engagement. Ensuite, tu es libre. » Contrat individuel (pas celui de l'employeur) ; l'assureur rappelle la date limite avec l'avis d'échéance. Réflexe : noter la date anniversaire. Source F20314.
+  4. 3/5 Box · mobile · « Résilié en 10 jours. Au plus tard. » Résiliation en ligne sans conseiller ni courrier ; engagement 24 mois : mensualités jusqu'au 12e mois puis 25 % du reste. Réflexe : vérifier la fin d'engagement. Source F22486.
+  5. 4/5 Sport · alarme · entretien · « Pas prévenu·e ? Tu peux partir tout de suite. » Courrier entre 3 mois et 1 mois avant la date limite ; sinon résiliation immédiate et gratuite par LRAR, remboursement sous 30 jours. Réflexe : garder le courrier ou noter son absence. Source F33991.
+  6. 5/5 Le bouton · « Pas besoin de lettre. Trois clics suffisent. » Box, téléphone, énergie, salle de sport, assurances et mutuelles souscriptibles en ligne ; chercher le bouton dans l'espace client. Réflexe : capturer la confirmation. Source F33991.
+  7. Kazaia · « Note l'échéance une fois. Kazaia te prévient. » Liste fictive (assurance habitation, salle de sport en reconduction tacite, box, mutuelle) avec pastilles J-30 / J-7. « Un e-mail 30 jours puis 7 jours avant chaque échéance, dès la formule Essentiel. Exemple fictif. »
+  8. (sombre) « Quel contrat tu gardes juste parce que résilier te fatigue ? » · « Dis-le-nous en commentaire. Et ta charge mentale, elle est à combien sur 100 ? » · bouton « Fais le test · kazaia.fr/verifier » · « Lien en bio. Règles générales, pas un conseil juridique. »
+- Story bulle « À garder » : « À garder » · « Reconduit ? Pas coincé·e. » · aperçu de la 1re diapositive · « Tes contrats, règle par règle. Chaque dimanche sur le compte. » · logo.
+- Sources, consultées le 28/12/2026 :
+  - service-public.fr, « Assurance habitation : résiliation du contrat » (F19083, https://www.service-public.gouv.fr/particuliers/vosdroits/F19083), « Vérifié le 01 juillet 2023 » : après la 1re année, à tout moment sans pénalité ; locataire : demande envoyée par le nouvel assureur ; effet 1 mois après réception ; remboursement de la période restante.
+  - service-public.fr, « Assurance auto (véhicule à moteur) : résiliation du contrat » (F2659, https://www.service-public.gouv.fr/particuliers/vosdroits/F2659), « Vérifié le 01 juillet 2023 » : à tout moment après la 1re année ; demande envoyée par le nouvel assureur ; effet 1 mois après réception.
+  - service-public.fr, « Couverture maladie complémentaire (mutuelle) » (F20314, https://www.service-public.gouv.fr/particuliers/vosdroits/F20314), « Vérifié le 01 octobre 2026 » : contrat individuel résiliable à tout moment après un an ; date limite rappelée avec l'avis d'échéance.
+  - service-public.fr, « Téléphone, internet ou télévision : résiliation du contrat » (F22486, https://www.service-public.gouv.fr/particuliers/vosdroits/F22486), « Vérifié le 08 juin 2026 » : effet dans un délai maximal de 10 jours ; résiliation en ligne sans conseiller ni courrier ; engagement 24 mois : mensualités jusqu'au 12e mois puis 25 % du reste (hors motif légitime).
+  - service-public.fr, « Peut-on résilier un contrat de prestation de services à tacite reconduction ? » (F33991, https://www.service-public.gouv.fr/particuliers/vosdroits/F33991), « Vérifié le 20 mars 2026 » : information au plus tôt 3 mois et au plus tard 1 mois avant la date limite ; à défaut, résiliation immédiate et gratuite par LRAR, remboursement sous 30 jours ; résiliation en 3 clics (opérateurs, énergie, salles de sport, sites de rencontres, assurances et mutuelles pouvant être conclues en ligne).
+- Kazaia (dépôt kazaia, main, lecture seule, relu le 28/12) : événement `tacit_renewal` « Reconduction tacite — … (préavis N j) » et fin de contrat (src/lib/events.ts) ; « Emails de rappel J-30 / J-7 » dès Essentiel (src/lib/plans.ts). Aucun prix cité.
+- Texte publié :
+
+> Ton contrat a repris pour un an le 1er janvier ? Tu n'es pas coincé·e. 🔑
+>
+> Assurance auto ou habitation, mutuelle, box, salle de sport : chaque contrat a sa porte de sortie. Après un an, tu peux quitter ton assureur quand tu veux. Ta box se résilie en 10 jours au plus. Et si personne ne t'a prévenu·e de la reconduction, tu peux partir tout de suite. Règles vérifiées sur service-public.fr.
+>
+> Quel contrat tu gardes juste parce que résilier te fatigue ? Dis-le en commentaire 👇 Ton score de charge mentale sur 100 : le test est en bio.
+>
+> Abonne-toi pour un conseil chaque matin. Ici, on soulage ta charge mentale.
+>
+> #chargementale #resiliation #contrats #papiersadministratifs #organisationfamiliale #budgetfamille #kazaia

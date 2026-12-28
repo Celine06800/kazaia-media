@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../base.css">
+<style>
+  body { display: flex; flex-direction: column; gap: 40px; padding: 40px; background: #555; width: max-content; }
+  .slide .grain { position: absolute; inset: 0; }
+  .nw { white-space: nowrap; }
+
+  /* ---------- 1 · Couverture : la lettre de reconduction tamponnée ---------- */
+  .lettre { position: absolute; left: 380px; top: 96px; width: 540px; height: 430px; padding: 46px 50px; border-radius: 10px; transform: rotate(5deg);
+    background: linear-gradient(170deg, #FFFDF7 0%, #F1E8D4 100%); box-shadow: 0 50px 110px rgba(0,0,0,.6); color: var(--ink); }
+  .lettre.dessous { left: 330px; top: 122px; transform: rotate(-4deg); opacity: .45; }
+  .lettre .ent { display: flex; justify-content: space-between; font: 700 18px "Inter"; letter-spacing: .24em; text-transform: uppercase; color: #9aa0b2; }
+  .lettre .obj { margin-top: 44px; font: 600 30px/1.3 "Fraunces"; color: var(--ink); }
+  .lettre .tr { margin-top: 26px; height: 12px; border-radius: 6px; background: rgba(15,30,58,.1); }
+  .lettre .tr.c { width: 70%; } .lettre .tr.m { width: 86%; }
+  .lettre .fictif { position: absolute; left: 50px; bottom: 30px; font: 600 16px "Inter"; letter-spacing: .22em; text-transform: uppercase; color: #a5a9b8; }
+  .tampon { position: absolute; right: 22px; bottom: 112px; transform: rotate(-14deg); padding: 18px 30px 16px; border: 5px solid #B08D3E; border-radius: 14px;
+    color: #A8832F; text-align: center; box-shadow: inset 0 0 0 3px rgba(176,141,62,.35); opacity: .92; mix-blend-mode: multiply; }
+  .tampon .a { font: 800 34px "Inter"; letter-spacing: .2em; }
+  .tampon .b { margin-top: 6px; font: 600 22px "Inter"; letter-spacing: .18em; border-top: 2px solid currentColor; padding-top: 6px; }
+  .cle { position: absolute; left: 110px; top: 470px; width: 250px; transform: rotate(-24deg); filter: drop-shadow(0 22px 30px rgba(0,0,0,.55)); }
+
+  /* ---------- Diapositives claires : l'onglet de classeur + la frise des délais ---------- */
+  .slide.claire { justify-content: flex-start; padding-top: 130px; }
+  .reflexe { margin-top: 34px; padding: 18px 30px; border-radius: 0 26px 26px 0; background: var(--navy); color: var(--cream); border-left: 6px solid var(--gold); box-shadow: 0 18px 44px rgba(15,30,58,.16); }
+  .reflexe .k { font: 700 18px "Inter"; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .reflexe .v { margin-top: 4px; font-family: "Fraunces"; font-style: italic; font-size: 30px; line-height: 1.25; }
+  .onglet { display: flex; align-items: center; justify-content: space-between; }
+  .onglet .tab { display: inline-flex; align-items: center; gap: 20px; padding: 18px 34px 18px 22px; border-radius: 20px 20px 20px 6px;
+    background: var(--navy); color: var(--cream); box-shadow: 0 16px 40px rgba(15,30,58,.18); }
+  .onglet .tab svg { width: 44px; height: 44px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .onglet .tab span { font: 600 25px "Inter"; letter-spacing: .22em; text-transform: uppercase; }
+  .onglet .num { font-family: "Fraunces"; font-style: italic; font-size: 50px; color: var(--gold-deep); }
+  .onglet .num b { font-style: normal; font-weight: 600; color: var(--ink); }
+  .doc { margin-top: 44px; font-family: "Fraunces"; font-weight: 600; font-size: 78px; line-height: 1.05; letter-spacing: -.012em; }
+  .doc em { font-style: italic; font-weight: 400; color: var(--gold-deep); }
+
+  .frise { margin-top: 40px; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 30px 0 0; }
+  .frise::before { content: ""; position: absolute; left: 0; right: 0; top: 41px; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(176,141,62,.25), var(--gold) 50%, var(--gold-deep)); }
+  .frise .p { position: relative; padding-top: 42px; padding-right: 18px; }
+  .frise .p::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--gold-deep); }
+  .frise .p.fort::before { background: var(--or-feuille); border-color: var(--gold-deep); box-shadow: 0 0 0 8px rgba(201,169,96,.18); }
+  .frise .p .q { font: 700 20px "Inter"; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-deep); }
+  .frise .p .v { margin-top: 8px; font: 600 32px/1.2 "Fraunces"; color: var(--ink); }
+
+  .lignes { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
+  .lignes div { display: flex; gap: 24px; align-items: baseline; font: 400 30px/1.4 "Inter"; color: var(--muted); }
+  .lignes div b { color: var(--ink); font-weight: 600; }
+  .lignes div::before { content: ""; flex: 0 0 14px; height: 14px; transform: translateY(-5px); border-radius: 50%; background: var(--or-feuille); }
+  .source { position: absolute; left: 110px; right: 110px; bottom: 136px; padding-top: 16px; border-top: 1.5px solid rgba(176,141,62,.3);
+    font: 400 20px/1.45 "Inter"; color: #8a91a6; }
+  .source b { font-weight: 600; color: var(--muted); }
+
+  /* bouton fictif « Résilier » */
+  .clics { margin-top: 40px; display: flex; align-items: center; gap: 22px; }
+  .clics .c { flex: 1; padding: 30px 22px; border-radius: 22px; background: #fff; border: 1.5px solid rgba(176,141,62,.3); box-shadow: 0 14px 34px rgba(15,30,58,.07);
+    font: 500 31px/1.3 "Inter"; color: var(--ink); text-align: center; }
+  .clics .c small { display: block; font: 700 22px "Inter"; letter-spacing: .24em; color: var(--gold-deep); margin-bottom: 8px; }
+  .clics .c.go { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+  .clics .c.go small { color: var(--gold); }
+  .clics .fl { flex: 0 0 auto; font: 400 34px "Fraunces"; color: var(--gold-deep); }
+
+  /* ---------- 7 · Kazaia : la liste des contrats ---------- */
+  .contrats { margin-top: 44px; display: flex; flex-direction: column; gap: 18px; }
+  .contrats .l { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 24px 34px;
+    background: #fff; border-radius: 26px; border: 1.5px solid rgba(176,141,62,.25); box-shadow: 0 14px 40px rgba(15,30,58,.07); }
+  .contrats .t { font: 600 35px/1.25 "Inter"; color: var(--ink); }
+  .contrats .t small { display: block; margin-top: 6px; font: 400 27px "Inter"; color: var(--muted); }
+  .contrats .p { display: flex; gap: 10px; }
+  .contrats .p span { font: 700 25px "Inter"; padding: 12px 18px; border-radius: 999px; background: var(--navy); color: var(--gold-pale); letter-spacing: .04em; }
+  .contrats .p span.c { background: rgba(176,141,62,.14); color: var(--gold-deep); }
+</style></head>
+<body>
+
+<!-- 1 · Accroche (sombre) -->
+<section class="slide sombre" style="justify-content:flex-end; padding-bottom:200px">
+  <div class="halo" style="left:180px; top:-260px"></div>
+  <div class="lettre dessous"></div>
+  <div class="lettre">
+    <div class="ent"><span>Votre contrat</span><span>Janvier</span></div>
+    <div class="obj">Votre contrat est renouvelé pour une nouvelle année.</div>
+    <div class="tr"></div><div class="tr m"></div><div class="tr c"></div><div class="tr m"></div>
+    <div class="fictif">Courrier fictif</div>
+    <div class="tampon"><div class="a">RECONDUIT</div><div class="b">01 · 01 · 2027</div></div>
+  </div>
+  <div class="kicker">À garder · contrats</div>
+  <div class="titre" style="margin-top:34px; font-size:92px">Reconduit le 1<sup style="font-size:.5em">er</sup>&nbsp;janvier&nbsp;?<br><em>Tu n'es pas coincé·e.</em></div>
+  <div class="filet" style="margin-top:44px"></div>
+  <div class="petit" style="margin-top:32px; font-size:36px; color:rgba(250,247,240,.78)">Assurance, mutuelle, box, salle de sport : ce que dit la règle, contrat par contrat.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 2 · Assurance auto et habitation -->
+<section class="slide claire">
+  <div class="onglet">
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Auto · habitation</span></div>
+    <div class="num"><b>1</b> / 5</div>
+  </div>
+  <div class="doc">Après un an,<br><em>tu pars quand tu&nbsp;veux.</em></div>
+  <div class="frise">
+    <div class="p"><div class="q">Signature</div><div class="v">1<sup style="font-size:.55em">re</sup> année</div></div>
+    <div class="p fort"><div class="q">Ensuite</div><div class="v">Quand tu veux, sans&nbsp;pénalité</div></div>
+    <div class="p"><div class="q">Effet</div><div class="v">1 mois après réception</div></div>
+  </div>
+  <div class="lignes">
+    <div><span>Auto, ou habitation si tu es <b>locataire</b> : c'est le <b>nouvel assureur</b> qui envoie la demande pour toi.</span></div>
+    <div><span>Propriétaire : tu l'envoies toi-même. La part de prime déjà payée pour la suite <b>t'est remboursée</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Compare d'abord, puis laisse le nouvel assureur résilier.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Assurance habitation : résiliation du contrat » (F19083) et « Assurance auto : résiliation du contrat » (F2659) · vérifiées le 01/07/2023 · consultées le 28/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 3 · Complémentaire santé -->
+<section class="slide claire">
+  <div class="onglet">
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5M9.5 12.5h5"/></svg><span>Mutuelle santé</span></div>
+    <div class="num"><b>2</b> / 5</div>
+  </div>
+  <div class="doc">Un an d'engagement.<br><em>Ensuite, tu es&nbsp;libre.</em></div>
+  <div class="frise">
+    <div class="p"><div class="q">Souscription</div><div class="v">1 an d'engagement</div></div>
+    <div class="p fort"><div class="q">Ensuite</div><div class="v">Résiliable à tout moment</div></div>
+    <div class="p"><div class="q">Chaque année</div><div class="v">Date limite rappelée</div></div>
+  </div>
+  <div class="lignes">
+    <div><span>Valable pour le contrat <b>que tu as souscrit toi-même</b>, pas pour celui de ton employeur.</span></div>
+    <div><span>Avec l'avis d'échéance, l'assureur doit te rappeler la <b>date limite</b> pour refuser le renouvellement.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Note la date anniversaire de ton contrat.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Couverture maladie complémentaire (mutuelle) » (F20314) · vérifiée le 01/10/2026 · consultée le 28/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 4 · Box et forfait -->
+<section class="slide claire">
+  <div class="onglet">
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></svg><span>Box · mobile</span></div>
+    <div class="num"><b>3</b> / 5</div>
+  </div>
+  <div class="doc">Résilié en 10&nbsp;jours.<br><em>Au plus tard.</em></div>
+  <div class="frise">
+    <div class="p"><div class="q">Demande</div><div class="v">En ligne, sans conseiller</div></div>
+    <div class="p fort"><div class="q">Effet</div><div class="v">10 jours au plus</div></div>
+    <div class="p"><div class="q">Engagé·e ?</div><div class="v">Mensualités dues</div></div>
+  </div>
+  <div class="lignes">
+    <div><span>L'opérateur doit te laisser résilier <b>en ligne</b>, sans appeler ni envoyer de courrier.</span></div>
+    <div><span>Engagement de 24 mois : tu paies jusqu'au <b>12<sup>e</sup> mois</b>, puis <b>25 %</b> des mensualités qui restent.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Vérifie ta fin d'engagement avant de cliquer.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Téléphone, internet ou télévision : résiliation du contrat » (F22486) · vérifiée le 08/06/2026 · consultée le 28/12/2026 · hors motif légitime</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 5 · Salle de sport, alarme… : pas prévenu -->
+<section class="slide claire">
+  <div class="onglet">
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M8 2v4M16 2v4"/><path d="M9 14l2 2 4-4"/></svg><span>Sport · alarme · entretien</span></div>
+    <div class="num"><b>4</b> / 5</div>
+  </div>
+  <div class="doc">Pas prévenu·e&nbsp;?<br><em>Tu peux partir tout&nbsp;de&nbsp;suite.</em></div>
+  <div class="frise">
+    <div class="p"><div class="q">3 mois avant</div><div class="v">Le courrier peut arriver</div></div>
+    <div class="p"><div class="q">1 mois avant</div><div class="v">Au plus tard</div></div>
+    <div class="p fort"><div class="q">Rien reçu ?</div><div class="v">Résiliation immédiate</div></div>
+  </div>
+  <div class="lignes">
+    <div><span>Le prestataire doit t'écrire, avec la <b>date limite</b> pour refuser la reconduction bien en évidence.</span></div>
+    <div><span>Sinon : résiliation <b>gratuite</b> par recommandé avec accusé de réception, et le reste te revient <b>sous 30 jours</b>.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Garde le courrier reçu, ou note qu'il n'est jamais arrivé.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Peut-on résilier un contrat de prestation de services à tacite reconduction ? » (F33991) · vérifiée le 20/03/2026 · consultée le 28/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 6 · En 3 clics -->
+<section class="slide claire">
+  <div class="onglet">
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M9 3v4M3 9h4M5 5l2.5 2.5"/><path d="M10 10l10 4-4 2-2 4z"/></svg><span>Le bouton</span></div>
+    <div class="num"><b>5</b> / 5</div>
+  </div>
+  <div class="doc">Pas besoin de lettre.<br><em>Trois clics suffisent.</em></div>
+  <div class="clics">
+    <div class="c"><small>1</small>Ton espace client</div><div class="fl">›</div>
+    <div class="c"><small>2</small>Tes infos</div><div class="fl">›</div>
+    <div class="c go"><small>3</small>Je résilie</div>
+  </div>
+  <div class="lignes">
+    <div><span>Box, téléphone, énergie, salle de sport… et les assurances et mutuelles <b>qui se souscrivent en ligne</b>.</span></div>
+    <div><span>Le chemin exact change d'un site à l'autre : cherche le <b>bouton de résiliation</b> dans ton espace client.</span></div>
+  </div>
+  <div class="reflexe"><div class="k">Le réflexe</div><div class="v">Capture la confirmation, range-la avec le contrat.</div></div>
+  <div class="source"><b>Source : service-public.fr</b> · « Peut-on résilier un contrat de prestation de services à tacite reconduction ? » (F33991), partie « résiliation en 3 clics » · vérifiée le 20/03/2026 · consultée le 28/12/2026</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 7 · Kazaia -->
+<section class="slide claire" style="padding-top:150px">
+  <div class="kicker">Pour l'an prochain</div>
+  <div class="titre" style="margin-top:28px; font-size:74px">Note l'échéance une&nbsp;fois.<br><em>Kazaia te prévient.</em></div>
+  <div class="contrats">
+    <div class="l"><div class="t">Assurance habitation<small>Échéance le 15 mars · préavis 60 j</small></div><div class="p"><span>J-30</span><span class="c">J-7</span></div></div>
+    <div class="l"><div class="t">Salle de sport<small>Reconduction tacite le 1<sup>er</sup> sept. · préavis 30 j</small></div><div class="p"><span>J-30</span><span class="c">J-7</span></div></div>
+    <div class="l"><div class="t">Box internet<small>Fin d'engagement le 12 juin</small></div><div class="p"><span>J-30</span><span class="c">J-7</span></div></div>
+    <div class="l"><div class="t">Mutuelle santé<small>Date anniversaire le 1<sup>er</sup> février</small></div><div class="p"><span>J-30</span><span class="c">J-7</span></div></div>
+  </div>
+  <div class="petit" style="margin-top:38px; font-size:30px">Un e-mail 30 jours puis 7 jours avant chaque échéance, dès la formule Essentiel. Exemple fictif.</div>
+  <div class="grain"></div><div class="pied"><span>Kazaia</span><span class="glisse">Glisse</span></div>
+</section>
+
+<!-- 8 · Appel à l'action (sombre) -->
+<section class="slide sombre" style="align-items:center; text-align:center">
+  <div class="halo" style="left:40px; top:-300px"></div>
+  <div class="kicker">À toi</div>
+  <div class="titre" style="margin-top:34px; font-size:80px">Quel contrat tu gardes<br><em>juste parce que résilier te&nbsp;fatigue&nbsp;?</em></div>
+  <div class="petit" style="margin-top:34px; font-size:36px; color:rgba(250,247,240,.8)">Dis-le-nous en commentaire.<br>Et ta charge mentale, elle est à combien sur&nbsp;100&nbsp;?</div>
+  <div class="bouton" style="margin-top:50px">Fais le test · kazaia.fr/verifier</div>
+  <div class="petit" style="margin-top:26px; font-size:26px; color:rgba(250,247,240,.55)">Lien en bio. Règles générales, pas un conseil juridique.</div>
+  <div class="grain"></div><div class="pied"><img src="../../kazaia-logo.png" alt="Kazaia" style="width:170px"><span>Ne rien oublier.</span></div>
+</section>
+
+</body></html>
